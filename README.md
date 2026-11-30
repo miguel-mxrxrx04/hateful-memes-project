@@ -18,3 +18,5 @@ Proyecto académico para la evaluación y auditoría empírica del sesgo modal (
     ├── models/       # Arquitecturas (unimodales y fusión)
     ├── training/     # Bucles de entrenamiento y evaluación
     └── utils/        # Métricas y explicabilidad (GradCAM)
+
+    link de descarga para reproducibilidad: https://www.kaggle.com/datasets/parthplc/facebook-hateful-meme-dataset

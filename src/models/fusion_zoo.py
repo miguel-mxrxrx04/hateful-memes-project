@@ -4,7 +4,6 @@ import torch.nn as nn
 
 
 class CoordConv2d(nn.Module):
-    """Inyecta coordenadas espaciales (X, Y) normalizadas en [-1, 1] antes de proyectar."""
     def __init__(self, in_channels: int, out_channels: int):
         super().__init__()
         self.conv = nn.Conv2d(in_channels + 2, out_channels, kernel_size=1)
@@ -17,12 +16,6 @@ class CoordConv2d(nn.Module):
 
 
 class MultimodalFusionZoo(nn.Module):
-    """
-    Arquitectura experimental unificada para evaluar:
-    - Baselines unimodales: 'text_only', 'image_only'
-    - Fusión desalineada (DistilBERT + ResNet-50): 'concat', 'hadamard', 'cross_attn'
-    - Fusión alineada contrastivamente (CLIP ViT-B/32): 'clip_concat', 'clip_hadamard'
-    """
     def __init__(
         self,
         arch: str = "cross_attn",
@@ -54,7 +47,6 @@ class MultimodalFusionZoo(nn.Module):
                 nn.GELU(),
             )
 
-        # Cabezales auxiliares unimodales para auditar atajos en inferencia
         self.aux_text = nn.Linear(d_model, 1)
         self.aux_img = nn.Linear(d_model, 1)
 
@@ -65,7 +57,7 @@ class MultimodalFusionZoo(nn.Module):
         elif arch in ["concat", "clip_concat"]:
             in_dim = d_model * 2
         elif arch in ["hadamard", "clip_hadamard"]:
-            in_dim = d_model * 3  # [v, t, v * t]
+            in_dim = d_model * 3
         else:
             in_dim = d_model
 
@@ -86,7 +78,6 @@ class MultimodalFusionZoo(nn.Module):
     ) -> Dict[str, torch.Tensor]:
         b = bert_emb.size(0)
 
-        # Modality Dropout estocástico sobre el texto durante entrenamiento
         if self.training and self.modality_dropout > 0.0 and self.arch not in ["text_only", "image_only"]:
             keep_mask = torch.bernoulli(torch.full((b, 1), 1.0 - self.modality_dropout, device=bert_emb.device))
             bert_emb = bert_emb * keep_mask
@@ -114,16 +105,12 @@ class MultimodalFusionZoo(nn.Module):
         elif self.arch in ["hadamard", "clip_hadamard"]:
             joint = self.classifier(torch.cat([v_global, t_vec, v_global * t_vec], dim=1)).squeeze(1)
         elif self.arch == "cross_attn":
-            tokens = v_spatial.flatten(2).transpose(1, 2)  # [B, 49, d]
-            query = t_vec.unsqueeze(1)                     # [B, 1, d]
+            tokens = v_spatial.flatten(2).transpose(1, 2)
+            query = t_vec.unsqueeze(1)
             attn_out, _ = self.attn(query, tokens, tokens)
             ctx = self.norm(query + attn_out).squeeze(1)
             joint = self.classifier(torch.cat([ctx, t_vec], dim=1)).squeeze(1)
         else:
             raise ValueError(f"Arquitectura no soportada: {self.arch}")
 
-        return {
-            "logit": joint,
-            "logit_text": logit_t,
-            "logit_image": logit_v,
-        }
+        return {"logit": joint, "logit_text": logit_t, "logit_image": logit_v}

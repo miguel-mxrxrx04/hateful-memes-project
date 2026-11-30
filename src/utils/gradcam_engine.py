@@ -1,3 +1,4 @@
+from typing import Optional
 import numpy as np
 import torch
 import torch.nn as nn
@@ -27,17 +28,24 @@ class DeterministicGradCAM:
         self.handles.clear()
 
     def compute_visual_evidence(
-        self, img_input: torch.Tensor, text_emb: torch.Tensor
+        self,
+        resnet_map: torch.Tensor,
+        bert_emb: torch.Tensor,
+        clip_img: Optional[torch.Tensor] = None,
+        clip_txt: Optional[torch.Tensor] = None,
     ) -> tuple[float, float, np.ndarray]:
         self.model.eval()
         self._register_hooks()
         try:
-            img_req = img_input.clone().detach().requires_grad_(True)
+            img_req = resnet_map.clone().detach().requires_grad_(True)
             self.model.zero_grad(set_to_none=True)
 
-            out = self.model(img_req, text_emb)
+            out = self.model(img_req, bert_emb, clip_img, clip_txt)
             logit = out["logit"].squeeze() if isinstance(out, dict) else out.squeeze()
             logit.backward()
+
+            if self.gradients is None or self.activations is None:
+                raise RuntimeError("Los hooks no capturaron activaciones. Verifica target_layer.")
 
             weights = torch.mean(self.gradients, dim=(2, 3), keepdim=True)
             cam = F.relu(torch.sum(weights * self.activations, dim=1).squeeze(0))

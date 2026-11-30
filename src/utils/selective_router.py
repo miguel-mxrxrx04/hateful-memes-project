@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 import numpy as np
 import torch
 import torch.nn as nn
@@ -28,10 +28,19 @@ class SelectiveSafetyRouter:
                 m.train()
 
     @torch.no_grad()
-    def route(self, img_map: torch.Tensor, text_emb: torch.Tensor) -> Dict[str, Any]:
+    def route(
+        self,
+        resnet_map: torch.Tensor,
+        bert_emb: torch.Tensor,
+        clip_img: Optional[torch.Tensor] = None,
+        clip_txt: Optional[torch.Tensor] = None,
+    ) -> Dict[str, Any]:
         self.model.eval()
-        out_real = self.model(img_map, text_emb)
-        out_blind = self.model(torch.zeros_like(img_map), text_emb)
+        out_real = self.model(resnet_map, bert_emb, clip_img, clip_txt)
+
+        zero_res = torch.zeros_like(resnet_map)
+        zero_clip = torch.zeros_like(clip_img) if clip_img is not None else None
+        out_blind = self.model(zero_res, bert_emb, zero_clip, clip_txt)
 
         prob_joint = float(torch.sigmoid(out_real["logit"]).item())
         prob_blind = float(torch.sigmoid(out_blind["logit"]).item())
@@ -41,7 +50,7 @@ class SelectiveSafetyRouter:
 
         self._enable_mc_dropout()
         mc_probs = [
-            float(torch.sigmoid(self.model(img_map, text_emb)["logit"]).item())
+            float(torch.sigmoid(self.model(resnet_map, bert_emb, clip_img, clip_txt)["logit"]).item())
             for _ in range(self.mc_passes)
         ]
         epistemic_var = float(np.var(mc_probs))
