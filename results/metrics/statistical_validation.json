@@ -1,0 +1,8668 @@
+{
+  "config": {
+    "bootstrap_B": 2000,
+    "stratified_by": "label x confounder",
+    "joint_bootstrap": "two-level (stratified dev resample + finite-S rescaled multinomial over 3 seeds)",
+    "multiple_testing": "Holm-Bonferroni step-down on joint bootstrap p-values (FWER alpha=0.05)",
+    "seeds": [
+      42,
+      1024,
+      2026
+    ],
+    "n_dev": 500,
+    "n_confounders": 159,
+    "n_benign_confounders": 79,
+    "winner_rule": {
+      "variant": "B3_md0.35",
+      "mode": "raw",
+      "rule": "v2_val_auroc_and_tpr60_aurc_conf",
+      "val_auroc": 0.7982,
+      "val_only_leader": {
+        "variant": "C2_aux0.40",
+        "val_auroc": 0.7995
+      },
+      "objective_fpr60_plus_aurc_conf": 0.3771,
+      "baseline_objective": 0.4273,
+      "fpr_conf_at_tpr60": 0.3544,
+      "aurc_c_diag": 0.0227
+    },
+    "exploratory_winner": "best_iterated",
+    "confirmatory_model": "final_candidate",
+    "final_model": "final_candidate",
+    "specs": {
+      "text_only": {
+        "variant": "text_only",
+        "mode": "raw"
+      },
+      "clip_concat": {
+        "variant": "clip_concat",
+        "mode": "raw"
+      },
+      "clip_hadamard": {
+        "variant": "clip_hadamard",
+        "mode": "raw"
+      },
+      "clip_interaction": {
+        "variant": "clip_interaction",
+        "mode": "raw"
+      },
+      "best_iterated": {
+        "variant": "B3_md0.35",
+        "mode": "raw"
+      },
+      "final_candidate": {
+        "variant": "F_md0.35_ls0.05",
+        "mode": "raw"
+      }
+    }
+  },
+  "models": {
+    "text_only": {
+      "auroc": {
+        "mean": 0.6249,
+        "ci95": [
+          0.5783,
+          0.6747
+        ],
+        "ci95_joint": [
+          0.5776,
+          0.6747
+        ],
+        "seed_std": 0.003
+      },
+      "f1": {
+        "mean": 0.4529,
+        "ci95": [
+          0.4037,
+          0.5013
+        ],
+        "ci95_joint": [
+          0.2696,
+          0.5908
+        ],
+        "seed_std": 0.1428
+      },
+      "fpr_conf": {
+        "mean": 0.3122,
+        "ci95": [
+          0.2278,
+          0.4008
+        ],
+        "ci95_joint": [
+          0.1165,
+          0.5053
+        ],
+        "seed_std": 0.1628
+      },
+      "fpr_conf_at_tpr60": {
+        "mean": 0.5738,
+        "ci95": [
+          0.4346,
+          0.6878
+        ],
+        "ci95_joint": [
+          0.4243,
+          0.6972
+        ],
+        "seed_std": 0.0146
+      },
+      "ece": {
+        "mean": 0.1165,
+        "ci95": [
+          0.1079,
+          0.1525
+        ],
+        "ci95_joint": [
+          0.0727,
+          0.1963
+        ],
+        "seed_std": 0.0576
+      },
+      "aurc_g_classic": {
+        "mean": 0.2022,
+        "ci95": [
+          0.1815,
+          0.2214
+        ],
+        "ci95_joint": [
+          0.1765,
+          0.2241
+        ],
+        "seed_std": 0.0116
+      },
+      "aurc_c_classic": {
+        "mean": 0.0192,
+        "ci95": [
+          0.0125,
+          0.0263
+        ],
+        "ci95_joint": [
+          0.0039,
+          0.034
+        ],
+        "seed_std": 0.012
+      },
+      "aurc_g_diag": {
+        "mean": 0.2126,
+        "ci95": [
+          0.1955,
+          0.2293
+        ],
+        "ci95_joint": [
+          0.1916,
+          0.2306
+        ],
+        "seed_std": 0.0091
+      },
+      "aurc_c_diag": {
+        "mean": 0.0095,
+        "ci95": [
+          0.006,
+          0.0138
+        ],
+        "ci95_joint": [
+          -0.0001,
+          0.0191
+        ],
+        "seed_std": 0.0074
+      }
+    },
+    "clip_concat": {
+      "auroc": {
+        "mean": 0.6846,
+        "ci95": [
+          0.6382,
+          0.728
+        ],
+        "ci95_joint": [
+          0.6361,
+          0.7285
+        ],
+        "seed_std": 0.0089
+      },
+      "f1": {
+        "mean": 0.5598,
+        "ci95": [
+          0.508,
+          0.6054
+        ],
+        "ci95_joint": [
+          0.4863,
+          0.6258
+        ],
+        "seed_std": 0.0409
+      },
+      "fpr_conf": {
+        "mean": 0.3122,
+        "ci95": [
+          0.2278,
+          0.4051
+        ],
+        "ci95_joint": [
+          0.1855,
+          0.4586
+        ],
+        "seed_std": 0.0843
+      },
+      "fpr_conf_at_tpr60": {
+        "mean": 0.4008,
+        "ci95": [
+          0.2996,
+          0.5063
+        ],
+        "ci95_joint": [
+          0.2986,
+          0.512
+        ],
+        "seed_std": 0.0193
+      },
+      "ece": {
+        "mean": 0.1302,
+        "ci95": [
+          0.1168,
+          0.1705
+        ],
+        "ci95_joint": [
+          0.1043,
+          0.1774
+        ],
+        "seed_std": 0.0193
+      },
+      "aurc_g_classic": {
+        "mean": 0.1728,
+        "ci95": [
+          0.1529,
+          0.1947
+        ],
+        "ci95_joint": [
+          0.1516,
+          0.1952
+        ],
+        "seed_std": 0.002
+      },
+      "aurc_c_classic": {
+        "mean": 0.0252,
+        "ci95": [
+          0.0174,
+          0.0339
+        ],
+        "ci95_joint": [
+          0.0129,
+          0.0397
+        ],
+        "seed_std": 0.0089
+      },
+      "aurc_g_diag": {
+        "mean": 0.1757,
+        "ci95": [
+          0.1567,
+          0.1968
+        ],
+        "ci95_joint": [
+          0.1556,
+          0.1975
+        ],
+        "seed_std": 0.0017
+      },
+      "aurc_c_diag": {
+        "mean": 0.0187,
+        "ci95": [
+          0.012,
+          0.0262
+        ],
+        "ci95_joint": [
+          0.0082,
+          0.0321
+        ],
+        "seed_std": 0.0085
+      }
+    },
+    "clip_hadamard": {
+      "auroc": {
+        "mean": 0.678,
+        "ci95": [
+          0.6314,
+          0.7218
+        ],
+        "ci95_joint": [
+          0.6309,
+          0.7238
+        ],
+        "seed_std": 0.0041
+      },
+      "f1": {
+        "mean": 0.6104,
+        "ci95": [
+          0.5654,
+          0.653
+        ],
+        "ci95_joint": [
+          0.5512,
+          0.6639
+        ],
+        "seed_std": 0.0272
+      },
+      "fpr_conf": {
+        "mean": 0.3882,
+        "ci95": [
+          0.2954,
+          0.4895
+        ],
+        "ci95_joint": [
+          0.2266,
+          0.5717
+        ],
+        "seed_std": 0.1216
+      },
+      "fpr_conf_at_tpr60": {
+        "mean": 0.4093,
+        "ci95": [
+          0.2996,
+          0.5274
+        ],
+        "ci95_joint": [
+          0.2911,
+          0.543
+        ],
+        "seed_std": 0.0146
+      },
+      "ece": {
+        "mean": 0.1038,
+        "ci95": [
+          0.0908,
+          0.1463
+        ],
+        "ci95_joint": [
+          0.0868,
+          0.1481
+        ],
+        "seed_std": 0.0063
+      },
+      "aurc_g_classic": {
+        "mean": 0.17,
+        "ci95": [
+          0.1493,
+          0.1911
+        ],
+        "ci95_joint": [
+          0.1483,
+          0.1914
+        ],
+        "seed_std": 0.0011
+      },
+      "aurc_c_classic": {
+        "mean": 0.0305,
+        "ci95": [
+          0.0217,
+          0.0401
+        ],
+        "ci95_joint": [
+          0.0181,
+          0.0451
+        ],
+        "seed_std": 0.008
+      },
+      "aurc_g_diag": {
+        "mean": 0.1743,
+        "ci95": [
+          0.154,
+          0.1952
+        ],
+        "ci95_joint": [
+          0.1526,
+          0.1964
+        ],
+        "seed_std": 0.004
+      },
+      "aurc_c_diag": {
+        "mean": 0.0227,
+        "ci95": [
+          0.0155,
+          0.031
+        ],
+        "ci95_joint": [
+          0.0129,
+          0.0345
+        ],
+        "seed_std": 0.0062
+      }
+    },
+    "clip_interaction": {
+      "auroc": {
+        "mean": 0.6842,
+        "ci95": [
+          0.6374,
+          0.7262
+        ],
+        "ci95_joint": [
+          0.6356,
+          0.7275
+        ],
+        "seed_std": 0.0083
+      },
+      "f1": {
+        "mean": 0.5796,
+        "ci95": [
+          0.535,
+          0.622
+        ],
+        "ci95_joint": [
+          0.488,
+          0.6709
+        ],
+        "seed_std": 0.0702
+      },
+      "fpr_conf": {
+        "mean": 0.346,
+        "ci95": [
+          0.2574,
+          0.443
+        ],
+        "ci95_joint": [
+          0.2222,
+          0.4868
+        ],
+        "seed_std": 0.0742
+      },
+      "fpr_conf_at_tpr60": {
+        "mean": 0.4093,
+        "ci95": [
+          0.3038,
+          0.519
+        ],
+        "ci95_joint": [
+          0.2944,
+          0.5274
+        ],
+        "seed_std": 0.0073
+      },
+      "ece": {
+        "mean": 0.1072,
+        "ci95": [
+          0.0983,
+          0.1464
+        ],
+        "ci95_joint": [
+          0.0818,
+          0.1576
+        ],
+        "seed_std": 0.0305
+      },
+      "aurc_g_classic": {
+        "mean": 0.1728,
+        "ci95": [
+          0.1528,
+          0.1938
+        ],
+        "ci95_joint": [
+          0.149,
+          0.196
+        ],
+        "seed_std": 0.0083
+      },
+      "aurc_c_classic": {
+        "mean": 0.0283,
+        "ci95": [
+          0.0194,
+          0.0378
+        ],
+        "ci95_joint": [
+          0.0169,
+          0.0408
+        ],
+        "seed_std": 0.0065
+      },
+      "aurc_g_diag": {
+        "mean": 0.1787,
+        "ci95": [
+          0.1604,
+          0.1975
+        ],
+        "ci95_joint": [
+          0.1553,
+          0.2021
+        ],
+        "seed_std": 0.0121
+      },
+      "aurc_c_diag": {
+        "mean": 0.018,
+        "ci95": [
+          0.0116,
+          0.0254
+        ],
+        "ci95_joint": [
+          0.0079,
+          0.0298
+        ],
+        "seed_std": 0.007
+      }
+    },
+    "best_iterated": {
+      "auroc": {
+        "mean": 0.6915,
+        "ci95": [
+          0.6461,
+          0.7315
+        ],
+        "ci95_joint": [
+          0.6441,
+          0.7347
+        ],
+        "seed_std": 0.0054
+      },
+      "f1": {
+        "mean": 0.6258,
+        "ci95": [
+          0.5842,
+          0.6638
+        ],
+        "ci95_joint": [
+          0.576,
+          0.6687
+        ],
+        "seed_std": 0.0132
+      },
+      "fpr_conf": {
+        "mean": 0.3713,
+        "ci95": [
+          0.2785,
+          0.4684
+        ],
+        "ci95_joint": [
+          0.2699,
+          0.483
+        ],
+        "seed_std": 0.0292
+      },
+      "fpr_conf_at_tpr60": {
+        "mean": 0.3544,
+        "ci95": [
+          0.2615,
+          0.4641
+        ],
+        "ci95_joint": [
+          0.2489,
+          0.4769
+        ],
+        "seed_std": 0.0253
+      },
+      "ece": {
+        "mean": 0.0993,
+        "ci95": [
+          0.0881,
+          0.1429
+        ],
+        "ci95_joint": [
+          0.0765,
+          0.156
+        ],
+        "seed_std": 0.0258
+      },
+      "aurc_g_classic": {
+        "mean": 0.1624,
+        "ci95": [
+          0.142,
+          0.1843
+        ],
+        "ci95_joint": [
+          0.1409,
+          0.186
+        ],
+        "seed_std": 0.002
+      },
+      "aurc_c_classic": {
+        "mean": 0.03,
+        "ci95": [
+          0.021,
+          0.0397
+        ],
+        "ci95_joint": [
+          0.0206,
+          0.0406
+        ],
+        "seed_std": 0.0017
+      },
+      "aurc_g_diag": {
+        "mean": 0.1702,
+        "ci95": [
+          0.1508,
+          0.1917
+        ],
+        "ci95_joint": [
+          0.1493,
+          0.1934
+        ],
+        "seed_std": 0.0005
+      },
+      "aurc_c_diag": {
+        "mean": 0.0227,
+        "ci95": [
+          0.0148,
+          0.0314
+        ],
+        "ci95_joint": [
+          0.0146,
+          0.0318
+        ],
+        "seed_std": 0.0009
+      }
+    },
+    "final_candidate": {
+      "auroc": {
+        "mean": 0.6918,
+        "ci95": [
+          0.6471,
+          0.7319
+        ],
+        "ci95_joint": [
+          0.6453,
+          0.7346
+        ],
+        "seed_std": 0.0057
+      },
+      "f1": {
+        "mean": 0.6339,
+        "ci95": [
+          0.5947,
+          0.6712
+        ],
+        "ci95_joint": [
+          0.5836,
+          0.6803
+        ],
+        "seed_std": 0.0201
+      },
+      "fpr_conf": {
+        "mean": 0.3882,
+        "ci95": [
+          0.2911,
+          0.4852
+        ],
+        "ci95_joint": [
+          0.2717,
+          0.5102
+        ],
+        "seed_std": 0.0479
+      },
+      "fpr_conf_at_tpr60": {
+        "mean": 0.3586,
+        "ci95": [
+          0.2616,
+          0.4684
+        ],
+        "ci95_joint": [
+          0.2456,
+          0.481
+        ],
+        "seed_std": 0.0264
+      },
+      "ece": {
+        "mean": 0.0826,
+        "ci95": [
+          0.0755,
+          0.1281
+        ],
+        "ci95_joint": [
+          0.0632,
+          0.1387
+        ],
+        "seed_std": 0.0295
+      },
+      "aurc_g_classic": {
+        "mean": 0.1615,
+        "ci95": [
+          0.1417,
+          0.1835
+        ],
+        "ci95_joint": [
+          0.1405,
+          0.1852
+        ],
+        "seed_std": 0.0026
+      },
+      "aurc_c_classic": {
+        "mean": 0.0319,
+        "ci95": [
+          0.023,
+          0.0417
+        ],
+        "ci95_joint": [
+          0.0215,
+          0.0432
+        ],
+        "seed_std": 0.0033
+      },
+      "aurc_g_diag": {
+        "mean": 0.1698,
+        "ci95": [
+          0.1502,
+          0.1907
+        ],
+        "ci95_joint": [
+          0.1493,
+          0.1924
+        ],
+        "seed_std": 0.0013
+      },
+      "aurc_c_diag": {
+        "mean": 0.0239,
+        "ci95": [
+          0.0159,
+          0.0328
+        ],
+        "ci95_joint": [
+          0.0152,
+          0.0334
+        ],
+        "seed_std": 0.0021
+      }
+    }
+  },
+  "paired_tests": [
+    {
+      "first": "clip_interaction",
+      "second": "text_only",
+      "metric": "fpr_conf",
+      "value_first": 0.346,
+      "value_second": 0.3122,
+      "diff": 0.0338,
+      "ci95": [
+        -0.0506,
+        0.1224
+      ],
+      "p_boot": 0.4378,
+      "ci95_joint": [
+        -0.1738,
+        0.2644
+      ],
+      "p_joint": 0.8056
+    },
+    {
+      "first": "clip_interaction",
+      "second": "text_only",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.4093,
+      "value_second": 0.5738,
+      "diff": -0.1646,
+      "ci95": [
+        -0.2785,
+        -0.0379
+      ],
+      "p_boot": 0.012,
+      "ci95_joint": [
+        -0.294,
+        -0.021
+      ],
+      "p_joint": 0.022
+    },
+    {
+      "first": "clip_interaction",
+      "second": "text_only",
+      "metric": "auroc",
+      "value_first": 0.6842,
+      "value_second": 0.6249,
+      "diff": 0.0593,
+      "ci95": [
+        0.0167,
+        0.1032
+      ],
+      "p_boot": 0.009,
+      "ci95_joint": [
+        0.0144,
+        0.107
+      ],
+      "p_joint": 0.015
+    },
+    {
+      "first": "clip_interaction",
+      "second": "text_only",
+      "metric": "f1",
+      "value_first": 0.5796,
+      "value_second": 0.4529,
+      "diff": 0.1266,
+      "ci95": [
+        0.0812,
+        0.1724
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.0415,
+        0.3226
+      ],
+      "p_joint": 0.1879
+    },
+    {
+      "first": "clip_interaction",
+      "second": "text_only",
+      "metric": "ece",
+      "value_first": 0.1072,
+      "value_second": 0.1165,
+      "diff": -0.0093,
+      "ci95": [
+        -0.0327,
+        0.0152
+      ],
+      "p_boot": 0.4768,
+      "ci95_joint": [
+        -0.0792,
+        0.0573
+      ],
+      "p_joint": 0.8116
+    },
+    {
+      "first": "clip_interaction",
+      "second": "text_only",
+      "metric": "aurc_c_diag",
+      "value_first": 0.018,
+      "value_second": 0.0095,
+      "diff": 0.0086,
+      "ci95": [
+        0.0033,
+        0.0144
+      ],
+      "p_boot": 0.002,
+      "ci95_joint": [
+        -0.0037,
+        0.0228
+      ],
+      "p_joint": 0.1929
+    },
+    {
+      "first": "clip_interaction",
+      "second": "text_only",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 10,
+      "fp_only_second": 11,
+      "n_benign_conf": 79,
+      "p": 1.0
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_concat",
+      "metric": "fpr_conf",
+      "value_first": 0.346,
+      "value_second": 0.3122,
+      "diff": 0.0338,
+      "ci95": [
+        -0.0084,
+        0.0759
+      ],
+      "p_boot": 0.1239,
+      "ci95_joint": [
+        -0.11,
+        0.1779
+      ],
+      "p_joint": 0.6257
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_concat",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.4093,
+      "value_second": 0.4008,
+      "diff": 0.0084,
+      "ci95": [
+        -0.0338,
+        0.0591
+      ],
+      "p_boot": 0.6917,
+      "ci95_joint": [
+        -0.0615,
+        0.0822
+      ],
+      "p_joint": 0.7676
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_concat",
+      "metric": "auroc",
+      "value_first": 0.6842,
+      "value_second": 0.6846,
+      "diff": -0.0004,
+      "ci95": [
+        -0.0103,
+        0.0101
+      ],
+      "p_boot": 0.9335,
+      "ci95_joint": [
+        -0.0211,
+        0.02
+      ],
+      "p_joint": 0.9925
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_concat",
+      "metric": "f1",
+      "value_first": 0.5796,
+      "value_second": 0.5598,
+      "diff": 0.0198,
+      "ci95": [
+        -0.0018,
+        0.0424
+      ],
+      "p_boot": 0.074,
+      "ci95_joint": [
+        -0.0716,
+        0.1221
+      ],
+      "p_joint": 0.7086
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_concat",
+      "metric": "ece",
+      "value_first": 0.1072,
+      "value_second": 0.1302,
+      "diff": -0.023,
+      "ci95": [
+        -0.039,
+        -0.0031
+      ],
+      "p_boot": 0.028,
+      "ci95_joint": [
+        -0.0653,
+        0.0221
+      ],
+      "p_joint": 0.3338
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_concat",
+      "metric": "aurc_c_diag",
+      "value_first": 0.018,
+      "value_second": 0.0187,
+      "diff": -0.0007,
+      "ci95": [
+        -0.0031,
+        0.0016
+      ],
+      "p_boot": 0.6117,
+      "ci95_joint": [
+        -0.0139,
+        0.0121
+      ],
+      "p_joint": 0.9305
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_concat",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 6,
+      "fp_only_second": 4,
+      "n_benign_conf": 79,
+      "p": 0.7539
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf",
+      "value_first": 0.346,
+      "value_second": 0.3882,
+      "diff": -0.0422,
+      "ci95": [
+        -0.0717,
+        -0.0127
+      ],
+      "p_boot": 0.006,
+      "ci95_joint": [
+        -0.2179,
+        0.1223
+      ],
+      "p_joint": 0.6367
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.4093,
+      "value_second": 0.4093,
+      "diff": 0.0,
+      "ci95": [
+        -0.0464,
+        0.038
+      ],
+      "p_boot": 0.8746,
+      "ci95_joint": [
+        -0.0793,
+        0.0699
+      ],
+      "p_joint": 0.8996
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_hadamard",
+      "metric": "auroc",
+      "value_first": 0.6842,
+      "value_second": 0.678,
+      "diff": 0.0062,
+      "ci95": [
+        -0.0036,
+        0.0159
+      ],
+      "p_boot": 0.2189,
+      "ci95_joint": [
+        -0.0117,
+        0.026
+      ],
+      "p_joint": 0.4978
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_hadamard",
+      "metric": "f1",
+      "value_first": 0.5796,
+      "value_second": 0.6104,
+      "diff": -0.0308,
+      "ci95": [
+        -0.0551,
+        -0.0087
+      ],
+      "p_boot": 0.005,
+      "ci95_joint": [
+        -0.1199,
+        0.0605
+      ],
+      "p_joint": 0.5097
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_hadamard",
+      "metric": "ece",
+      "value_first": 0.1072,
+      "value_second": 0.1038,
+      "diff": 0.0035,
+      "ci95": [
+        -0.0153,
+        0.0207
+      ],
+      "p_boot": 0.6707,
+      "ci95_joint": [
+        -0.0371,
+        0.0433
+      ],
+      "p_joint": 0.8356
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_hadamard",
+      "metric": "aurc_c_diag",
+      "value_first": 0.018,
+      "value_second": 0.0227,
+      "diff": -0.0047,
+      "ci95": [
+        -0.007,
+        -0.0026
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.0163,
+        0.0065
+      ],
+      "p_joint": 0.4028
+    },
+    {
+      "first": "clip_interaction",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 1,
+      "fp_only_second": 5,
+      "n_benign_conf": 79,
+      "p": 0.2188
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_interaction",
+      "metric": "fpr_conf",
+      "value_first": 0.3713,
+      "value_second": 0.346,
+      "diff": 0.0253,
+      "ci95": [
+        -0.0169,
+        0.0717
+      ],
+      "p_boot": 0.2639,
+      "ci95_joint": [
+        -0.0972,
+        0.1348
+      ],
+      "p_joint": 0.6257
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_interaction",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3544,
+      "value_second": 0.4093,
+      "diff": -0.0549,
+      "ci95": [
+        -0.1055,
+        0.0
+      ],
+      "p_boot": 0.052,
+      "ci95_joint": [
+        -0.1425,
+        0.0197
+      ],
+      "p_joint": 0.1799
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_interaction",
+      "metric": "auroc",
+      "value_first": 0.6915,
+      "value_second": 0.6842,
+      "diff": 0.0073,
+      "ci95": [
+        -0.0058,
+        0.0199
+      ],
+      "p_boot": 0.2869,
+      "ci95_joint": [
+        -0.013,
+        0.0293
+      ],
+      "p_joint": 0.4998
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_interaction",
+      "metric": "f1",
+      "value_first": 0.6258,
+      "value_second": 0.5796,
+      "diff": 0.0462,
+      "ci95": [
+        0.0214,
+        0.071
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.043,
+        0.1305
+      ],
+      "p_joint": 0.3398
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_interaction",
+      "metric": "ece",
+      "value_first": 0.0993,
+      "value_second": 0.1072,
+      "diff": -0.0079,
+      "ci95": [
+        -0.0275,
+        0.0132
+      ],
+      "p_boot": 0.5487,
+      "ci95_joint": [
+        -0.0526,
+        0.0425
+      ],
+      "p_joint": 0.7946
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_interaction",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0227,
+      "value_second": 0.018,
+      "diff": 0.0047,
+      "ci95": [
+        0.0017,
+        0.0081
+      ],
+      "p_boot": 0.002,
+      "ci95_joint": [
+        -0.0046,
+        0.0139
+      ],
+      "p_joint": 0.3198
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_interaction",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 6,
+      "fp_only_second": 3,
+      "n_benign_conf": 79,
+      "p": 0.5078
+    },
+    {
+      "first": "best_iterated",
+      "second": "text_only",
+      "metric": "fpr_conf",
+      "value_first": 0.3713,
+      "value_second": 0.3122,
+      "diff": 0.0591,
+      "ci95": [
+        -0.0253,
+        0.1477
+      ],
+      "p_boot": 0.1759,
+      "ci95_joint": [
+        -0.1372,
+        0.2766
+      ],
+      "p_joint": 0.6177
+    },
+    {
+      "first": "best_iterated",
+      "second": "text_only",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3544,
+      "value_second": 0.5738,
+      "diff": -0.2194,
+      "ci95": [
+        -0.3292,
+        -0.0844
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.3441,
+        -0.0698
+      ],
+      "p_joint": 0.002
+    },
+    {
+      "first": "best_iterated",
+      "second": "text_only",
+      "metric": "auroc",
+      "value_first": 0.6915,
+      "value_second": 0.6249,
+      "diff": 0.0666,
+      "ci95": [
+        0.0231,
+        0.1125
+      ],
+      "p_boot": 0.004,
+      "ci95_joint": [
+        0.0195,
+        0.1156
+      ],
+      "p_joint": 0.007
+    },
+    {
+      "first": "best_iterated",
+      "second": "text_only",
+      "metric": "f1",
+      "value_first": 0.6258,
+      "value_second": 0.4529,
+      "diff": 0.1729,
+      "ci95": [
+        0.1271,
+        0.2212
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        0.0329,
+        0.3487
+      ],
+      "p_joint": 0.004
+    },
+    {
+      "first": "best_iterated",
+      "second": "text_only",
+      "metric": "ece",
+      "value_first": 0.0993,
+      "value_second": 0.1165,
+      "diff": -0.0172,
+      "ci95": [
+        -0.0442,
+        0.0131
+      ],
+      "p_boot": 0.2909,
+      "ci95_joint": [
+        -0.0875,
+        0.0522
+      ],
+      "p_joint": 0.6777
+    },
+    {
+      "first": "best_iterated",
+      "second": "text_only",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0227,
+      "value_second": 0.0095,
+      "diff": 0.0132,
+      "ci95": [
+        0.0066,
+        0.0205
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        0.003,
+        0.0252
+      ],
+      "p_joint": 0.01
+    },
+    {
+      "first": "best_iterated",
+      "second": "text_only",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 12,
+      "fp_only_second": 10,
+      "n_benign_conf": 79,
+      "p": 0.8318
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_concat",
+      "metric": "fpr_conf",
+      "value_first": 0.3713,
+      "value_second": 0.3122,
+      "diff": 0.0591,
+      "ci95": [
+        0.0211,
+        0.1013
+      ],
+      "p_boot": 0.004,
+      "ci95_joint": [
+        -0.0636,
+        0.1798
+      ],
+      "p_joint": 0.3148
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_concat",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3544,
+      "value_second": 0.4008,
+      "diff": -0.0464,
+      "ci95": [
+        -0.0928,
+        0.0084
+      ],
+      "p_boot": 0.099,
+      "ci95_joint": [
+        -0.1187,
+        0.0287
+      ],
+      "p_joint": 0.2329
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_concat",
+      "metric": "auroc",
+      "value_first": 0.6915,
+      "value_second": 0.6846,
+      "diff": 0.0069,
+      "ci95": [
+        -0.0061,
+        0.0199
+      ],
+      "p_boot": 0.2999,
+      "ci95_joint": [
+        -0.0146,
+        0.0292
+      ],
+      "p_joint": 0.5267
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_concat",
+      "metric": "f1",
+      "value_first": 0.6258,
+      "value_second": 0.5598,
+      "diff": 0.066,
+      "ci95": [
+        0.04,
+        0.0939
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        0.012,
+        0.1321
+      ],
+      "p_joint": 0.016
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_concat",
+      "metric": "ece",
+      "value_first": 0.0993,
+      "value_second": 0.1302,
+      "diff": -0.0309,
+      "ci95": [
+        -0.0474,
+        -0.0069
+      ],
+      "p_boot": 0.007,
+      "ci95_joint": [
+        -0.0718,
+        0.0185
+      ],
+      "p_joint": 0.2279
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_concat",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0227,
+      "value_second": 0.0187,
+      "diff": 0.0039,
+      "ci95": [
+        0.0006,
+        0.0079
+      ],
+      "p_boot": 0.017,
+      "ci95_joint": [
+        -0.0059,
+        0.0141
+      ],
+      "p_joint": 0.4678
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_concat",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 7,
+      "fp_only_second": 2,
+      "n_benign_conf": 79,
+      "p": 0.1797
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf",
+      "value_first": 0.3713,
+      "value_second": 0.3882,
+      "diff": -0.0169,
+      "ci95": [
+        -0.0591,
+        0.0295
+      ],
+      "p_boot": 0.5087,
+      "ci95_joint": [
+        -0.1813,
+        0.1273
+      ],
+      "p_joint": 0.8386
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3544,
+      "value_second": 0.4093,
+      "diff": -0.0549,
+      "ci95": [
+        -0.1181,
+        0.0001
+      ],
+      "p_boot": 0.074,
+      "ci95_joint": [
+        -0.1474,
+        0.0258
+      ],
+      "p_joint": 0.1839
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_hadamard",
+      "metric": "auroc",
+      "value_first": 0.6915,
+      "value_second": 0.678,
+      "diff": 0.0135,
+      "ci95": [
+        -0.0029,
+        0.0304
+      ],
+      "p_boot": 0.1159,
+      "ci95_joint": [
+        -0.0083,
+        0.0363
+      ],
+      "p_joint": 0.2229
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_hadamard",
+      "metric": "f1",
+      "value_first": 0.6258,
+      "value_second": 0.6104,
+      "diff": 0.0154,
+      "ci95": [
+        -0.0076,
+        0.0396
+      ],
+      "p_boot": 0.1999,
+      "ci95_joint": [
+        -0.0326,
+        0.0637
+      ],
+      "p_joint": 0.4938
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_hadamard",
+      "metric": "ece",
+      "value_first": 0.0993,
+      "value_second": 0.1038,
+      "diff": -0.0044,
+      "ci95": [
+        -0.023,
+        0.0178
+      ],
+      "p_boot": 0.8006,
+      "ci95_joint": [
+        -0.0407,
+        0.0386
+      ],
+      "p_joint": 0.8956
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_hadamard",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0227,
+      "value_second": 0.0227,
+      "diff": -0.0001,
+      "ci95": [
+        -0.0036,
+        0.0038
+      ],
+      "p_boot": 0.9345,
+      "ci95_joint": [
+        -0.0088,
+        0.0083
+      ],
+      "p_joint": 0.9695
+    },
+    {
+      "first": "best_iterated",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 5,
+      "fp_only_second": 6,
+      "n_benign_conf": 79,
+      "p": 1.0
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_interaction",
+      "metric": "fpr_conf",
+      "value_first": 0.3882,
+      "value_second": 0.346,
+      "diff": 0.0422,
+      "ci95": [
+        0.0,
+        0.0887
+      ],
+      "p_boot": 0.072,
+      "ci95_joint": [
+        -0.0832,
+        0.1629
+      ],
+      "p_joint": 0.4798
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_interaction",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3586,
+      "value_second": 0.4093,
+      "diff": -0.0506,
+      "ci95": [
+        -0.1055,
+        0.0042
+      ],
+      "p_boot": 0.065,
+      "ci95_joint": [
+        -0.1398,
+        0.032
+      ],
+      "p_joint": 0.2059
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_interaction",
+      "metric": "auroc",
+      "value_first": 0.6918,
+      "value_second": 0.6842,
+      "diff": 0.0076,
+      "ci95": [
+        -0.0056,
+        0.0203
+      ],
+      "p_boot": 0.2709,
+      "ci95_joint": [
+        -0.0127,
+        0.0302
+      ],
+      "p_joint": 0.5087
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_interaction",
+      "metric": "f1",
+      "value_first": 0.6339,
+      "value_second": 0.5796,
+      "diff": 0.0543,
+      "ci95": [
+        0.0283,
+        0.0807
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.036,
+        0.14
+      ],
+      "p_joint": 0.2439
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_interaction",
+      "metric": "ece",
+      "value_first": 0.0826,
+      "value_second": 0.1072,
+      "diff": -0.0246,
+      "ci95": [
+        -0.0426,
+        -0.0
+      ],
+      "p_boot": 0.051,
+      "ci95_joint": [
+        -0.0693,
+        0.0279
+      ],
+      "p_joint": 0.3648
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_interaction",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0239,
+      "value_second": 0.018,
+      "diff": 0.0058,
+      "ci95": [
+        0.0028,
+        0.0095
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.0038,
+        0.0158
+      ],
+      "p_joint": 0.2259
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_interaction",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 8,
+      "fp_only_second": 3,
+      "n_benign_conf": 79,
+      "p": 0.2266
+    },
+    {
+      "first": "final_candidate",
+      "second": "text_only",
+      "metric": "fpr_conf",
+      "value_first": 0.3882,
+      "value_second": 0.3122,
+      "diff": 0.0759,
+      "ci95": [
+        -0.0127,
+        0.1646
+      ],
+      "p_boot": 0.091,
+      "ci95_joint": [
+        -0.126,
+        0.2966
+      ],
+      "p_joint": 0.5277
+    },
+    {
+      "first": "final_candidate",
+      "second": "text_only",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3586,
+      "value_second": 0.5738,
+      "diff": -0.2152,
+      "ci95": [
+        -0.3333,
+        -0.0802
+      ],
+      "p_boot": 0.002,
+      "ci95_joint": [
+        -0.3465,
+        -0.0619
+      ],
+      "p_joint": 0.006
+    },
+    {
+      "first": "final_candidate",
+      "second": "text_only",
+      "metric": "auroc",
+      "value_first": 0.6918,
+      "value_second": 0.6249,
+      "diff": 0.0669,
+      "ci95": [
+        0.023,
+        0.1128
+      ],
+      "p_boot": 0.003,
+      "ci95_joint": [
+        0.0201,
+        0.115
+      ],
+      "p_joint": 0.007
+    },
+    {
+      "first": "final_candidate",
+      "second": "text_only",
+      "metric": "f1",
+      "value_first": 0.6339,
+      "value_second": 0.4529,
+      "diff": 0.181,
+      "ci95": [
+        0.1351,
+        0.2284
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        0.0395,
+        0.3638
+      ],
+      "p_joint": 0.002
+    },
+    {
+      "first": "final_candidate",
+      "second": "text_only",
+      "metric": "ece",
+      "value_first": 0.0826,
+      "value_second": 0.1165,
+      "diff": -0.0339,
+      "ci95": [
+        -0.0574,
+        -0.0012
+      ],
+      "p_boot": 0.037,
+      "ci95_joint": [
+        -0.1007,
+        0.036
+      ],
+      "p_joint": 0.4358
+    },
+    {
+      "first": "final_candidate",
+      "second": "text_only",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0239,
+      "value_second": 0.0095,
+      "diff": 0.0144,
+      "ci95": [
+        0.008,
+        0.0219
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        0.0035,
+        0.0267
+      ],
+      "p_joint": 0.01
+    },
+    {
+      "first": "final_candidate",
+      "second": "text_only",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 14,
+      "fp_only_second": 10,
+      "n_benign_conf": 79,
+      "p": 0.5413
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_concat",
+      "metric": "fpr_conf",
+      "value_first": 0.3882,
+      "value_second": 0.3122,
+      "diff": 0.0759,
+      "ci95": [
+        0.0338,
+        0.1224
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.0528,
+        0.2069
+      ],
+      "p_joint": 0.2499
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_concat",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3586,
+      "value_second": 0.4008,
+      "diff": -0.0422,
+      "ci95": [
+        -0.0928,
+        0.0084
+      ],
+      "p_boot": 0.1279,
+      "ci95_joint": [
+        -0.1178,
+        0.0348
+      ],
+      "p_joint": 0.2909
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_concat",
+      "metric": "auroc",
+      "value_first": 0.6918,
+      "value_second": 0.6846,
+      "diff": 0.0072,
+      "ci95": [
+        -0.0059,
+        0.0201
+      ],
+      "p_boot": 0.2899,
+      "ci95_joint": [
+        -0.0151,
+        0.0288
+      ],
+      "p_joint": 0.5207
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_concat",
+      "metric": "f1",
+      "value_first": 0.6339,
+      "value_second": 0.5598,
+      "diff": 0.0741,
+      "ci95": [
+        0.0452,
+        0.105
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        0.0161,
+        0.1429
+      ],
+      "p_joint": 0.013
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_concat",
+      "metric": "ece",
+      "value_first": 0.0826,
+      "value_second": 0.1302,
+      "diff": -0.0476,
+      "ci95": [
+        -0.0634,
+        -0.0194
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.0863,
+        0.0027
+      ],
+      "p_joint": 0.069
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_concat",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0239,
+      "value_second": 0.0187,
+      "diff": 0.0051,
+      "ci95": [
+        0.002,
+        0.0092
+      ],
+      "p_boot": 0.002,
+      "ci95_joint": [
+        -0.0056,
+        0.016
+      ],
+      "p_joint": 0.3508
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_concat",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 8,
+      "fp_only_second": 1,
+      "n_benign_conf": 79,
+      "p": 0.0391
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf",
+      "value_first": 0.3882,
+      "value_second": 0.3882,
+      "diff": 0.0,
+      "ci95": [
+        -0.0464,
+        0.0549
+      ],
+      "p_boot": 1.0,
+      "ci95_joint": [
+        -0.1729,
+        0.1625
+      ],
+      "p_joint": 0.9755
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3586,
+      "value_second": 0.4093,
+      "diff": -0.0506,
+      "ci95": [
+        -0.1139,
+        0.0042
+      ],
+      "p_boot": 0.079,
+      "ci95_joint": [
+        -0.1469,
+        0.0326
+      ],
+      "p_joint": 0.2359
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_hadamard",
+      "metric": "auroc",
+      "value_first": 0.6918,
+      "value_second": 0.678,
+      "diff": 0.0138,
+      "ci95": [
+        -0.0027,
+        0.0308
+      ],
+      "p_boot": 0.1169,
+      "ci95_joint": [
+        -0.0091,
+        0.0369
+      ],
+      "p_joint": 0.2289
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_hadamard",
+      "metric": "f1",
+      "value_first": 0.6339,
+      "value_second": 0.6104,
+      "diff": 0.0235,
+      "ci95": [
+        -0.0007,
+        0.0489
+      ],
+      "p_boot": 0.061,
+      "ci95_joint": [
+        -0.029,
+        0.0782
+      ],
+      "p_joint": 0.3608
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_hadamard",
+      "metric": "ece",
+      "value_first": 0.0826,
+      "value_second": 0.1038,
+      "diff": -0.0212,
+      "ci95": [
+        -0.0371,
+        0.0035
+      ],
+      "p_boot": 0.1009,
+      "ci95_joint": [
+        -0.0528,
+        0.023
+      ],
+      "p_joint": 0.3758
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_hadamard",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0239,
+      "value_second": 0.0227,
+      "diff": 0.0011,
+      "ci95": [
+        -0.0023,
+        0.0052
+      ],
+      "p_boot": 0.5657,
+      "ci95_joint": [
+        -0.0079,
+        0.0098
+      ],
+      "p_joint": 0.8016
+    },
+    {
+      "first": "final_candidate",
+      "second": "clip_hadamard",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 6,
+      "fp_only_second": 5,
+      "n_benign_conf": 79,
+      "p": 1.0
+    },
+    {
+      "first": "final_candidate",
+      "second": "best_iterated",
+      "metric": "fpr_conf",
+      "value_first": 0.3882,
+      "value_second": 0.3713,
+      "diff": 0.0169,
+      "ci95": [
+        0.0042,
+        0.0338
+      ],
+      "p_boot": 0.038,
+      "ci95_joint": [
+        -0.0635,
+        0.1015
+      ],
+      "p_joint": 0.6417
+    },
+    {
+      "first": "final_candidate",
+      "second": "best_iterated",
+      "metric": "fpr_conf_at_tpr60",
+      "value_first": 0.3586,
+      "value_second": 0.3544,
+      "diff": 0.0042,
+      "ci95": [
+        -0.0169,
+        0.0253
+      ],
+      "p_boot": 1.0,
+      "ci95_joint": [
+        -0.0714,
+        0.0747
+      ],
+      "p_joint": 0.9915
+    },
+    {
+      "first": "final_candidate",
+      "second": "best_iterated",
+      "metric": "auroc",
+      "value_first": 0.6918,
+      "value_second": 0.6915,
+      "diff": 0.0003,
+      "ci95": [
+        -0.0016,
+        0.002
+      ],
+      "p_boot": 0.7736,
+      "ci95_joint": [
+        -0.0177,
+        0.0181
+      ],
+      "p_joint": 0.9985
+    },
+    {
+      "first": "final_candidate",
+      "second": "best_iterated",
+      "metric": "f1",
+      "value_first": 0.6339,
+      "value_second": 0.6258,
+      "diff": 0.0081,
+      "ci95": [
+        -0.0019,
+        0.0198
+      ],
+      "p_boot": 0.1319,
+      "ci95_joint": [
+        -0.0293,
+        0.046
+      ],
+      "p_joint": 0.6367
+    },
+    {
+      "first": "final_candidate",
+      "second": "best_iterated",
+      "metric": "ece",
+      "value_first": 0.0826,
+      "value_second": 0.0993,
+      "diff": -0.0167,
+      "ci95": [
+        -0.0286,
+        0.0001
+      ],
+      "p_boot": 0.053,
+      "ci95_joint": [
+        -0.0584,
+        0.0285
+      ],
+      "p_joint": 0.5167
+    },
+    {
+      "first": "final_candidate",
+      "second": "best_iterated",
+      "metric": "aurc_c_diag",
+      "value_first": 0.0239,
+      "value_second": 0.0227,
+      "diff": 0.0012,
+      "ci95": [
+        0.0006,
+        0.0022
+      ],
+      "p_boot": 0.001,
+      "ci95_joint": [
+        -0.0035,
+        0.0058
+      ],
+      "p_joint": 0.4878
+    },
+    {
+      "first": "final_candidate",
+      "second": "best_iterated",
+      "metric": "fpr_conf_mcnemar",
+      "fp_only_first": 2,
+      "fp_only_second": 0,
+      "n_benign_conf": 79,
+      "p": 0.5
+    }
+  ],
+  "routing_diag_vs_classic": {
+    "clip_interaction": {
+      "aurc": {
+        "c": {
+          "value_first": 0.018,
+          "value_second": 0.0283,
+          "diff": -0.0103,
+          "ci95": [
+            -0.015,
+            -0.0057
+          ],
+          "p_boot": 0.001,
+          "ci95_joint": [
+            -0.0167,
+            -0.0045
+          ],
+          "p_joint": 0.001
+        },
+        "g": {
+          "value_first": 0.1787,
+          "value_second": 0.1728,
+          "diff": 0.0059,
+          "ci95": [
+            0.0012,
+            0.0113
+          ],
+          "p_boot": 0.02,
+          "ci95_joint": [
+            -0.0016,
+            0.0155
+          ],
+          "p_joint": 0.1069
+        }
+      },
+      "coverage": {
+        "0.9": {
+          "global_risk": {
+            "value_first": 0.3726,
+            "value_second": 0.3615,
+            "diff": 0.0111,
+            "ci95": [
+              -0.0015,
+              0.0237
+            ],
+            "p_boot": 0.094,
+            "ci95_joint": [
+              -0.0137,
+              0.0335
+            ],
+            "p_joint": 0.3428
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0422,
+            "value_second": 0.0548,
+            "diff": -0.0126,
+            "ci95": [
+              -0.0207,
+              -0.0052
+            ],
+            "p_boot": 0.003,
+            "ci95_joint": [
+              -0.0275,
+              0.0008
+            ],
+            "p_joint": 0.065
+          },
+          "fpr_conf": {
+            "value_first": 0.2711,
+            "value_second": 0.34,
+            "diff": -0.0688,
+            "ci95": [
+              -0.1067,
+              -0.0321
+            ],
+            "p_boot": 0.002,
+            "ci95_joint": [
+              -0.1408,
+              -0.0037
+            ],
+            "p_joint": 0.038
+          }
+        },
+        "0.8": {
+          "global_risk": {
+            "value_first": 0.3675,
+            "value_second": 0.3517,
+            "diff": 0.0158,
+            "ci95": [
+              0.0017,
+              0.0325
+            ],
+            "p_boot": 0.035,
+            "ci95_joint": [
+              -0.0071,
+              0.043
+            ],
+            "p_joint": 0.1649
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0383,
+            "value_second": 0.0558,
+            "diff": -0.0175,
+            "ci95": [
+              -0.0292,
+              -0.01
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.0374,
+              -0.0018
+            ],
+            "p_joint": 0.03
+          },
+          "fpr_conf": {
+            "value_first": 0.2398,
+            "value_second": 0.3375,
+            "diff": -0.0977,
+            "ci95": [
+              -0.1555,
+              -0.0627
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.198,
+              -0.0204
+            ],
+            "p_joint": 0.021
+          }
+        },
+        "0.7": {
+          "global_risk": {
+            "value_first": 0.3505,
+            "value_second": 0.3419,
+            "diff": 0.0086,
+            "ci95": [
+              -0.0048,
+              0.0295
+            ],
+            "p_boot": 0.1709,
+            "ci95_joint": [
+              -0.0163,
+              0.0431
+            ],
+            "p_joint": 0.3818
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0324,
+            "value_second": 0.0581,
+            "diff": -0.0257,
+            "ci95": [
+              -0.039,
+              -0.0114
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.0448,
+              -0.006
+            ],
+            "p_joint": 0.009
+          },
+          "fpr_conf": {
+            "value_first": 0.2015,
+            "value_second": 0.3456,
+            "diff": -0.144,
+            "ci95": [
+              -0.1992,
+              -0.0754
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.2421,
+              -0.0452
+            ],
+            "p_joint": 0.002
+          }
+        }
+      }
+    },
+    "best_iterated": {
+      "aurc": {
+        "c": {
+          "value_first": 0.0227,
+          "value_second": 0.03,
+          "diff": -0.0073,
+          "ci95": [
+            -0.011,
+            -0.004
+          ],
+          "p_boot": 0.001,
+          "ci95_joint": [
+            -0.0124,
+            -0.0031
+          ],
+          "p_joint": 0.002
+        },
+        "g": {
+          "value_first": 0.1702,
+          "value_second": 0.1624,
+          "diff": 0.0078,
+          "ci95": [
+            0.0027,
+            0.0131
+          ],
+          "p_boot": 0.004,
+          "ci95_joint": [
+            0.0007,
+            0.0147
+          ],
+          "p_joint": 0.031
+        }
+      },
+      "coverage": {
+        "0.9": {
+          "global_risk": {
+            "value_first": 0.3607,
+            "value_second": 0.3519,
+            "diff": 0.0089,
+            "ci95": [
+              -0.0044,
+              0.0207
+            ],
+            "p_boot": 0.1949,
+            "ci95_joint": [
+              -0.0079,
+              0.0244
+            ],
+            "p_joint": 0.3028
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0437,
+            "value_second": 0.06,
+            "diff": -0.0163,
+            "ci95": [
+              -0.0222,
+              -0.0096
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.0295,
+              -0.0025
+            ],
+            "p_joint": 0.024
+          },
+          "fpr_conf": {
+            "value_first": 0.2837,
+            "value_second": 0.3677,
+            "diff": -0.084,
+            "ci95": [
+              -0.1133,
+              -0.0508
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.1455,
+              -0.0231
+            ],
+            "p_joint": 0.007
+          }
+        },
+        "0.8": {
+          "global_risk": {
+            "value_first": 0.3525,
+            "value_second": 0.3383,
+            "diff": 0.0142,
+            "ci95": [
+              -0.0017,
+              0.0283
+            ],
+            "p_boot": 0.082,
+            "ci95_joint": [
+              -0.0101,
+              0.0391
+            ],
+            "p_joint": 0.2169
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0433,
+            "value_second": 0.0575,
+            "diff": -0.0142,
+            "ci95": [
+              -0.0242,
+              -0.005
+            ],
+            "p_boot": 0.004,
+            "ci95_joint": [
+              -0.0278,
+              -0.0025
+            ],
+            "p_joint": 0.017
+          },
+          "fpr_conf": {
+            "value_first": 0.2668,
+            "value_second": 0.3504,
+            "diff": -0.0836,
+            "ci95": [
+              -0.1372,
+              -0.0373
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.156,
+              -0.0261
+            ],
+            "p_joint": 0.003
+          }
+        },
+        "0.7": {
+          "global_risk": {
+            "value_first": 0.3324,
+            "value_second": 0.3238,
+            "diff": 0.0086,
+            "ci95": [
+              -0.0057,
+              0.0295
+            ],
+            "p_boot": 0.2179,
+            "ci95_joint": [
+              -0.0109,
+              0.0347
+            ],
+            "p_joint": 0.3058
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0419,
+            "value_second": 0.06,
+            "diff": -0.0181,
+            "ci95": [
+              -0.0267,
+              -0.0076
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.0315,
+              -0.0036
+            ],
+            "p_joint": 0.015
+          },
+          "fpr_conf": {
+            "value_first": 0.255,
+            "value_second": 0.3571,
+            "diff": -0.1022,
+            "ci95": [
+              -0.1402,
+              -0.0487
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.1661,
+              -0.0304
+            ],
+            "p_joint": 0.012
+          }
+        }
+      }
+    },
+    "final_candidate": {
+      "aurc": {
+        "c": {
+          "value_first": 0.0239,
+          "value_second": 0.0319,
+          "diff": -0.0081,
+          "ci95": [
+            -0.0118,
+            -0.0046
+          ],
+          "p_boot": 0.001,
+          "ci95_joint": [
+            -0.0133,
+            -0.0034
+          ],
+          "p_joint": 0.001
+        },
+        "g": {
+          "value_first": 0.1698,
+          "value_second": 0.1615,
+          "diff": 0.0084,
+          "ci95": [
+            0.0021,
+            0.0133
+          ],
+          "p_boot": 0.005,
+          "ci95_joint": [
+            0.0005,
+            0.0146
+          ],
+          "p_joint": 0.036
+        }
+      },
+      "coverage": {
+        "0.9": {
+          "global_risk": {
+            "value_first": 0.3622,
+            "value_second": 0.3548,
+            "diff": 0.0074,
+            "ci95": [
+              -0.0067,
+              0.0178
+            ],
+            "p_boot": 0.3408,
+            "ci95_joint": [
+              -0.0111,
+              0.022
+            ],
+            "p_joint": 0.4558
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0489,
+            "value_second": 0.063,
+            "diff": -0.0141,
+            "ci95": [
+              -0.0207,
+              -0.0074
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.0258,
+              -0.0036
+            ],
+            "p_joint": 0.009
+          },
+          "fpr_conf": {
+            "value_first": 0.3131,
+            "value_second": 0.3897,
+            "diff": -0.0766,
+            "ci95": [
+              -0.1086,
+              -0.0459
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.1274,
+              -0.0287
+            ],
+            "p_joint": 0.007
+          }
+        },
+        "0.8": {
+          "global_risk": {
+            "value_first": 0.3575,
+            "value_second": 0.3342,
+            "diff": 0.0233,
+            "ci95": [
+              0.005,
+              0.0358
+            ],
+            "p_boot": 0.012,
+            "ci95_joint": [
+              -0.0058,
+              0.0474
+            ],
+            "p_joint": 0.1119
+          },
+          "conf_fp_rate": {
+            "value_first": 0.045,
+            "value_second": 0.0617,
+            "diff": -0.0167,
+            "ci95": [
+              -0.0258,
+              -0.0083
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.0331,
+              -0.0021
+            ],
+            "p_joint": 0.029
+          },
+          "fpr_conf": {
+            "value_first": 0.2814,
+            "value_second": 0.3783,
+            "diff": -0.0969,
+            "ci95": [
+              -0.1417,
+              -0.0515
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.1782,
+              -0.0263
+            ],
+            "p_joint": 0.008
+          }
+        },
+        "0.7": {
+          "global_risk": {
+            "value_first": 0.3371,
+            "value_second": 0.3143,
+            "diff": 0.0229,
+            "ci95": [
+              0.0029,
+              0.0429
+            ],
+            "p_boot": 0.028,
+            "ci95_joint": [
+              -0.0029,
+              0.0508
+            ],
+            "p_joint": 0.091
+          },
+          "conf_fp_rate": {
+            "value_first": 0.0457,
+            "value_second": 0.0629,
+            "diff": -0.0171,
+            "ci95": [
+              -0.0286,
+              -0.0076
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.0334,
+              -0.004
+            ],
+            "p_joint": 0.009
+          },
+          "fpr_conf": {
+            "value_first": 0.2742,
+            "value_second": 0.3744,
+            "diff": -0.1002,
+            "ci95": [
+              -0.1504,
+              -0.0538
+            ],
+            "p_boot": 0.001,
+            "ci95_joint": [
+              -0.1743,
+              -0.0421
+            ],
+            "p_joint": 0.001
+          }
+        }
+      }
+    }
+  },
+  "hitl": {
+    "clip_interaction": {
+      "curves": {
+        "classic": {
+          "1.00": {
+            "global_risk": {
+              "mean": 0.3773,
+              "ci95": [
+                0.344,
+                0.4133
+              ],
+              "ci95_joint": [
+                0.3338,
+                0.4223
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0547,
+              "ci95": [
+                0.0407,
+                0.07
+              ],
+              "ci95_joint": [
+                0.0351,
+                0.0769
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.346,
+              "ci95": [
+                0.2574,
+                0.443
+              ],
+              "ci95_joint": [
+                0.2222,
+                0.4868
+              ]
+            },
+            "lift": {
+              "mean": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci95_joint": [
+                1.0,
+                1.0
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5467,
+              "ci95": [
+                0.4067,
+                0.7
+              ],
+              "ci95_joint": [
+                0.351,
+                0.7692
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0933,
+              "ci95": [
+                0.8133,
+                1.4
+              ],
+              "ci95_joint": [
+                0.702,
+                1.5383
+              ]
+            },
+            "cost_50": {
+              "mean": 2.7333,
+              "ci95": [
+                2.0333,
+                3.5
+              ],
+              "ci95_joint": [
+                1.755,
+                3.8458
+              ]
+            }
+          },
+          "0.95": {
+            "global_risk": {
+              "mean": 0.3726,
+              "ci95": [
+                0.3375,
+                0.4105
+              ],
+              "ci95_joint": [
+                0.3297,
+                0.4162
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.054,
+              "ci95": [
+                0.04,
+                0.0702
+              ],
+              "ci95_joint": [
+                0.0331,
+                0.0779
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3389,
+              "ci95": [
+                0.2502,
+                0.44
+              ],
+              "ci95_joint": [
+                0.2089,
+                0.4871
+              ]
+            },
+            "lift": {
+              "mean": 1.3091,
+              "ci95": [
+                0.2299,
+                2.7501
+              ],
+              "ci95_joint": [
+                -0.1362,
+                3.297
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5633,
+              "ci95": [
+                0.4298,
+                0.7167
+              ],
+              "ci95_joint": [
+                0.3645,
+                0.79
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0767,
+              "ci95": [
+                0.8097,
+                1.3833
+              ],
+              "ci95_joint": [
+                0.6791,
+                1.53
+              ]
+            },
+            "cost_50": {
+              "mean": 2.6167,
+              "ci95": [
+                1.9492,
+                3.3833
+              ],
+              "ci95_joint": [
+                1.6226,
+                3.75
+              ]
+            }
+          },
+          "0.90": {
+            "global_risk": {
+              "mean": 0.3615,
+              "ci95": [
+                0.3244,
+                0.4008
+              ],
+              "ci95_joint": [
+                0.3183,
+                0.4072
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0548,
+              "ci95": [
+                0.0393,
+                0.0711
+              ],
+              "ci95_joint": [
+                0.0312,
+                0.081
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.34,
+              "ci95": [
+                0.2427,
+                0.4405
+              ],
+              "ci95_joint": [
+                0.1924,
+                0.5041
+              ]
+            },
+            "lift": {
+              "mean": 1.0662,
+              "ci95": [
+                0.4097,
+                2.0949
+              ],
+              "ci95_joint": [
+                -0.0061,
+                2.8701
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5933,
+              "ci95": [
+                0.4533,
+                0.7402
+              ],
+              "ci95_joint": [
+                0.3805,
+                0.8292
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0867,
+              "ci95": [
+                0.8067,
+                1.3803
+              ],
+              "ci95_joint": [
+                0.661,
+                1.5583
+              ]
+            },
+            "cost_50": {
+              "mean": 2.5667,
+              "ci95": [
+                1.8667,
+                3.3008
+              ],
+              "ci95_joint": [
+                1.5025,
+                3.7458
+              ]
+            }
+          },
+          "0.85": {
+            "global_risk": {
+              "mean": 0.3561,
+              "ci95": [
+                0.3176,
+                0.3961
+              ],
+              "ci95_joint": [
+                0.3121,
+                0.4015
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0549,
+              "ci95": [
+                0.0392,
+                0.0722
+              ],
+              "ci95_joint": [
+                0.0304,
+                0.0836
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3396,
+              "ci95": [
+                0.2436,
+                0.4445
+              ],
+              "ci95_joint": [
+                0.189,
+                0.5116
+              ]
+            },
+            "lift": {
+              "mean": 1.0583,
+              "ci95": [
+                0.4149,
+                1.7969
+              ],
+              "ci95_joint": [
+                0.1504,
+                2.2866
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6167,
+              "ci95": [
+                0.4833,
+                0.7633
+              ],
+              "ci95_joint": [
+                0.4082,
+                0.8606
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0833,
+              "ci95": [
+                0.8167,
+                1.3767
+              ],
+              "ci95_joint": [
+                0.6664,
+                1.5713
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4833,
+              "ci95": [
+                1.8167,
+                3.2167
+              ],
+              "ci95_joint": [
+                1.441,
+                3.7032
+              ]
+            }
+          },
+          "0.80": {
+            "global_risk": {
+              "mean": 0.3517,
+              "ci95": [
+                0.3108,
+                0.3908
+              ],
+              "ci95_joint": [
+                0.305,
+                0.3981
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0558,
+              "ci95": [
+                0.0392,
+                0.0742
+              ],
+              "ci95_joint": [
+                0.031,
+                0.085
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3375,
+              "ci95": [
+                0.2396,
+                0.4479
+              ],
+              "ci95_joint": [
+                0.1906,
+                0.5096
+              ]
+            },
+            "lift": {
+              "mean": 0.976,
+              "ci95": [
+                0.4782,
+                1.5243
+              ],
+              "ci95_joint": [
+                0.2285,
+                1.8787
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6467,
+              "ci95": [
+                0.5133,
+                0.7933
+              ],
+              "ci95_joint": [
+                0.448,
+                0.8797
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0933,
+              "ci95": [
+                0.8267,
+                1.3867
+              ],
+              "ci95_joint": [
+                0.696,
+                1.5594
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4333,
+              "ci95": [
+                1.7667,
+                3.1667
+              ],
+              "ci95_joint": [
+                1.4399,
+                3.5985
+              ]
+            }
+          },
+          "0.75": {
+            "global_risk": {
+              "mean": 0.3467,
+              "ci95": [
+                0.3049,
+                0.3893
+              ],
+              "ci95_joint": [
+                0.2987,
+                0.3941
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0578,
+              "ci95": [
+                0.0391,
+                0.0773
+              ],
+              "ci95_joint": [
+                0.0327,
+                0.0851
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.341,
+              "ci95": [
+                0.2359,
+                0.4516
+              ],
+              "ci95_joint": [
+                0.1918,
+                0.5055
+              ]
+            },
+            "lift": {
+              "mean": 0.8593,
+              "ci95": [
+                0.4736,
+                1.3572
+              ],
+              "ci95_joint": [
+                0.3314,
+                1.5509
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6833,
+              "ci95": [
+                0.5433,
+                0.83
+              ],
+              "ci95_joint": [
+                0.495,
+                0.888
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1167,
+              "ci95": [
+                0.8367,
+                1.41
+              ],
+              "ci95_joint": [
+                0.74,
+                1.526
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4167,
+              "ci95": [
+                1.7167,
+                3.15
+              ],
+              "ci95_joint": [
+                1.4751,
+                3.4399
+              ]
+            }
+          },
+          "0.70": {
+            "global_risk": {
+              "mean": 0.3419,
+              "ci95": [
+                0.2962,
+                0.3848
+              ],
+              "ci95_joint": [
+                0.2861,
+                0.392
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0581,
+              "ci95": [
+                0.0371,
+                0.0781
+              ],
+              "ci95_joint": [
+                0.0332,
+                0.0841
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3456,
+              "ci95": [
+                0.2272,
+                0.4552
+              ],
+              "ci95_joint": [
+                0.1947,
+                0.5004
+              ]
+            },
+            "lift": {
+              "mean": 0.8468,
+              "ci95": [
+                0.5473,
+                1.3269
+              ],
+              "ci95_joint": [
+                0.4497,
+                1.4256
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7067,
+              "ci95": [
+                0.56,
+                0.8467
+              ],
+              "ci95_joint": [
+                0.5325,
+                0.889
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1133,
+              "ci95": [
+                0.82,
+                1.3933
+              ],
+              "ci95_joint": [
+                0.765,
+                1.478
+              ]
+            },
+            "cost_50": {
+              "mean": 2.3333,
+              "ci95": [
+                1.6,
+                3.0333
+              ],
+              "ci95_joint": [
+                1.4625,
+                3.2449
+              ]
+            }
+          },
+          "0.65": {
+            "global_risk": {
+              "mean": 0.3323,
+              "ci95": [
+                0.287,
+                0.3776
+              ],
+              "ci95_joint": [
+                0.2743,
+                0.3857
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0556,
+              "ci95": [
+                0.036,
+                0.0772
+              ],
+              "ci95_joint": [
+                0.0328,
+                0.0819
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3309,
+              "ci95": [
+                0.2192,
+                0.4509
+              ],
+              "ci95_joint": [
+                0.1898,
+                0.4958
+              ]
+            },
+            "lift": {
+              "mean": 0.9633,
+              "ci95": [
+                0.6006,
+                1.356
+              ],
+              "ci95_joint": [
+                0.5232,
+                1.4392
+              ]
+            },
+            "cost_10": {
+              "mean": 0.712,
+              "ci95": [
+                0.5853,
+                0.852
+              ],
+              "ci95_joint": [
+                0.5645,
+                0.8826
+              ]
+            },
+            "cost_20": {
+              "mean": 1.072,
+              "ci95": [
+                0.8187,
+                1.352
+              ],
+              "ci95_joint": [
+                0.7769,
+                1.4131
+              ]
+            },
+            "cost_50": {
+              "mean": 2.152,
+              "ci95": [
+                1.5187,
+                2.852
+              ],
+              "ci95_joint": [
+                1.4144,
+                3.0048
+              ]
+            }
+          },
+          "0.60": {
+            "global_risk": {
+              "mean": 0.3267,
+              "ci95": [
+                0.2822,
+                0.3744
+              ],
+              "ci95_joint": [
+                0.2712,
+                0.3826
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0578,
+              "ci95": [
+                0.0367,
+                0.0811
+              ],
+              "ci95_joint": [
+                0.0342,
+                0.0844
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3384,
+              "ci95": [
+                0.2203,
+                0.4619
+              ],
+              "ci95_joint": [
+                0.1963,
+                0.5048
+              ]
+            },
+            "lift": {
+              "mean": 0.8968,
+              "ci95": [
+                0.5832,
+                1.2688
+              ],
+              "ci95_joint": [
+                0.5003,
+                1.3521
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7467,
+              "ci95": [
+                0.62,
+                0.8867
+              ],
+              "ci95_joint": [
+                0.6051,
+                0.9067
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0933,
+              "ci95": [
+                0.84,
+                1.3733
+              ],
+              "ci95_joint": [
+                0.8103,
+                1.4133
+              ]
+            },
+            "cost_50": {
+              "mean": 2.1333,
+              "ci95": [
+                1.5,
+                2.8333
+              ],
+              "ci95_joint": [
+                1.4257,
+                2.9334
+              ]
+            }
+          },
+          "0.55": {
+            "global_risk": {
+              "mean": 0.3212,
+              "ci95": [
+                0.2727,
+                0.3697
+              ],
+              "ci95_joint": [
+                0.2619,
+                0.377
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0594,
+              "ci95": [
+                0.0364,
+                0.0836
+              ],
+              "ci95_joint": [
+                0.0337,
+                0.0872
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3487,
+              "ci95": [
+                0.2203,
+                0.4743
+              ],
+              "ci95_joint": [
+                0.1942,
+                0.5233
+              ]
+            },
+            "lift": {
+              "mean": 0.8782,
+              "ci95": [
+                0.5783,
+                1.226
+              ],
+              "ci95_joint": [
+                0.4822,
+                1.3132
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7767,
+              "ci95": [
+                0.65,
+                0.91
+              ],
+              "ci95_joint": [
+                0.6352,
+                0.9293
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1033,
+              "ci95": [
+                0.85,
+                1.37
+              ],
+              "ci95_joint": [
+                0.8203,
+                1.4087
+              ]
+            },
+            "cost_50": {
+              "mean": 2.0833,
+              "ci95": [
+                1.45,
+                2.75
+              ],
+              "ci95_joint": [
+                1.3758,
+                2.8466
+              ]
+            }
+          },
+          "0.50": {
+            "global_risk": {
+              "mean": 0.3133,
+              "ci95": [
+                0.264,
+                0.3653
+              ],
+              "ci95_joint": [
+                0.2541,
+                0.3723
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.06,
+              "ci95": [
+                0.036,
+                0.0867
+              ],
+              "ci95_joint": [
+                0.033,
+                0.0886
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.352,
+              "ci95": [
+                0.2167,
+                0.4815
+              ],
+              "ci95_joint": [
+                0.1857,
+                0.518
+              ]
+            },
+            "lift": {
+              "mean": 0.8852,
+              "ci95": [
+                0.6149,
+                1.2003
+              ],
+              "ci95_joint": [
+                0.5065,
+                1.2879
+              ]
+            },
+            "cost_10": {
+              "mean": 0.8,
+              "ci95": [
+                0.68,
+                0.9333
+              ],
+              "ci95_joint": [
+                0.6651,
+                0.943
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1,
+              "ci95": [
+                0.86,
+                1.3667
+              ],
+              "ci95_joint": [
+                0.8303,
+                1.386
+              ]
+            },
+            "cost_50": {
+              "mean": 2.0,
+              "ci95": [
+                1.4,
+                2.6667
+              ],
+              "ci95_joint": [
+                1.3257,
+                2.715
+              ]
+            }
+          }
+        },
+        "diagnostic": {
+          "1.00": {
+            "global_risk": {
+              "mean": 0.3773,
+              "ci95": [
+                0.344,
+                0.4133
+              ],
+              "ci95_joint": [
+                0.3338,
+                0.4223
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0547,
+              "ci95": [
+                0.0407,
+                0.07
+              ],
+              "ci95_joint": [
+                0.0351,
+                0.0769
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.346,
+              "ci95": [
+                0.2574,
+                0.443
+              ],
+              "ci95_joint": [
+                0.2222,
+                0.4868
+              ]
+            },
+            "lift": {
+              "mean": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci95_joint": [
+                1.0,
+                1.0
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5467,
+              "ci95": [
+                0.4067,
+                0.7
+              ],
+              "ci95_joint": [
+                0.351,
+                0.7692
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0933,
+              "ci95": [
+                0.8133,
+                1.4
+              ],
+              "ci95_joint": [
+                0.702,
+                1.5383
+              ]
+            },
+            "cost_50": {
+              "mean": 2.7333,
+              "ci95": [
+                2.0333,
+                3.5
+              ],
+              "ci95_joint": [
+                1.755,
+                3.8458
+              ]
+            }
+          },
+          "0.95": {
+            "global_risk": {
+              "mean": 0.3768,
+              "ci95": [
+                0.3425,
+                0.4133
+              ],
+              "ci95_joint": [
+                0.3312,
+                0.4244
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0498,
+              "ci95": [
+                0.0351,
+                0.066
+              ],
+              "ci95_joint": [
+                0.0311,
+                0.0701
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3147,
+              "ci95": [
+                0.2236,
+                0.4139
+              ],
+              "ci95_joint": [
+                0.1959,
+                0.4489
+              ]
+            },
+            "lift": {
+              "mean": 2.6036,
+              "ci95": [
+                1.1855,
+                4.7289
+              ],
+              "ci95_joint": [
+                0.3767,
+                5.5985
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5233,
+              "ci95": [
+                0.3833,
+                0.6767
+              ],
+              "ci95_joint": [
+                0.3453,
+                0.7155
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9967,
+              "ci95": [
+                0.7167,
+                1.3033
+              ],
+              "ci95_joint": [
+                0.6406,
+                1.381
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4167,
+              "ci95": [
+                1.7167,
+                3.1833
+              ],
+              "ci95_joint": [
+                1.5266,
+                3.3774
+              ]
+            }
+          },
+          "0.90": {
+            "global_risk": {
+              "mean": 0.3726,
+              "ci95": [
+                0.3385,
+                0.4096
+              ],
+              "ci95_joint": [
+                0.3219,
+                0.4216
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0422,
+              "ci95": [
+                0.0281,
+                0.0578
+              ],
+              "ci95_joint": [
+                0.0243,
+                0.0612
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2711,
+              "ci95": [
+                0.1819,
+                0.3709
+              ],
+              "ci95_joint": [
+                0.1559,
+                0.3986
+              ]
+            },
+            "lift": {
+              "mean": 3.0031,
+              "ci95": [
+                1.7741,
+                4.2929
+              ],
+              "ci95_joint": [
+                1.3851,
+                4.7632
+              ]
+            },
+            "cost_10": {
+              "mean": 0.48,
+              "ci95": [
+                0.3533,
+                0.62
+              ],
+              "ci95_joint": [
+                0.319,
+                0.6505
+              ]
+            },
+            "cost_20": {
+              "mean": 0.86,
+              "ci95": [
+                0.6067,
+                1.14
+              ],
+              "ci95_joint": [
+                0.538,
+                1.2011
+              ]
+            },
+            "cost_50": {
+              "mean": 2.0,
+              "ci95": [
+                1.3667,
+                2.7
+              ],
+              "ci95_joint": [
+                1.1951,
+                2.8526
+              ]
+            }
+          },
+          "0.85": {
+            "global_risk": {
+              "mean": 0.3741,
+              "ci95": [
+                0.338,
+                0.4094
+              ],
+              "ci95_joint": [
+                0.3205,
+                0.4235
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0384,
+              "ci95": [
+                0.0243,
+                0.0541
+              ],
+              "ci95_joint": [
+                0.0198,
+                0.0582
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2457,
+              "ci95": [
+                0.1577,
+                0.3447
+              ],
+              "ci95_joint": [
+                0.1255,
+                0.3763
+              ]
+            },
+            "lift": {
+              "mean": 2.6503,
+              "ci95": [
+                1.7542,
+                3.6058
+              ],
+              "ci95_joint": [
+                1.2247,
+                4.1697
+              ]
+            },
+            "cost_10": {
+              "mean": 0.4767,
+              "ci95": [
+                0.3567,
+                0.61
+              ],
+              "ci95_joint": [
+                0.318,
+                0.6449
+              ]
+            },
+            "cost_20": {
+              "mean": 0.8033,
+              "ci95": [
+                0.5633,
+                1.07
+              ],
+              "ci95_joint": [
+                0.486,
+                1.1397
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7833,
+              "ci95": [
+                1.1833,
+                2.45
+              ],
+              "ci95_joint": [
+                0.99,
+                2.6244
+              ]
+            }
+          },
+          "0.80": {
+            "global_risk": {
+              "mean": 0.3675,
+              "ci95": [
+                0.3317,
+                0.4042
+              ],
+              "ci95_joint": [
+                0.3154,
+                0.4182
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0383,
+              "ci95": [
+                0.0233,
+                0.0533
+              ],
+              "ci95_joint": [
+                0.0147,
+                0.061
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2398,
+              "ci95": [
+                0.1462,
+                0.3311
+              ],
+              "ci95_joint": [
+                0.0925,
+                0.3842
+              ]
+            },
+            "lift": {
+              "mean": 2.1877,
+              "ci95": [
+                1.6144,
+                2.9805
+              ],
+              "ci95_joint": [
+                1.0155,
+                3.6393
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5067,
+              "ci95": [
+                0.3867,
+                0.6267
+              ],
+              "ci95_joint": [
+                0.3177,
+                0.6877
+              ]
+            },
+            "cost_20": {
+              "mean": 0.8133,
+              "ci95": [
+                0.5733,
+                1.0533
+              ],
+              "ci95_joint": [
+                0.4353,
+                1.1754
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7333,
+              "ci95": [
+                1.1333,
+                2.3333
+              ],
+              "ci95_joint": [
+                0.7884,
+                2.6384
+              ]
+            }
+          },
+          "0.75": {
+            "global_risk": {
+              "mean": 0.3582,
+              "ci95": [
+                0.3209,
+                0.3964
+              ],
+              "ci95_joint": [
+                0.3056,
+                0.4078
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0329,
+              "ci95": [
+                0.0204,
+                0.0489
+              ],
+              "ci95_joint": [
+                0.0092,
+                0.061
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2049,
+              "ci95": [
+                0.1272,
+                0.3044
+              ],
+              "ci95_joint": [
+                0.0586,
+                0.3844
+              ]
+            },
+            "lift": {
+              "mean": 2.2346,
+              "ci95": [
+                1.6524,
+                2.7323
+              ],
+              "ci95_joint": [
+                1.128,
+                3.3189
+              ]
+            },
+            "cost_10": {
+              "mean": 0.4967,
+              "ci95": [
+                0.4033,
+                0.6167
+              ],
+              "ci95_joint": [
+                0.3193,
+                0.7073
+              ]
+            },
+            "cost_20": {
+              "mean": 0.7433,
+              "ci95": [
+                0.5567,
+                0.9833
+              ],
+              "ci95_joint": [
+                0.3886,
+                1.1646
+              ]
+            },
+            "cost_50": {
+              "mean": 1.4833,
+              "ci95": [
+                1.0167,
+                2.0833
+              ],
+              "ci95_joint": [
+                0.5966,
+                2.5365
+              ]
+            }
+          },
+          "0.70": {
+            "global_risk": {
+              "mean": 0.3505,
+              "ci95": [
+                0.3143,
+                0.3914
+              ],
+              "ci95_joint": [
+                0.3049,
+                0.4011
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0324,
+              "ci95": [
+                0.019,
+                0.0476
+              ],
+              "ci95_joint": [
+                0.0083,
+                0.0622
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2015,
+              "ci95": [
+                0.1216,
+                0.2979
+              ],
+              "ci95_joint": [
+                0.05,
+                0.3898
+              ]
+            },
+            "lift": {
+              "mean": 1.9915,
+              "ci95": [
+                1.5343,
+                2.437
+              ],
+              "ci95_joint": [
+                1.1628,
+                2.8656
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5267,
+              "ci95": [
+                0.4333,
+                0.6333
+              ],
+              "ci95_joint": [
+                0.3583,
+                0.7352
+              ]
+            },
+            "cost_20": {
+              "mean": 0.7533,
+              "ci95": [
+                0.5667,
+                0.9667
+              ],
+              "ci95_joint": [
+                0.4167,
+                1.1703
+              ]
+            },
+            "cost_50": {
+              "mean": 1.4333,
+              "ci95": [
+                0.9667,
+                1.9667
+              ],
+              "ci95_joint": [
+                0.5916,
+                2.4758
+              ]
+            }
+          },
+          "0.65": {
+            "global_risk": {
+              "mean": 0.3488,
+              "ci95": [
+                0.3097,
+                0.3899
+              ],
+              "ci95_joint": [
+                0.2973,
+                0.3991
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0319,
+              "ci95": [
+                0.0175,
+                0.0473
+              ],
+              "ci95_joint": [
+                0.0077,
+                0.0609
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.1926,
+              "ci95": [
+                0.1117,
+                0.2875
+              ],
+              "ci95_joint": [
+                0.0461,
+                0.3709
+              ]
+            },
+            "lift": {
+              "mean": 1.8042,
+              "ci95": [
+                1.4368,
+                2.1911
+              ],
+              "ci95_joint": [
+                1.1115,
+                2.4803
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5587,
+              "ci95": [
+                0.4653,
+                0.6587
+              ],
+              "ci95_joint": [
+                0.402,
+                0.7463
+              ]
+            },
+            "cost_20": {
+              "mean": 0.7653,
+              "ci95": [
+                0.5787,
+                0.9653
+              ],
+              "ci95_joint": [
+                0.452,
+                1.1407
+              ]
+            },
+            "cost_50": {
+              "mean": 1.3853,
+              "ci95": [
+                0.9187,
+                1.8853
+              ],
+              "ci95_joint": [
+                0.602,
+                2.3237
+              ]
+            }
+          },
+          "0.60": {
+            "global_risk": {
+              "mean": 0.3433,
+              "ci95": [
+                0.3022,
+                0.3867
+              ],
+              "ci95_joint": [
+                0.2901,
+                0.3961
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0289,
+              "ci95": [
+                0.0156,
+                0.0456
+              ],
+              "ci95_joint": [
+                0.0074,
+                0.0582
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.1808,
+              "ci95": [
+                0.098,
+                0.281
+              ],
+              "ci95_joint": [
+                0.0431,
+                0.3591
+              ]
+            },
+            "lift": {
+              "mean": 1.722,
+              "ci95": [
+                1.3801,
+                2.0266
+              ],
+              "ci95_joint": [
+                1.1681,
+                2.2415
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5733,
+              "ci95": [
+                0.4933,
+                0.6733
+              ],
+              "ci95_joint": [
+                0.4442,
+                0.7492
+              ]
+            },
+            "cost_20": {
+              "mean": 0.7467,
+              "ci95": [
+                0.5867,
+                0.9467
+              ],
+              "ci95_joint": [
+                0.4884,
+                1.0983
+              ]
+            },
+            "cost_50": {
+              "mean": 1.2667,
+              "ci95": [
+                0.8667,
+                1.7667
+              ],
+              "ci95_joint": [
+                0.6209,
+                2.1458
+              ]
+            }
+          },
+          "0.55": {
+            "global_risk": {
+              "mean": 0.3321,
+              "ci95": [
+                0.2909,
+                0.3782
+              ],
+              "ci95_joint": [
+                0.2783,
+                0.389
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0255,
+              "ci95": [
+                0.0133,
+                0.0436
+              ],
+              "ci95_joint": [
+                0.006,
+                0.0553
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.163,
+              "ci95": [
+                0.0852,
+                0.2705
+              ],
+              "ci95_joint": [
+                0.034,
+                0.3544
+              ]
+            },
+            "lift": {
+              "mean": 1.6682,
+              "ci95": [
+                1.3668,
+                1.9068
+              ],
+              "ci95_joint": [
+                1.1889,
+                2.0486
+              ]
+            },
+            "cost_10": {
+              "mean": 0.59,
+              "ci95": [
+                0.5233,
+                0.69
+              ],
+              "ci95_joint": [
+                0.483,
+                0.754
+              ]
+            },
+            "cost_20": {
+              "mean": 0.73,
+              "ci95": [
+                0.5967,
+                0.93
+              ],
+              "ci95_joint": [
+                0.516,
+                1.058
+              ]
+            },
+            "cost_50": {
+              "mean": 1.15,
+              "ci95": [
+                0.8167,
+                1.65
+              ],
+              "ci95_joint": [
+                0.6151,
+                1.9699
+              ]
+            }
+          },
+          "0.50": {
+            "global_risk": {
+              "mean": 0.324,
+              "ci95": [
+                0.28,
+                0.3707
+              ],
+              "ci95_joint": [
+                0.2698,
+                0.3805
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0253,
+              "ci95": [
+                0.0107,
+                0.044
+              ],
+              "ci95_joint": [
+                0.0046,
+                0.0547
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.1637,
+              "ci95": [
+                0.0759,
+                0.267
+              ],
+              "ci95_joint": [
+                0.023,
+                0.346
+              ]
+            },
+            "lift": {
+              "mean": 1.5477,
+              "ci95": [
+                1.2835,
+                1.7778
+              ],
+              "ci95_joint": [
+                1.1247,
+                1.9016
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6267,
+              "ci95": [
+                0.5533,
+                0.72
+              ],
+              "ci95_joint": [
+                0.5228,
+                0.7735
+              ]
+            },
+            "cost_20": {
+              "mean": 0.7533,
+              "ci95": [
+                0.6067,
+                0.94
+              ],
+              "ci95_joint": [
+                0.5457,
+                1.047
+              ]
+            },
+            "cost_50": {
+              "mean": 1.1333,
+              "ci95": [
+                0.7667,
+                1.6
+              ],
+              "ci95_joint": [
+                0.6142,
+                1.8674
+              ]
+            }
+          }
+        }
+      },
+      "recommendation": {
+        "lambda_10": {
+          "coverage": 0.85,
+          "review_fraction": 0.15,
+          "cost_full_automation": 0.5467,
+          "cost_at_operating_point": 0.4767,
+          "cost_reduction": {
+            "mean": 0.07,
+            "ci95": [
+              -0.01,
+              0.1633
+            ],
+            "ci95_joint": [
+              -0.0635,
+              0.2198
+            ]
+          },
+          "queue_lift": {
+            "mean": 2.6503,
+            "ci95": [
+              1.7542,
+              3.6058
+            ],
+            "ci95_joint": [
+              1.2247,
+              4.1697
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2457,
+            "ci95": [
+              0.1577,
+              0.3447
+            ],
+            "ci95_joint": [
+              0.1255,
+              0.3763
+            ]
+          }
+        },
+        "lambda_20": {
+          "coverage": 0.75,
+          "review_fraction": 0.25,
+          "cost_full_automation": 1.0933,
+          "cost_at_operating_point": 0.7433,
+          "cost_reduction": {
+            "mean": 0.35,
+            "ci95": [
+              0.15,
+              0.55
+            ],
+            "ci95_joint": [
+              0.0443,
+              0.671
+            ]
+          },
+          "queue_lift": {
+            "mean": 2.2346,
+            "ci95": [
+              1.6524,
+              2.7323
+            ],
+            "ci95_joint": [
+              1.128,
+              3.3189
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2049,
+            "ci95": [
+              0.1272,
+              0.3044
+            ],
+            "ci95_joint": [
+              0.0586,
+              0.3844
+            ]
+          }
+        },
+        "lambda_50": {
+          "coverage": 0.7,
+          "review_fraction": 0.3,
+          "cost_full_automation": 2.7333,
+          "cost_at_operating_point": 1.4333,
+          "cost_reduction": {
+            "mean": 1.3,
+            "ci95": [
+              0.7667,
+              1.8333
+            ],
+            "ci95_joint": [
+              0.5775,
+              2.0828
+            ]
+          },
+          "queue_lift": {
+            "mean": 1.9915,
+            "ci95": [
+              1.5343,
+              2.437
+            ],
+            "ci95_joint": [
+              1.1628,
+              2.8656
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2015,
+            "ci95": [
+              0.1216,
+              0.2979
+            ],
+            "ci95_joint": [
+              0.05,
+              0.3898
+            ]
+          }
+        }
+      }
+    },
+    "best_iterated": {
+      "curves": {
+        "classic": {
+          "1.00": {
+            "global_risk": {
+              "mean": 0.37,
+              "ci95": [
+                0.3353,
+                0.4073
+              ],
+              "ci95_joint": [
+                0.33,
+                0.4153
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0587,
+              "ci95": [
+                0.044,
+                0.074
+              ],
+              "ci95_joint": [
+                0.0427,
+                0.0763
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3713,
+              "ci95": [
+                0.2785,
+                0.4684
+              ],
+              "ci95_joint": [
+                0.2699,
+                0.483
+              ]
+            },
+            "lift": {
+              "mean": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci95_joint": [
+                1.0,
+                1.0
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5867,
+              "ci95": [
+                0.44,
+                0.74
+              ],
+              "ci95_joint": [
+                0.4265,
+                0.7631
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1733,
+              "ci95": [
+                0.88,
+                1.48
+              ],
+              "ci95_joint": [
+                0.853,
+                1.5261
+              ]
+            },
+            "cost_50": {
+              "mean": 2.9333,
+              "ci95": [
+                2.2,
+                3.7
+              ],
+              "ci95_joint": [
+                2.1326,
+                3.8154
+              ]
+            }
+          },
+          "0.95": {
+            "global_risk": {
+              "mean": 0.3621,
+              "ci95": [
+                0.3249,
+                0.4007
+              ],
+              "ci95_joint": [
+                0.3193,
+                0.4075
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0582,
+              "ci95": [
+                0.0428,
+                0.0751
+              ],
+              "ci95_joint": [
+                0.0414,
+                0.0781
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3655,
+              "ci95": [
+                0.2682,
+                0.4652
+              ],
+              "ci95_joint": [
+                0.2597,
+                0.4858
+              ]
+            },
+            "lift": {
+              "mean": 1.1607,
+              "ci95": [
+                0.2222,
+                2.1388
+              ],
+              "ci95_joint": [
+                -0.1605,
+                3.0089
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6033,
+              "ci95": [
+                0.4567,
+                0.7633
+              ],
+              "ci95_joint": [
+                0.4433,
+                0.7917
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1567,
+              "ci95": [
+                0.8633,
+                1.4767
+              ],
+              "ci95_joint": [
+                0.8366,
+                1.5333
+              ]
+            },
+            "cost_50": {
+              "mean": 2.8167,
+              "ci95": [
+                2.0833,
+                3.6167
+              ],
+              "ci95_joint": [
+                2.0166,
+                3.7583
+              ]
+            }
+          },
+          "0.90": {
+            "global_risk": {
+              "mean": 0.3519,
+              "ci95": [
+                0.3148,
+                0.3933
+              ],
+              "ci95_joint": [
+                0.3097,
+                0.3985
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.06,
+              "ci95": [
+                0.043,
+                0.0763
+              ],
+              "ci95_joint": [
+                0.0408,
+                0.0801
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3677,
+              "ci95": [
+                0.2658,
+                0.4718
+              ],
+              "ci95_joint": [
+                0.2577,
+                0.488
+              ]
+            },
+            "lift": {
+              "mean": 0.8185,
+              "ci95": [
+                0.3099,
+                1.6742
+              ],
+              "ci95_joint": [
+                0.0825,
+                2.0694
+              ]
+            },
+            "cost_10": {
+              "mean": 0.64,
+              "ci95": [
+                0.4867,
+                0.7867
+              ],
+              "ci95_joint": [
+                0.4673,
+                0.8207
+              ]
+            },
+            "cost_20": {
+              "mean": 1.18,
+              "ci95": [
+                0.8733,
+                1.4733
+              ],
+              "ci95_joint": [
+                0.8347,
+                1.5414
+              ]
+            },
+            "cost_50": {
+              "mean": 2.8,
+              "ci95": [
+                2.0333,
+                3.5333
+              ],
+              "ci95_joint": [
+                1.9367,
+                3.7036
+              ]
+            }
+          },
+          "0.85": {
+            "global_risk": {
+              "mean": 0.3467,
+              "ci95": [
+                0.3067,
+                0.3875
+              ],
+              "ci95_joint": [
+                0.3029,
+                0.3923
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0588,
+              "ci95": [
+                0.0416,
+                0.0769
+              ],
+              "ci95_joint": [
+                0.0405,
+                0.0784
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3623,
+              "ci95": [
+                0.258,
+                0.4729
+              ],
+              "ci95_joint": [
+                0.2528,
+                0.4837
+              ]
+            },
+            "lift": {
+              "mean": 0.9821,
+              "ci95": [
+                0.5001,
+                1.6623
+              ],
+              "ci95_joint": [
+                0.3363,
+                1.8427
+              ]
+            },
+            "cost_10": {
+              "mean": 0.65,
+              "ci95": [
+                0.5033,
+                0.8033
+              ],
+              "ci95_joint": [
+                0.4943,
+                0.8167
+              ]
+            },
+            "cost_20": {
+              "mean": 1.15,
+              "ci95": [
+                0.8567,
+                1.4567
+              ],
+              "ci95_joint": [
+                0.8387,
+                1.4833
+              ]
+            },
+            "cost_50": {
+              "mean": 2.65,
+              "ci95": [
+                1.9167,
+                3.4167
+              ],
+              "ci95_joint": [
+                1.8716,
+                3.4834
+              ]
+            }
+          },
+          "0.80": {
+            "global_risk": {
+              "mean": 0.3383,
+              "ci95": [
+                0.2983,
+                0.3817
+              ],
+              "ci95_joint": [
+                0.2934,
+                0.3871
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0575,
+              "ci95": [
+                0.04,
+                0.0767
+              ],
+              "ci95_joint": [
+                0.0392,
+                0.0779
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3504,
+              "ci95": [
+                0.2458,
+                0.4645
+              ],
+              "ci95_joint": [
+                0.2384,
+                0.4758
+              ]
+            },
+            "lift": {
+              "mean": 1.0789,
+              "ci95": [
+                0.5819,
+                1.6796
+              ],
+              "ci95_joint": [
+                0.4629,
+                1.7553
+              ]
+            },
+            "cost_10": {
+              "mean": 0.66,
+              "ci95": [
+                0.52,
+                0.8133
+              ],
+              "ci95_joint": [
+                0.5133,
+                0.823
+              ]
+            },
+            "cost_20": {
+              "mean": 1.12,
+              "ci95": [
+                0.84,
+                1.4267
+              ],
+              "ci95_joint": [
+                0.8266,
+                1.446
+              ]
+            },
+            "cost_50": {
+              "mean": 2.5,
+              "ci95": [
+                1.8,
+                3.2667
+              ],
+              "ci95_joint": [
+                1.7666,
+                3.3151
+              ]
+            }
+          },
+          "0.75": {
+            "global_risk": {
+              "mean": 0.3262,
+              "ci95": [
+                0.2853,
+                0.3724
+              ],
+              "ci95_joint": [
+                0.2813,
+                0.3769
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0578,
+              "ci95": [
+                0.04,
+                0.0782
+              ],
+              "ci95_joint": [
+                0.0391,
+                0.0797
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3466,
+              "ci95": [
+                0.2412,
+                0.4667
+              ],
+              "ci95_joint": [
+                0.2339,
+                0.4753
+              ]
+            },
+            "lift": {
+              "mean": 1.0417,
+              "ci95": [
+                0.6092,
+                1.5111
+              ],
+              "ci95_joint": [
+                0.5385,
+                1.5884
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6833,
+              "ci95": [
+                0.55,
+                0.8367
+              ],
+              "ci95_joint": [
+                0.5433,
+                0.8479
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1167,
+              "ci95": [
+                0.85,
+                1.4233
+              ],
+              "ci95_joint": [
+                0.8367,
+                1.4458
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4167,
+              "ci95": [
+                1.75,
+                3.1833
+              ],
+              "ci95_joint": [
+                1.7167,
+                3.2394
+              ]
+            }
+          },
+          "0.70": {
+            "global_risk": {
+              "mean": 0.3238,
+              "ci95": [
+                0.2771,
+                0.3695
+              ],
+              "ci95_joint": [
+                0.2758,
+                0.3723
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.06,
+              "ci95": [
+                0.04,
+                0.08
+              ],
+              "ci95_joint": [
+                0.0386,
+                0.0813
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3571,
+              "ci95": [
+                0.2378,
+                0.4704
+              ],
+              "ci95_joint": [
+                0.2283,
+                0.4868
+              ]
+            },
+            "lift": {
+              "mean": 0.9425,
+              "ci95": [
+                0.6285,
+                1.4018
+              ],
+              "ci95_joint": [
+                0.5144,
+                1.5443
+              ]
+            },
+            "cost_10": {
+              "mean": 0.72,
+              "ci95": [
+                0.58,
+                0.86
+              ],
+              "ci95_joint": [
+                0.5703,
+                0.869
+              ]
+            },
+            "cost_20": {
+              "mean": 1.14,
+              "ci95": [
+                0.86,
+                1.42
+              ],
+              "ci95_joint": [
+                0.8406,
+                1.4381
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4,
+              "ci95": [
+                1.7,
+                3.1
+              ],
+              "ci95_joint": [
+                1.6516,
+                3.1452
+              ]
+            }
+          },
+          "0.65": {
+            "global_risk": {
+              "mean": 0.3045,
+              "ci95": [
+                0.2593,
+                0.3529
+              ],
+              "ci95_joint": [
+                0.2563,
+                0.3573
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0597,
+              "ci95": [
+                0.0401,
+                0.0823
+              ],
+              "ci95_joint": [
+                0.0379,
+                0.084
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3462,
+              "ci95": [
+                0.2339,
+                0.4667
+              ],
+              "ci95_joint": [
+                0.2222,
+                0.4785
+              ]
+            },
+            "lift": {
+              "mean": 0.9597,
+              "ci95": [
+                0.6262,
+                1.3528
+              ],
+              "ci95_joint": [
+                0.4907,
+                1.4493
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7387,
+              "ci95": [
+                0.6118,
+                0.8853
+              ],
+              "ci95_joint": [
+                0.5978,
+                0.8965
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1253,
+              "ci95": [
+                0.8717,
+                1.4187
+              ],
+              "ci95_joint": [
+                0.8437,
+                1.4411
+              ]
+            },
+            "cost_50": {
+              "mean": 2.2853,
+              "ci95": [
+                1.6512,
+                3.0187
+              ],
+              "ci95_joint": [
+                1.5811,
+                3.0747
+              ]
+            }
+          },
+          "0.60": {
+            "global_risk": {
+              "mean": 0.2933,
+              "ci95": [
+                0.2478,
+                0.3422
+              ],
+              "ci95_joint": [
+                0.2447,
+                0.3456
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0622,
+              "ci95": [
+                0.0411,
+                0.0867
+              ],
+              "ci95_joint": [
+                0.0395,
+                0.0885
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3554,
+              "ci95": [
+                0.2358,
+                0.4783
+              ],
+              "ci95_joint": [
+                0.227,
+                0.4931
+              ]
+            },
+            "lift": {
+              "mean": 0.904,
+              "ci95": [
+                0.5815,
+                1.2543
+              ],
+              "ci95_joint": [
+                0.4965,
+                1.3366
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7733,
+              "ci95": [
+                0.6467,
+                0.92
+              ],
+              "ci95_joint": [
+                0.637,
+                0.9312
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1467,
+              "ci95": [
+                0.8933,
+                1.44
+              ],
+              "ci95_joint": [
+                0.874,
+                1.4623
+              ]
+            },
+            "cost_50": {
+              "mean": 2.2667,
+              "ci95": [
+                1.6333,
+                3.0
+              ],
+              "ci95_joint": [
+                1.585,
+                3.0558
+              ]
+            }
+          },
+          "0.55": {
+            "global_risk": {
+              "mean": 0.2824,
+              "ci95": [
+                0.2352,
+                0.3334
+              ],
+              "ci95_joint": [
+                0.2313,
+                0.3367
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.063,
+              "ci95": [
+                0.0412,
+                0.0897
+              ],
+              "ci95_joint": [
+                0.0392,
+                0.0909
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.354,
+              "ci95": [
+                0.2369,
+                0.4883
+              ],
+              "ci95_joint": [
+                0.2293,
+                0.5006
+              ]
+            },
+            "lift": {
+              "mean": 0.9028,
+              "ci95": [
+                0.6011,
+                1.2045
+              ],
+              "ci95_joint": [
+                0.5122,
+                1.2756
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7967,
+              "ci95": [
+                0.6767,
+                0.9433
+              ],
+              "ci95_joint": [
+                0.6655,
+                0.9502
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1433,
+              "ci95": [
+                0.9033,
+                1.4367
+              ],
+              "ci95_joint": [
+                0.881,
+                1.4504
+              ]
+            },
+            "cost_50": {
+              "mean": 2.1833,
+              "ci95": [
+                1.5833,
+                2.9167
+              ],
+              "ci95_joint": [
+                1.5275,
+                2.951
+              ]
+            }
+          },
+          "0.50": {
+            "global_risk": {
+              "mean": 0.2693,
+              "ci95": [
+                0.2186,
+                0.32
+              ],
+              "ci95_joint": [
+                0.2133,
+                0.3226
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0653,
+              "ci95": [
+                0.0413,
+                0.092
+              ],
+              "ci95_joint": [
+                0.0393,
+                0.0938
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3661,
+              "ci95": [
+                0.2357,
+                0.4934
+              ],
+              "ci95_joint": [
+                0.2291,
+                0.5078
+              ]
+            },
+            "lift": {
+              "mean": 0.881,
+              "ci95": [
+                0.621,
+                1.1661
+              ],
+              "ci95_joint": [
+                0.5432,
+                1.2497
+              ]
+            },
+            "cost_10": {
+              "mean": 0.8267,
+              "ci95": [
+                0.7067,
+                0.96
+              ],
+              "ci95_joint": [
+                0.6963,
+                0.969
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1533,
+              "ci95": [
+                0.9133,
+                1.42
+              ],
+              "ci95_joint": [
+                0.8926,
+                1.438
+              ]
+            },
+            "cost_50": {
+              "mean": 2.1333,
+              "ci95": [
+                1.5333,
+                2.8
+              ],
+              "ci95_joint": [
+                1.4815,
+                2.845
+              ]
+            }
+          }
+        },
+        "diagnostic": {
+          "1.00": {
+            "global_risk": {
+              "mean": 0.37,
+              "ci95": [
+                0.3353,
+                0.4073
+              ],
+              "ci95_joint": [
+                0.33,
+                0.4153
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0587,
+              "ci95": [
+                0.044,
+                0.074
+              ],
+              "ci95_joint": [
+                0.0427,
+                0.0763
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3713,
+              "ci95": [
+                0.2785,
+                0.4684
+              ],
+              "ci95_joint": [
+                0.2699,
+                0.483
+              ]
+            },
+            "lift": {
+              "mean": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci95_joint": [
+                1.0,
+                1.0
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5867,
+              "ci95": [
+                0.44,
+                0.74
+              ],
+              "ci95_joint": [
+                0.4265,
+                0.7631
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1733,
+              "ci95": [
+                0.88,
+                1.48
+              ],
+              "ci95_joint": [
+                0.853,
+                1.5261
+              ]
+            },
+            "cost_50": {
+              "mean": 2.9333,
+              "ci95": [
+                2.2,
+                3.7
+              ],
+              "ci95_joint": [
+                2.1326,
+                3.8154
+              ]
+            }
+          },
+          "0.95": {
+            "global_risk": {
+              "mean": 0.3621,
+              "ci95": [
+                0.3277,
+                0.4014
+              ],
+              "ci95_joint": [
+                0.3221,
+                0.4062
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0498,
+              "ci95": [
+                0.0344,
+                0.0667
+              ],
+              "ci95_joint": [
+                0.034,
+                0.0679
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3229,
+              "ci95": [
+                0.2264,
+                0.4273
+              ],
+              "ci95_joint": [
+                0.2217,
+                0.4417
+              ]
+            },
+            "lift": {
+              "mean": 3.8393,
+              "ci95": [
+                2.0811,
+                5.7673
+              ],
+              "ci95_joint": [
+                1.6352,
+                6.228
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5233,
+              "ci95": [
+                0.3767,
+                0.6833
+              ],
+              "ci95_joint": [
+                0.3728,
+                0.6954
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9967,
+              "ci95": [
+                0.7033,
+                1.3167
+              ],
+              "ci95_joint": [
+                0.6956,
+                1.3407
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4167,
+              "ci95": [
+                1.6833,
+                3.2167
+              ],
+              "ci95_joint": [
+                1.6641,
+                3.2769
+              ]
+            }
+          },
+          "0.90": {
+            "global_risk": {
+              "mean": 0.3607,
+              "ci95": [
+                0.3237,
+                0.3993
+              ],
+              "ci95_joint": [
+                0.3187,
+                0.4064
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0437,
+              "ci95": [
+                0.0296,
+                0.06
+              ],
+              "ci95_joint": [
+                0.0281,
+                0.0614
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2837,
+              "ci95": [
+                0.1903,
+                0.3897
+              ],
+              "ci95_joint": [
+                0.1845,
+                0.3979
+              ]
+            },
+            "lift": {
+              "mean": 3.2589,
+              "ci95": [
+                2.1771,
+                4.3313
+              ],
+              "ci95_joint": [
+                1.537,
+                4.9224
+              ]
+            },
+            "cost_10": {
+              "mean": 0.4933,
+              "ci95": [
+                0.3667,
+                0.64
+              ],
+              "ci95_joint": [
+                0.3533,
+                0.6527
+              ]
+            },
+            "cost_20": {
+              "mean": 0.8867,
+              "ci95": [
+                0.6333,
+                1.18
+              ],
+              "ci95_joint": [
+                0.6067,
+                1.2053
+              ]
+            },
+            "cost_50": {
+              "mean": 2.0667,
+              "ci95": [
+                1.4333,
+                2.8
+              ],
+              "ci95_joint": [
+                1.3667,
+                2.8633
+              ]
+            }
+          },
+          "0.85": {
+            "global_risk": {
+              "mean": 0.36,
+              "ci95": [
+                0.3215,
+                0.4
+              ],
+              "ci95_joint": [
+                0.3176,
+                0.4039
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0431,
+              "ci95": [
+                0.0282,
+                0.0588
+              ],
+              "ci95_joint": [
+                0.0267,
+                0.0611
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2709,
+              "ci95": [
+                0.1755,
+                0.3729
+              ],
+              "ci95_joint": [
+                0.17,
+                0.3811
+              ]
+            },
+            "lift": {
+              "mean": 2.4802,
+              "ci95": [
+                1.7268,
+                3.3287
+              ],
+              "ci95_joint": [
+                1.3654,
+                3.6446
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5167,
+              "ci95": [
+                0.39,
+                0.65
+              ],
+              "ci95_joint": [
+                0.3767,
+                0.6693
+              ]
+            },
+            "cost_20": {
+              "mean": 0.8833,
+              "ci95": [
+                0.63,
+                1.15
+              ],
+              "ci95_joint": [
+                0.6033,
+                1.1887
+              ]
+            },
+            "cost_50": {
+              "mean": 1.9833,
+              "ci95": [
+                1.35,
+                2.65
+              ],
+              "ci95_joint": [
+                1.2833,
+                2.7467
+              ]
+            }
+          },
+          "0.80": {
+            "global_risk": {
+              "mean": 0.3525,
+              "ci95": [
+                0.3133,
+                0.3942
+              ],
+              "ci95_joint": [
+                0.3107,
+                0.399
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0433,
+              "ci95": [
+                0.0283,
+                0.06
+              ],
+              "ci95_joint": [
+                0.0275,
+                0.0621
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2668,
+              "ci95": [
+                0.1733,
+                0.3755
+              ],
+              "ci95_joint": [
+                0.1693,
+                0.3848
+              ]
+            },
+            "lift": {
+              "mean": 2.0387,
+              "ci95": [
+                1.399,
+                2.6721
+              ],
+              "ci95_joint": [
+                1.2135,
+                2.8368
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5467,
+              "ci95": [
+                0.4267,
+                0.68
+              ],
+              "ci95_joint": [
+                0.4199,
+                0.697
+              ]
+            },
+            "cost_20": {
+              "mean": 0.8933,
+              "ci95": [
+                0.6533,
+                1.16
+              ],
+              "ci95_joint": [
+                0.6399,
+                1.194
+              ]
+            },
+            "cost_50": {
+              "mean": 1.9333,
+              "ci95": [
+                1.3333,
+                2.6
+              ],
+              "ci95_joint": [
+                1.2996,
+                2.6851
+              ]
+            }
+          },
+          "0.75": {
+            "global_risk": {
+              "mean": 0.3449,
+              "ci95": [
+                0.3031,
+                0.3876
+              ],
+              "ci95_joint": [
+                0.2997,
+                0.3919
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0444,
+              "ci95": [
+                0.0276,
+                0.0613
+              ],
+              "ci95_joint": [
+                0.027,
+                0.0637
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2705,
+              "ci95": [
+                0.1708,
+                0.3801
+              ],
+              "ci95_joint": [
+                0.1676,
+                0.394
+              ]
+            },
+            "lift": {
+              "mean": 1.7262,
+              "ci95": [
+                1.2516,
+                2.2911
+              ],
+              "ci95_joint": [
+                1.0851,
+                2.3936
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5833,
+              "ci95": [
+                0.4567,
+                0.71
+              ],
+              "ci95_joint": [
+                0.4528,
+                0.728
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9167,
+              "ci95": [
+                0.6633,
+                1.17
+              ],
+              "ci95_joint": [
+                0.6555,
+                1.2061
+              ]
+            },
+            "cost_50": {
+              "mean": 1.9167,
+              "ci95": [
+                1.2833,
+                2.55
+              ],
+              "ci95_joint": [
+                1.2639,
+                2.6402
+              ]
+            }
+          },
+          "0.70": {
+            "global_risk": {
+              "mean": 0.3324,
+              "ci95": [
+                0.2914,
+                0.3771
+              ],
+              "ci95_joint": [
+                0.287,
+                0.3822
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0419,
+              "ci95": [
+                0.0257,
+                0.06
+              ],
+              "ci95_joint": [
+                0.0242,
+                0.0629
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.255,
+              "ci95": [
+                0.1554,
+                0.3679
+              ],
+              "ci95_joint": [
+                0.1513,
+                0.3803
+              ]
+            },
+            "lift": {
+              "mean": 1.6667,
+              "ci95": [
+                1.1917,
+                2.1227
+              ],
+              "ci95_joint": [
+                1.1111,
+                2.2215
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5933,
+              "ci95": [
+                0.48,
+                0.72
+              ],
+              "ci95_joint": [
+                0.4695,
+                0.74
+              ]
+            },
+            "cost_20": {
+              "mean": 0.8867,
+              "ci95": [
+                0.66,
+                1.14
+              ],
+              "ci95_joint": [
+                0.639,
+                1.18
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7667,
+              "ci95": [
+                1.2,
+                2.4
+              ],
+              "ci95_joint": [
+                1.1475,
+                2.5
+              ]
+            }
+          },
+          "0.65": {
+            "global_risk": {
+              "mean": 0.322,
+              "ci95": [
+                0.2808,
+                0.3704
+              ],
+              "ci95_joint": [
+                0.2759,
+                0.3759
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0432,
+              "ci95": [
+                0.0257,
+                0.0617
+              ],
+              "ci95_joint": [
+                0.0239,
+                0.0638
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2565,
+              "ci95": [
+                0.1522,
+                0.3711
+              ],
+              "ci95_joint": [
+                0.1499,
+                0.3782
+              ]
+            },
+            "lift": {
+              "mean": 1.4796,
+              "ci95": [
+                1.0881,
+                1.9135
+              ],
+              "ci95_joint": [
+                1.0305,
+                1.9815
+              ]
+            },
+            "cost_10": {
+              "mean": 0.632,
+              "ci95": [
+                0.5187,
+                0.752
+              ],
+              "ci95_joint": [
+                0.5067,
+                0.7653
+              ]
+            },
+            "cost_20": {
+              "mean": 0.912,
+              "ci95": [
+                0.6853,
+                1.152
+              ],
+              "ci95_joint": [
+                0.6613,
+                1.1787
+              ]
+            },
+            "cost_50": {
+              "mean": 1.752,
+              "ci95": [
+                1.1853,
+                2.352
+              ],
+              "ci95_joint": [
+                1.1253,
+                2.4187
+              ]
+            }
+          },
+          "0.60": {
+            "global_risk": {
+              "mean": 0.3222,
+              "ci95": [
+                0.2777,
+                0.3711
+              ],
+              "ci95_joint": [
+                0.2713,
+                0.3753
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0444,
+              "ci95": [
+                0.0256,
+                0.0644
+              ],
+              "ci95_joint": [
+                0.0246,
+                0.0667
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2611,
+              "ci95": [
+                0.1551,
+                0.3763
+              ],
+              "ci95_joint": [
+                0.1479,
+                0.386
+              ]
+            },
+            "lift": {
+              "mean": 1.3616,
+              "ci95": [
+                1.0086,
+                1.7406
+              ],
+              "ci95_joint": [
+                0.9717,
+                1.7816
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6667,
+              "ci95": [
+                0.5533,
+                0.7867
+              ],
+              "ci95_joint": [
+                0.5473,
+                0.8
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9333,
+              "ci95": [
+                0.7067,
+                1.1733
+              ],
+              "ci95_joint": [
+                0.6946,
+                1.2
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7333,
+              "ci95": [
+                1.1667,
+                2.3333
+              ],
+              "ci95_joint": [
+                1.1366,
+                2.4
+              ]
+            }
+          },
+          "0.55": {
+            "global_risk": {
+              "mean": 0.3164,
+              "ci95": [
+                0.2679,
+                0.3637
+              ],
+              "ci95_joint": [
+                0.2619,
+                0.3725
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0461,
+              "ci95": [
+                0.0267,
+                0.0667
+              ],
+              "ci95_joint": [
+                0.0255,
+                0.0694
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2626,
+              "ci95": [
+                0.1552,
+                0.3795
+              ],
+              "ci95_joint": [
+                0.1468,
+                0.3939
+              ]
+            },
+            "lift": {
+              "mean": 1.2599,
+              "ci95": [
+                0.9614,
+                1.5795
+              ],
+              "ci95_joint": [
+                0.9065,
+                1.6204
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7033,
+              "ci95": [
+                0.5967,
+                0.8167
+              ],
+              "ci95_joint": [
+                0.59,
+                0.8315
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9567,
+              "ci95": [
+                0.7433,
+                1.1833
+              ],
+              "ci95_joint": [
+                0.73,
+                1.213
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7167,
+              "ci95": [
+                1.1833,
+                2.2833
+              ],
+              "ci95_joint": [
+                1.15,
+                2.3575
+              ]
+            }
+          },
+          "0.50": {
+            "global_risk": {
+              "mean": 0.2933,
+              "ci95": [
+                0.244,
+                0.348
+              ],
+              "ci95_joint": [
+                0.2398,
+                0.3538
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.048,
+              "ci95": [
+                0.0267,
+                0.0693
+              ],
+              "ci95_joint": [
+                0.0247,
+                0.0716
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2591,
+              "ci95": [
+                0.1464,
+                0.372
+              ],
+              "ci95_joint": [
+                0.1345,
+                0.393
+              ]
+            },
+            "lift": {
+              "mean": 1.1786,
+              "ci95": [
+                0.9514,
+                1.4739
+              ],
+              "ci95_joint": [
+                0.8808,
+                1.5364
+              ]
+            },
+            "cost_10": {
+              "mean": 0.74,
+              "ci95": [
+                0.6333,
+                0.8467
+              ],
+              "ci95_joint": [
+                0.6237,
+                0.858
+              ]
+            },
+            "cost_20": {
+              "mean": 0.98,
+              "ci95": [
+                0.7667,
+                1.1933
+              ],
+              "ci95_joint": [
+                0.7473,
+                1.2161
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7,
+              "ci95": [
+                1.1667,
+                2.2333
+              ],
+              "ci95_joint": [
+                1.1184,
+                2.2902
+              ]
+            }
+          }
+        }
+      },
+      "recommendation": {
+        "lambda_10": {
+          "coverage": 0.9,
+          "review_fraction": 0.1,
+          "cost_full_automation": 0.5867,
+          "cost_at_operating_point": 0.4933,
+          "cost_reduction": {
+            "mean": 0.0933,
+            "ci95": [
+              0.0267,
+              0.16
+            ],
+            "ci95_joint": [
+              -0.0187,
+              0.2069
+            ]
+          },
+          "queue_lift": {
+            "mean": 3.2589,
+            "ci95": [
+              2.1771,
+              4.3313
+            ],
+            "ci95_joint": [
+              1.537,
+              4.9224
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2837,
+            "ci95": [
+              0.1903,
+              0.3897
+            ],
+            "ci95_joint": [
+              0.1845,
+              0.3979
+            ]
+          }
+        },
+        "lambda_20": {
+          "coverage": 0.85,
+          "review_fraction": 0.15,
+          "cost_full_automation": 1.1733,
+          "cost_at_operating_point": 0.8833,
+          "cost_reduction": {
+            "mean": 0.29,
+            "ci95": [
+              0.1433,
+              0.4633
+            ],
+            "ci95_joint": [
+              0.0613,
+              0.539
+            ]
+          },
+          "queue_lift": {
+            "mean": 2.4802,
+            "ci95": [
+              1.7268,
+              3.3287
+            ],
+            "ci95_joint": [
+              1.3654,
+              3.6446
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2709,
+            "ci95": [
+              0.1755,
+              0.3729
+            ],
+            "ci95_joint": [
+              0.17,
+              0.3811
+            ]
+          }
+        },
+        "lambda_50": {
+          "coverage": 0.7,
+          "review_fraction": 0.3,
+          "cost_full_automation": 2.9333,
+          "cost_at_operating_point": 1.7667,
+          "cost_reduction": {
+            "mean": 1.1667,
+            "ci95": [
+              0.6667,
+              1.6333
+            ],
+            "ci95_joint": [
+              0.5808,
+              1.8044
+            ]
+          },
+          "queue_lift": {
+            "mean": 1.6667,
+            "ci95": [
+              1.1917,
+              2.1227
+            ],
+            "ci95_joint": [
+              1.1111,
+              2.2215
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.255,
+            "ci95": [
+              0.1554,
+              0.3679
+            ],
+            "ci95_joint": [
+              0.1513,
+              0.3803
+            ]
+          }
+        }
+      }
+    },
+    "final_candidate": {
+      "curves": {
+        "classic": {
+          "1.00": {
+            "global_risk": {
+              "mean": 0.3707,
+              "ci95": [
+                0.3353,
+                0.408
+              ],
+              "ci95_joint": [
+                0.3304,
+                0.4157
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0613,
+              "ci95": [
+                0.046,
+                0.0767
+              ],
+              "ci95_joint": [
+                0.0429,
+                0.0806
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3882,
+              "ci95": [
+                0.2911,
+                0.4852
+              ],
+              "ci95_joint": [
+                0.2717,
+                0.5102
+              ]
+            },
+            "lift": {
+              "mean": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci95_joint": [
+                1.0,
+                1.0
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6133,
+              "ci95": [
+                0.46,
+                0.7667
+              ],
+              "ci95_joint": [
+                0.4293,
+                0.8062
+              ]
+            },
+            "cost_20": {
+              "mean": 1.2267,
+              "ci95": [
+                0.92,
+                1.5333
+              ],
+              "ci95_joint": [
+                0.8587,
+                1.6124
+              ]
+            },
+            "cost_50": {
+              "mean": 3.0667,
+              "ci95": [
+                2.3,
+                3.8333
+              ],
+              "ci95_joint": [
+                2.1467,
+                4.0309
+              ]
+            }
+          },
+          "0.95": {
+            "global_risk": {
+              "mean": 0.3607,
+              "ci95": [
+                0.3249,
+                0.3993
+              ],
+              "ci95_joint": [
+                0.3189,
+                0.4075
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0618,
+              "ci95": [
+                0.0463,
+                0.0779
+              ],
+              "ci95_joint": [
+                0.0421,
+                0.0824
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3857,
+              "ci95": [
+                0.2891,
+                0.4849
+              ],
+              "ci95_joint": [
+                0.2645,
+                0.5094
+              ]
+            },
+            "lift": {
+              "mean": 0.8883,
+              "ci95": [
+                0.0,
+                2.0208
+              ],
+              "ci95_joint": [
+                -0.155,
+                2.4173
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6367,
+              "ci95": [
+                0.49,
+                0.79
+              ],
+              "ci95_joint": [
+                0.45,
+                0.8323
+              ]
+            },
+            "cost_20": {
+              "mean": 1.2233,
+              "ci95": [
+                0.93,
+                1.53
+              ],
+              "ci95_joint": [
+                0.85,
+                1.6147
+              ]
+            },
+            "cost_50": {
+              "mean": 2.9833,
+              "ci95": [
+                2.25,
+                3.75
+              ],
+              "ci95_joint": [
+                2.05,
+                3.9616
+              ]
+            }
+          },
+          "0.90": {
+            "global_risk": {
+              "mean": 0.3548,
+              "ci95": [
+                0.3178,
+                0.3956
+              ],
+              "ci95_joint": [
+                0.3123,
+                0.4016
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.063,
+              "ci95": [
+                0.0467,
+                0.08
+              ],
+              "ci95_joint": [
+                0.0428,
+                0.0841
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3897,
+              "ci95": [
+                0.2892,
+                0.4939
+              ],
+              "ci95_joint": [
+                0.2673,
+                0.5185
+              ]
+            },
+            "lift": {
+              "mean": 0.7775,
+              "ci95": [
+                0.2424,
+                1.4896
+              ],
+              "ci95_joint": [
+                0.0534,
+                1.9088
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6667,
+              "ci95": [
+                0.52,
+                0.82
+              ],
+              "ci95_joint": [
+                0.485,
+                0.8566
+              ]
+            },
+            "cost_20": {
+              "mean": 1.2333,
+              "ci95": [
+                0.94,
+                1.54
+              ],
+              "ci95_joint": [
+                0.87,
+                1.6131
+              ]
+            },
+            "cost_50": {
+              "mean": 2.9333,
+              "ci95": [
+                2.2,
+                3.7
+              ],
+              "ci95_joint": [
+                2.025,
+                3.8828
+              ]
+            }
+          },
+          "0.85": {
+            "global_risk": {
+              "mean": 0.3427,
+              "ci95": [
+                0.3043,
+                0.3851
+              ],
+              "ci95_joint": [
+                0.3,
+                0.3898
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.062,
+              "ci95": [
+                0.0455,
+                0.08
+              ],
+              "ci95_joint": [
+                0.0416,
+                0.0833
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.38,
+              "ci95": [
+                0.2769,
+                0.4902
+              ],
+              "ci95_joint": [
+                0.2556,
+                0.5085
+              ]
+            },
+            "lift": {
+              "mean": 0.9387,
+              "ci95": [
+                0.4228,
+                1.5052
+              ],
+              "ci95_joint": [
+                0.2801,
+                1.7213
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6767,
+              "ci95": [
+                0.5365,
+                0.83
+              ],
+              "ci95_joint": [
+                0.5032,
+                0.8582
+              ]
+            },
+            "cost_20": {
+              "mean": 1.2033,
+              "ci95": [
+                0.923,
+                1.51
+              ],
+              "ci95_joint": [
+                0.8564,
+                1.5663
+              ]
+            },
+            "cost_50": {
+              "mean": 2.7833,
+              "ci95": [
+                2.0825,
+                3.55
+              ],
+              "ci95_joint": [
+                1.9159,
+                3.6908
+              ]
+            }
+          },
+          "0.80": {
+            "global_risk": {
+              "mean": 0.3342,
+              "ci95": [
+                0.2958,
+                0.3783
+              ],
+              "ci95_joint": [
+                0.2913,
+                0.3839
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0617,
+              "ci95": [
+                0.0441,
+                0.0817
+              ],
+              "ci95_joint": [
+                0.0405,
+                0.0837
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3783,
+              "ci95": [
+                0.2685,
+                0.4924
+              ],
+              "ci95_joint": [
+                0.2483,
+                0.5106
+              ]
+            },
+            "lift": {
+              "mean": 0.9856,
+              "ci95": [
+                0.5082,
+                1.4701
+              ],
+              "ci95_joint": [
+                0.402,
+                1.6235
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6933,
+              "ci95": [
+                0.5532,
+                0.8533
+              ],
+              "ci95_joint": [
+                0.5243,
+                0.8697
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1867,
+              "ci95": [
+                0.9063,
+                1.5067
+              ],
+              "ci95_joint": [
+                0.8487,
+                1.5393
+              ]
+            },
+            "cost_50": {
+              "mean": 2.6667,
+              "ci95": [
+                1.9658,
+                3.4667
+              ],
+              "ci95_joint": [
+                1.8216,
+                3.5484
+              ]
+            }
+          },
+          "0.75": {
+            "global_risk": {
+              "mean": 0.3271,
+              "ci95": [
+                0.2853,
+                0.3707
+              ],
+              "ci95_joint": [
+                0.2808,
+                0.376
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0631,
+              "ci95": [
+                0.0436,
+                0.0836
+              ],
+              "ci95_joint": [
+                0.0415,
+                0.0852
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3768,
+              "ci95": [
+                0.2674,
+                0.4929
+              ],
+              "ci95_joint": [
+                0.2491,
+                0.5142
+              ]
+            },
+            "lift": {
+              "mean": 0.9123,
+              "ci95": [
+                0.5113,
+                1.4155
+              ],
+              "ci95_joint": [
+                0.4365,
+                1.485
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7233,
+              "ci95": [
+                0.5767,
+                0.8767
+              ],
+              "ci95_joint": [
+                0.561,
+                0.8893
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1967,
+              "ci95": [
+                0.9033,
+                1.5033
+              ],
+              "ci95_joint": [
+                0.8719,
+                1.5287
+              ]
+            },
+            "cost_50": {
+              "mean": 2.6167,
+              "ci95": [
+                1.8833,
+                3.3833
+              ],
+              "ci95_joint": [
+                1.8049,
+                3.4467
+              ]
+            }
+          },
+          "0.70": {
+            "global_risk": {
+              "mean": 0.3143,
+              "ci95": [
+                0.2714,
+                0.359
+              ],
+              "ci95_joint": [
+                0.2694,
+                0.3631
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0629,
+              "ci95": [
+                0.0438,
+                0.0848
+              ],
+              "ci95_joint": [
+                0.0408,
+                0.0874
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3744,
+              "ci95": [
+                0.2658,
+                0.4957
+              ],
+              "ci95_joint": [
+                0.2455,
+                0.5159
+              ]
+            },
+            "lift": {
+              "mean": 0.9401,
+              "ci95": [
+                0.546,
+                1.3413
+              ],
+              "ci95_joint": [
+                0.474,
+                1.4003
+              ]
+            },
+            "cost_10": {
+              "mean": 0.74,
+              "ci95": [
+                0.6067,
+                0.8933
+              ],
+              "ci95_joint": [
+                0.5858,
+                0.912
+              ]
+            },
+            "cost_20": {
+              "mean": 1.18,
+              "ci95": [
+                0.9133,
+                1.4867
+              ],
+              "ci95_joint": [
+                0.8717,
+                1.524
+              ]
+            },
+            "cost_50": {
+              "mean": 2.5,
+              "ci95": [
+                1.8333,
+                3.2667
+              ],
+              "ci95_joint": [
+                1.7292,
+                3.3601
+              ]
+            }
+          },
+          "0.65": {
+            "global_risk": {
+              "mean": 0.3056,
+              "ci95": [
+                0.2623,
+                0.3539
+              ],
+              "ci95_joint": [
+                0.2593,
+                0.3568
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0658,
+              "ci95": [
+                0.0453,
+                0.0885
+              ],
+              "ci95_joint": [
+                0.0422,
+                0.0905
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3819,
+              "ci95": [
+                0.2678,
+                0.5032
+              ],
+              "ci95_joint": [
+                0.2495,
+                0.5236
+              ]
+            },
+            "lift": {
+              "mean": 0.8609,
+              "ci95": [
+                0.5342,
+                1.2422
+              ],
+              "ci95_joint": [
+                0.4612,
+                1.3078
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7787,
+              "ci95": [
+                0.6453,
+                0.9253
+              ],
+              "ci95_joint": [
+                0.6253,
+                0.9387
+              ]
+            },
+            "cost_20": {
+              "mean": 1.2053,
+              "ci95": [
+                0.9387,
+                1.4987
+              ],
+              "ci95_joint": [
+                0.8986,
+                1.5253
+              ]
+            },
+            "cost_50": {
+              "mean": 2.4853,
+              "ci95": [
+                1.8187,
+                3.2187
+              ],
+              "ci95_joint": [
+                1.7185,
+                3.2854
+              ]
+            }
+          },
+          "0.60": {
+            "global_risk": {
+              "mean": 0.29,
+              "ci95": [
+                0.2467,
+                0.3422
+              ],
+              "ci95_joint": [
+                0.2444,
+                0.3464
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0644,
+              "ci95": [
+                0.0444,
+                0.09
+              ],
+              "ci95_joint": [
+                0.042,
+                0.0921
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3742,
+              "ci95": [
+                0.2645,
+                0.5077
+              ],
+              "ci95_joint": [
+                0.243,
+                0.5198
+              ]
+            },
+            "lift": {
+              "mean": 0.9113,
+              "ci95": [
+                0.5815,
+                1.2257
+              ],
+              "ci95_joint": [
+                0.4997,
+                1.2731
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7867,
+              "ci95": [
+                0.6665,
+                0.94
+              ],
+              "ci95_joint": [
+                0.6518,
+                0.9527
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1733,
+              "ci95": [
+                0.933,
+                1.48
+              ],
+              "ci95_joint": [
+                0.9037,
+                1.5054
+              ]
+            },
+            "cost_50": {
+              "mean": 2.3333,
+              "ci95": [
+                1.7325,
+                3.1
+              ],
+              "ci95_joint": [
+                1.6592,
+                3.1634
+              ]
+            }
+          },
+          "0.55": {
+            "global_risk": {
+              "mean": 0.28,
+              "ci95": [
+                0.2327,
+                0.3309
+              ],
+              "ci95_joint": [
+                0.2297,
+                0.3331
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0679,
+              "ci95": [
+                0.0448,
+                0.0934
+              ],
+              "ci95_joint": [
+                0.0436,
+                0.0947
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3879,
+              "ci95": [
+                0.2667,
+                0.5232
+              ],
+              "ci95_joint": [
+                0.2536,
+                0.5416
+              ]
+            },
+            "lift": {
+              "mean": 0.8568,
+              "ci95": [
+                0.5839,
+                1.163
+              ],
+              "ci95_joint": [
+                0.4865,
+                1.2381
+              ]
+            },
+            "cost_10": {
+              "mean": 0.8233,
+              "ci95": [
+                0.6967,
+                0.9635
+              ],
+              "ci95_joint": [
+                0.69,
+                0.9709
+              ]
+            },
+            "cost_20": {
+              "mean": 1.1967,
+              "ci95": [
+                0.9433,
+                1.477
+              ],
+              "ci95_joint": [
+                0.93,
+                1.4918
+              ]
+            },
+            "cost_50": {
+              "mean": 2.3167,
+              "ci95": [
+                1.6833,
+                3.0175
+              ],
+              "ci95_joint": [
+                1.65,
+                3.0544
+              ]
+            }
+          },
+          "0.50": {
+            "global_risk": {
+              "mean": 0.2693,
+              "ci95": [
+                0.2227,
+                0.3227
+              ],
+              "ci95_joint": [
+                0.2161,
+                0.3285
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0707,
+              "ci95": [
+                0.0453,
+                0.0973
+              ],
+              "ci95_joint": [
+                0.0439,
+                0.0999
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.4163,
+              "ci95": [
+                0.2736,
+                0.5484
+              ],
+              "ci95_joint": [
+                0.2622,
+                0.571
+              ]
+            },
+            "lift": {
+              "mean": 0.8369,
+              "ci95": [
+                0.5806,
+                1.121
+              ],
+              "ci95_joint": [
+                0.4966,
+                1.1789
+              ]
+            },
+            "cost_10": {
+              "mean": 0.8533,
+              "ci95": [
+                0.7267,
+                0.9867
+              ],
+              "ci95_joint": [
+                0.7193,
+                0.9993
+              ]
+            },
+            "cost_20": {
+              "mean": 1.2067,
+              "ci95": [
+                0.9533,
+                1.4733
+              ],
+              "ci95_joint": [
+                0.9386,
+                1.4987
+              ]
+            },
+            "cost_50": {
+              "mean": 2.2667,
+              "ci95": [
+                1.6333,
+                2.9333
+              ],
+              "ci95_joint": [
+                1.5965,
+                2.9967
+              ]
+            }
+          }
+        },
+        "diagnostic": {
+          "1.00": {
+            "global_risk": {
+              "mean": 0.3707,
+              "ci95": [
+                0.3353,
+                0.408
+              ],
+              "ci95_joint": [
+                0.3304,
+                0.4157
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0613,
+              "ci95": [
+                0.046,
+                0.0767
+              ],
+              "ci95_joint": [
+                0.0429,
+                0.0806
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3882,
+              "ci95": [
+                0.2911,
+                0.4852
+              ],
+              "ci95_joint": [
+                0.2717,
+                0.5102
+              ]
+            },
+            "lift": {
+              "mean": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci95_joint": [
+                1.0,
+                1.0
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6133,
+              "ci95": [
+                0.46,
+                0.7667
+              ],
+              "ci95_joint": [
+                0.4293,
+                0.8062
+              ]
+            },
+            "cost_20": {
+              "mean": 1.2267,
+              "ci95": [
+                0.92,
+                1.5333
+              ],
+              "ci95_joint": [
+                0.8587,
+                1.6124
+              ]
+            },
+            "cost_50": {
+              "mean": 3.0667,
+              "ci95": [
+                2.3,
+                3.8333
+              ],
+              "ci95_joint": [
+                2.1467,
+                4.0309
+              ]
+            }
+          },
+          "0.95": {
+            "global_risk": {
+              "mean": 0.3628,
+              "ci95": [
+                0.327,
+                0.4007
+              ],
+              "ci95_joint": [
+                0.3239,
+                0.4084
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0533,
+              "ci95": [
+                0.0372,
+                0.0695
+              ],
+              "ci95_joint": [
+                0.0357,
+                0.0723
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3441,
+              "ci95": [
+                0.2446,
+                0.4465
+              ],
+              "ci95_joint": [
+                0.2288,
+                0.4708
+              ]
+            },
+            "lift": {
+              "mean": 3.4828,
+              "ci95": [
+                1.7527,
+                5.5612
+              ],
+              "ci95_joint": [
+                1.3513,
+                5.9566
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5567,
+              "ci95": [
+                0.4033,
+                0.71
+              ],
+              "ci95_joint": [
+                0.3892,
+                0.7367
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0633,
+              "ci95": [
+                0.7567,
+                1.37
+              ],
+              "ci95_joint": [
+                0.7283,
+                1.4233
+              ]
+            },
+            "cost_50": {
+              "mean": 2.5833,
+              "ci95": [
+                1.8167,
+                3.35
+              ],
+              "ci95_joint": [
+                1.7458,
+                3.4834
+              ]
+            }
+          },
+          "0.90": {
+            "global_risk": {
+              "mean": 0.3622,
+              "ci95": [
+                0.3266,
+                0.3993
+              ],
+              "ci95_joint": [
+                0.3205,
+                0.4075
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0489,
+              "ci95": [
+                0.0341,
+                0.0659
+              ],
+              "ci95_joint": [
+                0.0316,
+                0.0685
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.3131,
+              "ci95": [
+                0.2148,
+                0.4201
+              ],
+              "ci95_joint": [
+                0.2005,
+                0.4393
+              ]
+            },
+            "lift": {
+              "mean": 2.8284,
+              "ci95": [
+                1.7692,
+                3.9139
+              ],
+              "ci95_joint": [
+                1.3763,
+                4.3129
+              ]
+            },
+            "cost_10": {
+              "mean": 0.54,
+              "ci95": [
+                0.4067,
+                0.6933
+              ],
+              "ci95_joint": [
+                0.3843,
+                0.7165
+              ]
+            },
+            "cost_20": {
+              "mean": 0.98,
+              "ci95": [
+                0.7133,
+                1.2867
+              ],
+              "ci95_joint": [
+                0.6687,
+                1.333
+              ]
+            },
+            "cost_50": {
+              "mean": 2.3,
+              "ci95": [
+                1.6333,
+                3.0667
+              ],
+              "ci95_joint": [
+                1.5217,
+                3.1824
+              ]
+            }
+          },
+          "0.85": {
+            "global_risk": {
+              "mean": 0.3576,
+              "ci95": [
+                0.3208,
+                0.3984
+              ],
+              "ci95_joint": [
+                0.3169,
+                0.4025
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0447,
+              "ci95": [
+                0.0298,
+                0.0612
+              ],
+              "ci95_joint": [
+                0.0282,
+                0.0633
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2825,
+              "ci95": [
+                0.1878,
+                0.3899
+              ],
+              "ci95_joint": [
+                0.1787,
+                0.4031
+              ]
+            },
+            "lift": {
+              "mean": 2.5019,
+              "ci95": [
+                1.7039,
+                3.3549
+              ],
+              "ci95_joint": [
+                1.3411,
+                3.6409
+              ]
+            },
+            "cost_10": {
+              "mean": 0.53,
+              "ci95": [
+                0.4032,
+                0.67
+              ],
+              "ci95_joint": [
+                0.39,
+                0.6877
+              ]
+            },
+            "cost_20": {
+              "mean": 0.91,
+              "ci95": [
+                0.6563,
+                1.19
+              ],
+              "ci95_joint": [
+                0.63,
+                1.2254
+              ]
+            },
+            "cost_50": {
+              "mean": 2.05,
+              "ci95": [
+                1.4158,
+                2.75
+              ],
+              "ci95_joint": [
+                1.35,
+                2.8384
+              ]
+            }
+          },
+          "0.80": {
+            "global_risk": {
+              "mean": 0.3575,
+              "ci95": [
+                0.3175,
+                0.3983
+              ],
+              "ci95_joint": [
+                0.314,
+                0.4024
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.045,
+              "ci95": [
+                0.0292,
+                0.0625
+              ],
+              "ci95_joint": [
+                0.0279,
+                0.0641
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2814,
+              "ci95": [
+                0.1838,
+                0.3934
+              ],
+              "ci95_joint": [
+                0.1782,
+                0.3979
+              ]
+            },
+            "lift": {
+              "mean": 2.039,
+              "ci95": [
+                1.3965,
+                2.6728
+              ],
+              "ci95_joint": [
+                1.1548,
+                2.9136
+              ]
+            },
+            "cost_10": {
+              "mean": 0.56,
+              "ci95": [
+                0.4333,
+                0.7
+              ],
+              "ci95_joint": [
+                0.4235,
+                0.7125
+              ]
+            },
+            "cost_20": {
+              "mean": 0.92,
+              "ci95": [
+                0.6667,
+                1.2
+              ],
+              "ci95_joint": [
+                0.647,
+                1.225
+              ]
+            },
+            "cost_50": {
+              "mean": 2.0,
+              "ci95": [
+                1.3667,
+                2.7
+              ],
+              "ci95_joint": [
+                1.3174,
+                2.7626
+              ]
+            }
+          },
+          "0.75": {
+            "global_risk": {
+              "mean": 0.3484,
+              "ci95": [
+                0.3084,
+                0.3929
+              ],
+              "ci95_joint": [
+                0.304,
+                0.3964
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0444,
+              "ci95": [
+                0.0293,
+                0.0631
+              ],
+              "ci95_joint": [
+                0.0273,
+                0.0649
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2758,
+              "ci95": [
+                0.1773,
+                0.3895
+              ],
+              "ci95_joint": [
+                0.1693,
+                0.3964
+              ]
+            },
+            "lift": {
+              "mean": 1.8184,
+              "ci95": [
+                1.2594,
+                2.307
+              ],
+              "ci95_joint": [
+                1.1199,
+                2.4222
+              ]
+            },
+            "cost_10": {
+              "mean": 0.5833,
+              "ci95": [
+                0.4698,
+                0.7233
+              ],
+              "ci95_joint": [
+                0.4545,
+                0.7367
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9167,
+              "ci95": [
+                0.6897,
+                1.1967
+              ],
+              "ci95_joint": [
+                0.6589,
+                1.2234
+              ]
+            },
+            "cost_50": {
+              "mean": 1.9167,
+              "ci95": [
+                1.3492,
+                2.6167
+              ],
+              "ci95_joint": [
+                1.2724,
+                2.6834
+              ]
+            }
+          },
+          "0.70": {
+            "global_risk": {
+              "mean": 0.3371,
+              "ci95": [
+                0.2933,
+                0.3829
+              ],
+              "ci95_joint": [
+                0.2889,
+                0.3857
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0457,
+              "ci95": [
+                0.0286,
+                0.0638
+              ],
+              "ci95_joint": [
+                0.0267,
+                0.0668
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2742,
+              "ci95": [
+                0.1724,
+                0.3862
+              ],
+              "ci95_joint": [
+                0.1611,
+                0.4008
+              ]
+            },
+            "lift": {
+              "mean": 1.5933,
+              "ci95": [
+                1.1552,
+                2.051
+              ],
+              "ci95_joint": [
+                1.0324,
+                2.1368
+              ]
+            },
+            "cost_10": {
+              "mean": 0.62,
+              "ci95": [
+                0.5,
+                0.7467
+              ],
+              "ci95_joint": [
+                0.4866,
+                0.7675
+              ]
+            },
+            "cost_20": {
+              "mean": 0.94,
+              "ci95": [
+                0.7,
+                1.1933
+              ],
+              "ci95_joint": [
+                0.6733,
+                1.235
+              ]
+            },
+            "cost_50": {
+              "mean": 1.9,
+              "ci95": [
+                1.3,
+                2.5333
+              ],
+              "ci95_joint": [
+                1.2332,
+                2.6375
+              ]
+            }
+          },
+          "0.65": {
+            "global_risk": {
+              "mean": 0.322,
+              "ci95": [
+                0.2788,
+                0.3683
+              ],
+              "ci95_joint": [
+                0.2756,
+                0.3711
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0473,
+              "ci95": [
+                0.0288,
+                0.0658
+              ],
+              "ci95_joint": [
+                0.0258,
+                0.0687
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2825,
+              "ci95": [
+                0.1725,
+                0.3941
+              ],
+              "ci95_joint": [
+                0.1561,
+                0.4098
+              ]
+            },
+            "lift": {
+              "mean": 1.4188,
+              "ci95": [
+                1.0526,
+                1.834
+              ],
+              "ci95_joint": [
+                0.9762,
+                1.9041
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6587,
+              "ci95": [
+                0.5387,
+                0.7787
+              ],
+              "ci95_joint": [
+                0.5193,
+                0.7973
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9653,
+              "ci95": [
+                0.7253,
+                1.2053
+              ],
+              "ci95_joint": [
+                0.6866,
+                1.2427
+              ]
+            },
+            "cost_50": {
+              "mean": 1.8853,
+              "ci95": [
+                1.2853,
+                2.4853
+              ],
+              "ci95_joint": [
+                1.1886,
+                2.5787
+              ]
+            }
+          },
+          "0.60": {
+            "global_risk": {
+              "mean": 0.3156,
+              "ci95": [
+                0.2689,
+                0.36
+              ],
+              "ci95_joint": [
+                0.2644,
+                0.3632
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0456,
+              "ci95": [
+                0.0278,
+                0.0667
+              ],
+              "ci95_joint": [
+                0.0258,
+                0.0684
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2722,
+              "ci95": [
+                0.1659,
+                0.3949
+              ],
+              "ci95_joint": [
+                0.1542,
+                0.4023
+              ]
+            },
+            "lift": {
+              "mean": 1.3824,
+              "ci95": [
+                1.0196,
+                1.7342
+              ],
+              "ci95_joint": [
+                0.9533,
+                1.7729
+              ]
+            },
+            "cost_10": {
+              "mean": 0.6733,
+              "ci95": [
+                0.5665,
+                0.8
+              ],
+              "ci95_joint": [
+                0.5548,
+                0.8103
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9467,
+              "ci95": [
+                0.733,
+                1.2
+              ],
+              "ci95_joint": [
+                0.7097,
+                1.2207
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7667,
+              "ci95": [
+                1.2325,
+                2.4
+              ],
+              "ci95_joint": [
+                1.1742,
+                2.4517
+              ]
+            }
+          },
+          "0.55": {
+            "global_risk": {
+              "mean": 0.3018,
+              "ci95": [
+                0.2558,
+                0.3515
+              ],
+              "ci95_joint": [
+                0.2529,
+                0.3552
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0461,
+              "ci95": [
+                0.0278,
+                0.0691
+              ],
+              "ci95_joint": [
+                0.0263,
+                0.0707
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2642,
+              "ci95": [
+                0.1614,
+                0.3936
+              ],
+              "ci95_joint": [
+                0.1548,
+                0.4036
+              ]
+            },
+            "lift": {
+              "mean": 1.2976,
+              "ci95": [
+                0.9723,
+                1.5936
+              ],
+              "ci95_joint": [
+                0.9099,
+                1.6289
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7033,
+              "ci95": [
+                0.6032,
+                0.83
+              ],
+              "ci95_joint": [
+                0.5945,
+                0.839
+              ]
+            },
+            "cost_20": {
+              "mean": 0.9567,
+              "ci95": [
+                0.7563,
+                1.21
+              ],
+              "ci95_joint": [
+                0.739,
+                1.228
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7167,
+              "ci95": [
+                1.2158,
+                2.35
+              ],
+              "ci95_joint": [
+                1.1725,
+                2.395
+              ]
+            }
+          },
+          "0.50": {
+            "global_risk": {
+              "mean": 0.292,
+              "ci95": [
+                0.244,
+                0.3427
+              ],
+              "ci95_joint": [
+                0.2385,
+                0.3457
+              ]
+            },
+            "conf_fp_rate": {
+              "mean": 0.0507,
+              "ci95": [
+                0.028,
+                0.0733
+              ],
+              "ci95_joint": [
+                0.0267,
+                0.0748
+              ]
+            },
+            "fpr_conf": {
+              "mean": 0.2771,
+              "ci95": [
+                0.1602,
+                0.3991
+              ],
+              "ci95_joint": [
+                0.1476,
+                0.4113
+              ]
+            },
+            "lift": {
+              "mean": 1.1678,
+              "ci95": [
+                0.9195,
+                1.4679
+              ],
+              "ci95_joint": [
+                0.8608,
+                1.5076
+              ]
+            },
+            "cost_10": {
+              "mean": 0.7533,
+              "ci95": [
+                0.64,
+                0.8667
+              ],
+              "ci95_joint": [
+                0.6333,
+                0.8742
+              ]
+            },
+            "cost_20": {
+              "mean": 1.0067,
+              "ci95": [
+                0.78,
+                1.2333
+              ],
+              "ci95_joint": [
+                0.7666,
+                1.2483
+              ]
+            },
+            "cost_50": {
+              "mean": 1.7667,
+              "ci95": [
+                1.2,
+                2.3333
+              ],
+              "ci95_joint": [
+                1.1666,
+                2.3709
+              ]
+            }
+          }
+        }
+      },
+      "recommendation": {
+        "lambda_10": {
+          "coverage": 0.85,
+          "review_fraction": 0.15,
+          "cost_full_automation": 0.6133,
+          "cost_at_operating_point": 0.53,
+          "cost_reduction": {
+            "mean": 0.0833,
+            "ci95": [
+              0.0033,
+              0.17
+            ],
+            "ci95_joint": [
+              -0.0427,
+              0.2198
+            ]
+          },
+          "queue_lift": {
+            "mean": 2.5019,
+            "ci95": [
+              1.7039,
+              3.3549
+            ],
+            "ci95_joint": [
+              1.3411,
+              3.6409
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2825,
+            "ci95": [
+              0.1878,
+              0.3899
+            ],
+            "ci95_joint": [
+              0.1787,
+              0.4031
+            ]
+          }
+        },
+        "lambda_20": {
+          "coverage": 0.85,
+          "review_fraction": 0.15,
+          "cost_full_automation": 1.2267,
+          "cost_at_operating_point": 0.91,
+          "cost_reduction": {
+            "mean": 0.3167,
+            "ci95": [
+              0.1567,
+              0.49
+            ],
+            "ci95_joint": [
+              0.0646,
+              0.5896
+            ]
+          },
+          "queue_lift": {
+            "mean": 2.5019,
+            "ci95": [
+              1.7039,
+              3.3549
+            ],
+            "ci95_joint": [
+              1.3411,
+              3.6409
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2825,
+            "ci95": [
+              0.1878,
+              0.3899
+            ],
+            "ci95_joint": [
+              0.1787,
+              0.4031
+            ]
+          }
+        },
+        "lambda_50": {
+          "coverage": 0.7,
+          "review_fraction": 0.3,
+          "cost_full_automation": 3.0667,
+          "cost_at_operating_point": 1.9,
+          "cost_reduction": {
+            "mean": 1.1667,
+            "ci95": [
+              0.7,
+              1.6667
+            ],
+            "ci95_joint": [
+              0.54,
+              1.8674
+            ]
+          },
+          "queue_lift": {
+            "mean": 1.5933,
+            "ci95": [
+              1.1552,
+              2.051
+            ],
+            "ci95_joint": [
+              1.0324,
+              2.1368
+            ]
+          },
+          "residual_fpr_conf": {
+            "mean": 0.2742,
+            "ci95": [
+              0.1724,
+              0.3862
+            ],
+            "ci95_joint": [
+              0.1611,
+              0.4008
+            ]
+          }
+        }
+      }
+    }
+  },
+  "holm_bonferroni": {
+    "confirmatory_candidate_vs_baseline": [
+      {
+        "hypothesis": "final_candidate vs clip_interaction (AUROC)",
+        "metric": "auroc",
+        "diff": 0.0076,
+        "ci95_joint": [
+          -0.0127,
+          0.0302
+        ],
+        "p_boot": 0.2709,
+        "p_joint": 0.5087,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs clip_interaction (F1)",
+        "metric": "f1",
+        "diff": 0.0543,
+        "ci95_joint": [
+          -0.036,
+          0.14
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.2439,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs clip_interaction (FPR Conf. @ TPR=0.60)",
+        "metric": "fpr_conf_at_tpr60",
+        "diff": -0.0506,
+        "ci95_joint": [
+          -0.1398,
+          0.032
+        ],
+        "p_boot": 0.065,
+        "p_joint": 0.2059,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs clip_interaction (ECE)",
+        "metric": "ece",
+        "diff": -0.0246,
+        "ci95_joint": [
+          -0.0693,
+          0.0279
+        ],
+        "p_boot": 0.051,
+        "p_joint": 0.3648,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs clip_interaction (AURC Conf. (Diagn\u00f3stico))",
+        "metric": "aurc_c_diag",
+        "diff": 0.0058,
+        "ci95_joint": [
+          -0.0038,
+          0.0158
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.2259,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      }
+    ],
+    "confounder_model_comparisons": [
+      {
+        "hypothesis": "clip_interaction vs text_only (FPR Confounders @ TPR=0.60)",
+        "diff": -0.1646,
+        "ci95_joint": [
+          -0.294,
+          -0.021
+        ],
+        "p_boot": 0.012,
+        "p_joint": 0.022,
+        "p_holm": 0.11,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "clip_interaction vs clip_concat (FPR Confounders @ TPR=0.60)",
+        "diff": 0.0084,
+        "ci95_joint": [
+          -0.0615,
+          0.0822
+        ],
+        "p_boot": 0.6917,
+        "p_joint": 0.7676,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "clip_interaction vs clip_hadamard (FPR Confounders @ TPR=0.60)",
+        "diff": 0.0,
+        "ci95_joint": [
+          -0.0793,
+          0.0699
+        ],
+        "p_boot": 0.8746,
+        "p_joint": 0.8996,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs text_only (FPR Confounders @ TPR=0.60)",
+        "diff": -0.2152,
+        "ci95_joint": [
+          -0.3465,
+          -0.0619
+        ],
+        "p_boot": 0.002,
+        "p_joint": 0.006,
+        "p_holm": 0.036,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "final_candidate vs clip_concat (FPR Confounders @ TPR=0.60)",
+        "diff": -0.0422,
+        "ci95_joint": [
+          -0.1178,
+          0.0348
+        ],
+        "p_boot": 0.1279,
+        "p_joint": 0.2909,
+        "p_holm": 0.8727,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs clip_interaction (FPR Confounders @ TPR=0.60)",
+        "diff": -0.0506,
+        "ci95_joint": [
+          -0.1398,
+          0.032
+        ],
+        "p_boot": 0.065,
+        "p_joint": 0.2059,
+        "p_holm": 0.8236,
+        "reject_fwer05": false
+      }
+    ],
+    "hitl_diagnostic_vs_classic": [
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (AURC Confounders)",
+        "diff": -0.0103,
+        "ci95_joint": [
+          -0.0167,
+          -0.0045
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.001,
+        "p_holm": 0.008,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=90%)",
+        "diff": -0.0688,
+        "ci95_joint": [
+          -0.1408,
+          -0.0037
+        ],
+        "p_boot": 0.002,
+        "p_joint": 0.038,
+        "p_holm": 0.042,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=80%)",
+        "diff": -0.0977,
+        "ci95_joint": [
+          -0.198,
+          -0.0204
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.021,
+        "p_holm": 0.042,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=70%)",
+        "diff": -0.144,
+        "ci95_joint": [
+          -0.2421,
+          -0.0452
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.002,
+        "p_holm": 0.01,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (AURC Confounders)",
+        "diff": -0.0081,
+        "ci95_joint": [
+          -0.0133,
+          -0.0034
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.001,
+        "p_holm": 0.008,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=90%)",
+        "diff": -0.0766,
+        "ci95_joint": [
+          -0.1274,
+          -0.0287
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.007,
+        "p_holm": 0.028,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=80%)",
+        "diff": -0.0969,
+        "ci95_joint": [
+          -0.1782,
+          -0.0263
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.008,
+        "p_holm": 0.028,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=70%)",
+        "diff": -0.1002,
+        "ci95_joint": [
+          -0.1743,
+          -0.0421
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.001,
+        "p_holm": 0.008,
+        "reject_fwer05": true
+      }
+    ],
+    "omnibus_all_primary_confounders_and_hitl": [
+      {
+        "hypothesis": "clip_interaction vs text_only (FPR Confounders @ TPR=0.60)",
+        "diff": -0.1646,
+        "ci95_joint": [
+          -0.294,
+          -0.021
+        ],
+        "p_boot": 0.012,
+        "p_joint": 0.022,
+        "p_holm": 0.147,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "clip_interaction vs clip_concat (FPR Confounders @ TPR=0.60)",
+        "diff": 0.0084,
+        "ci95_joint": [
+          -0.0615,
+          0.0822
+        ],
+        "p_boot": 0.6917,
+        "p_joint": 0.7676,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "clip_interaction vs clip_hadamard (FPR Confounders @ TPR=0.60)",
+        "diff": 0.0,
+        "ci95_joint": [
+          -0.0793,
+          0.0699
+        ],
+        "p_boot": 0.8746,
+        "p_joint": 0.8996,
+        "p_holm": 1.0,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs text_only (FPR Confounders @ TPR=0.60)",
+        "diff": -0.2152,
+        "ci95_joint": [
+          -0.3465,
+          -0.0619
+        ],
+        "p_boot": 0.002,
+        "p_joint": 0.006,
+        "p_holm": 0.06,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs clip_concat (FPR Confounders @ TPR=0.60)",
+        "diff": -0.0422,
+        "ci95_joint": [
+          -0.1178,
+          0.0348
+        ],
+        "p_boot": 0.1279,
+        "p_joint": 0.2909,
+        "p_holm": 0.8727,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate vs clip_interaction (FPR Confounders @ TPR=0.60)",
+        "diff": -0.0506,
+        "ci95_joint": [
+          -0.1398,
+          0.032
+        ],
+        "p_boot": 0.065,
+        "p_joint": 0.2059,
+        "p_holm": 0.8236,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (AURC Confounders)",
+        "diff": -0.0103,
+        "ci95_joint": [
+          -0.0167,
+          -0.0045
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.001,
+        "p_holm": 0.014,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=90%)",
+        "diff": -0.0688,
+        "ci95_joint": [
+          -0.1408,
+          -0.0037
+        ],
+        "p_boot": 0.002,
+        "p_joint": 0.038,
+        "p_holm": 0.19,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=80%)",
+        "diff": -0.0977,
+        "ci95_joint": [
+          -0.198,
+          -0.0204
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.021,
+        "p_holm": 0.147,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "clip_interaction: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=70%)",
+        "diff": -0.144,
+        "ci95_joint": [
+          -0.2421,
+          -0.0452
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.002,
+        "p_holm": 0.022,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (AURC Confounders)",
+        "diff": -0.0081,
+        "ci95_joint": [
+          -0.0133,
+          -0.0034
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.001,
+        "p_holm": 0.014,
+        "reject_fwer05": true
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=90%)",
+        "diff": -0.0766,
+        "ci95_joint": [
+          -0.1274,
+          -0.0287
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.007,
+        "p_holm": 0.063,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=80%)",
+        "diff": -0.0969,
+        "ci95_joint": [
+          -0.1782,
+          -0.0263
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.008,
+        "p_holm": 0.064,
+        "reject_fwer05": false
+      },
+      {
+        "hypothesis": "final_candidate: Diagn\u00f3stico vs Cl\u00e1sico (FPR Conf. @ cob=70%)",
+        "diff": -0.1002,
+        "ci95_joint": [
+          -0.1743,
+          -0.0421
+        ],
+        "p_boot": 0.001,
+        "p_joint": 0.001,
+        "p_holm": 0.014,
+        "reject_fwer05": true
+      }
+    ]
+  }
+}

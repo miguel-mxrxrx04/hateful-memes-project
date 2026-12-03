@@ -15,6 +15,18 @@ class CoordConv2d(nn.Module):
         return self.conv(torch.cat([x, x_grid, y_grid], dim=1))
 
 
+SUPPORTED_ARCHS = [
+    "text_only",
+    "image_only",
+    "concat",
+    "hadamard",
+    "cross_attn",
+    "clip_concat",
+    "clip_hadamard",
+    "clip_interaction",
+]
+
+
 class MultimodalFusionZoo(nn.Module):
     def __init__(
         self,
@@ -58,8 +70,12 @@ class MultimodalFusionZoo(nn.Module):
             in_dim = d_model * 2
         elif arch in ["hadamard", "clip_hadamard"]:
             in_dim = d_model * 3
-        else:
+        elif arch == "clip_interaction":
+            in_dim = d_model * 4
+        elif arch in ["text_only", "image_only"]:
             in_dim = d_model
+        else:
+            raise ValueError(f"Arquitectura no soportada: {arch}")
 
         self.classifier = nn.Sequential(
             nn.Linear(in_dim, d_model),
@@ -76,12 +92,23 @@ class MultimodalFusionZoo(nn.Module):
         clip_img: torch.Tensor | None = None,
         clip_txt: torch.Tensor | None = None,
     ) -> Dict[str, torch.Tensor]:
-        b = bert_emb.size(0)
+        if self.is_clip:
+            ref = clip_img if clip_img is not None and clip_img.numel() > 0 else clip_txt
+        elif self.arch == "image_only":
+            ref = resnet_map
+        elif self.arch == "text_only":
+            ref = bert_emb
+        else:
+            ref = bert_emb if bert_emb is not None and bert_emb.numel() > 0 else resnet_map
+
+        b = ref.size(0)
+        device = ref.device
 
         if self.training and self.modality_dropout > 0.0 and self.arch not in ["text_only", "image_only"]:
-            keep_mask = torch.bernoulli(torch.full((b, 1), 1.0 - self.modality_dropout, device=bert_emb.device))
-            bert_emb = bert_emb * keep_mask
-            if clip_txt is not None:
+            keep_mask = torch.bernoulli(torch.full((b, 1), 1.0 - self.modality_dropout, device=device))
+            if bert_emb is not None and bert_emb.dim() == 2 and bert_emb.size(1) > 1:
+                bert_emb = bert_emb * keep_mask
+            if clip_txt is not None and clip_txt.dim() == 2 and clip_txt.size(1) > 1:
                 clip_txt = clip_txt * keep_mask
 
         if self.is_clip:
@@ -89,12 +116,20 @@ class MultimodalFusionZoo(nn.Module):
             t_vec = self.proj_clip_txt(clip_txt.float())
             v_spatial = None
         else:
-            v_spatial = self.proj_img(resnet_map.float())
-            v_global = v_spatial.mean(dim=(2, 3))
-            t_vec = self.proj_text(bert_emb.float())
+            if self.arch != "text_only":
+                v_spatial = self.proj_img(resnet_map.float())
+                v_global = v_spatial.mean(dim=(2, 3))
+            else:
+                v_spatial = None
+                v_global = None
 
-        logit_t = self.aux_text(t_vec).squeeze(1)
-        logit_v = self.aux_img(v_global).squeeze(1)
+            if self.arch != "image_only":
+                t_vec = self.proj_text(bert_emb.float())
+            else:
+                t_vec = None
+
+        logit_t = self.aux_text(t_vec).squeeze(1) if t_vec is not None else torch.zeros(b, device=device)
+        logit_v = self.aux_img(v_global).squeeze(1) if v_global is not None else torch.zeros(b, device=device)
 
         if self.arch == "text_only":
             joint = logit_t
@@ -104,6 +139,10 @@ class MultimodalFusionZoo(nn.Module):
             joint = self.classifier(torch.cat([v_global, t_vec], dim=1)).squeeze(1)
         elif self.arch in ["hadamard", "clip_hadamard"]:
             joint = self.classifier(torch.cat([v_global, t_vec, v_global * t_vec], dim=1)).squeeze(1)
+        elif self.arch == "clip_interaction":
+            joint = self.classifier(
+                torch.cat([v_global, t_vec, v_global * t_vec, torch.abs(v_global - t_vec)], dim=1)
+            ).squeeze(1)
         elif self.arch == "cross_attn":
             tokens = v_spatial.flatten(2).transpose(1, 2)
             query = t_vec.unsqueeze(1)

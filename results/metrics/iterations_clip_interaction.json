@@ -1,0 +1,2373 @@
+{
+  "variants": {
+    "clip_interaction": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        2,
+        3,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6842,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.5796,
+            "std": 0.0573
+          },
+          "fpr_conf": {
+            "mean": 0.346,
+            "std": 0.0606
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.006
+          },
+          "aurc_g_classic": {
+            "mean": 0.1728,
+            "std": 0.0068
+          },
+          "aurc_c_classic": {
+            "mean": 0.0283,
+            "std": 0.0053
+          },
+          "aurc_g_diag": {
+            "mean": 0.1787,
+            "std": 0.0099
+          },
+          "aurc_c_diag": {
+            "mean": 0.018,
+            "std": 0.0057
+          },
+          "ece": {
+            "mean": 0.1072,
+            "std": 0.0249
+          },
+          "shortcut_gap": {
+            "mean": 0.1234,
+            "std": 0.016
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6842,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.5796,
+            "std": 0.0573
+          },
+          "fpr_conf": {
+            "mean": 0.346,
+            "std": 0.0606
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.006
+          },
+          "aurc_g_classic": {
+            "mean": 0.1728,
+            "std": 0.0068
+          },
+          "aurc_c_classic": {
+            "mean": 0.0283,
+            "std": 0.0053
+          },
+          "aurc_g_diag": {
+            "mean": 0.1793,
+            "std": 0.0094
+          },
+          "aurc_c_diag": {
+            "mean": 0.0175,
+            "std": 0.0054
+          },
+          "ece": {
+            "mean": 0.1005,
+            "std": 0.0281
+          },
+          "shortcut_gap": {
+            "mean": 0.1234,
+            "std": 0.016
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.0627,
+            "std": 0.0387
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6842,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.6704,
+            "std": 0.0053
+          },
+          "fpr_conf": {
+            "mean": 0.5823,
+            "std": 0.0273
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.006
+          },
+          "aurc_g_classic": {
+            "mean": 0.169,
+            "std": 0.0031
+          },
+          "aurc_c_classic": {
+            "mean": 0.0473,
+            "std": 0.0033
+          },
+          "aurc_g_diag": {
+            "mean": 0.1733,
+            "std": 0.0022
+          },
+          "aurc_c_diag": {
+            "mean": 0.0367,
+            "std": 0.0039
+          },
+          "ece": {
+            "mean": 0.1072,
+            "std": 0.0249
+          },
+          "shortcut_gap": {
+            "mean": 0.1234,
+            "std": 0.016
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.3317,
+            "std": 0.0732
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6842,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.6704,
+            "std": 0.0053
+          },
+          "fpr_conf": {
+            "mean": 0.5823,
+            "std": 0.0273
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.006
+          },
+          "aurc_g_classic": {
+            "mean": 0.1692,
+            "std": 0.0029
+          },
+          "aurc_c_classic": {
+            "mean": 0.0474,
+            "std": 0.0033
+          },
+          "aurc_g_diag": {
+            "mean": 0.1737,
+            "std": 0.0021
+          },
+          "aurc_c_diag": {
+            "mean": 0.0361,
+            "std": 0.0043
+          },
+          "ece": {
+            "mean": 0.1005,
+            "std": 0.0281
+          },
+          "shortcut_gap": {
+            "mean": 0.1234,
+            "std": 0.016
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.0627,
+            "std": 0.0387
+          },
+          "tau": {
+            "mean": 0.3383,
+            "std": 0.0726
+          }
+        }
+      },
+      "val_auroc_mean": 0.7988
+    },
+    "text_only": {
+      "config": {
+        "arch": "text_only",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        5,
+        3,
+        5
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6249,
+            "std": 0.0025
+          },
+          "f1": {
+            "mean": 0.4529,
+            "std": 0.1166
+          },
+          "fpr_conf": {
+            "mean": 0.3122,
+            "std": 0.1329
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.5738,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.2022,
+            "std": 0.0095
+          },
+          "aurc_c_classic": {
+            "mean": 0.0192,
+            "std": 0.0098
+          },
+          "aurc_g_diag": {
+            "mean": 0.2126,
+            "std": 0.0074
+          },
+          "aurc_c_diag": {
+            "mean": 0.0095,
+            "std": 0.006
+          },
+          "ece": {
+            "mean": 0.1165,
+            "std": 0.047
+          },
+          "shortcut_gap": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "visual_delta": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6249,
+            "std": 0.0025
+          },
+          "f1": {
+            "mean": 0.4529,
+            "std": 0.1166
+          },
+          "fpr_conf": {
+            "mean": 0.3122,
+            "std": 0.1329
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.5738,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.2022,
+            "std": 0.0095
+          },
+          "aurc_c_classic": {
+            "mean": 0.0192,
+            "std": 0.0098
+          },
+          "aurc_g_diag": {
+            "mean": 0.2126,
+            "std": 0.0074
+          },
+          "aurc_c_diag": {
+            "mean": 0.0094,
+            "std": 0.006
+          },
+          "ece": {
+            "mean": 0.112,
+            "std": 0.0374
+          },
+          "shortcut_gap": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "visual_delta": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "temp": {
+            "mean": 1.0193,
+            "std": 0.1017
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6249,
+            "std": 0.0025
+          },
+          "f1": {
+            "mean": 0.6008,
+            "std": 0.0149
+          },
+          "fpr_conf": {
+            "mean": 0.6076,
+            "std": 0.0373
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.5738,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1968,
+            "std": 0.0041
+          },
+          "aurc_c_classic": {
+            "mean": 0.0484,
+            "std": 0.0049
+          },
+          "aurc_g_diag": {
+            "mean": 0.2007,
+            "std": 0.0015
+          },
+          "aurc_c_diag": {
+            "mean": 0.0315,
+            "std": 0.0041
+          },
+          "ece": {
+            "mean": 0.1165,
+            "std": 0.047
+          },
+          "shortcut_gap": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "visual_delta": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.365,
+            "std": 0.0561
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6249,
+            "std": 0.0025
+          },
+          "f1": {
+            "mean": 0.6012,
+            "std": 0.0139
+          },
+          "fpr_conf": {
+            "mean": 0.6118,
+            "std": 0.0332
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.5738,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1969,
+            "std": 0.0038
+          },
+          "aurc_c_classic": {
+            "mean": 0.0481,
+            "std": 0.005
+          },
+          "aurc_g_diag": {
+            "mean": 0.2007,
+            "std": 0.001
+          },
+          "aurc_c_diag": {
+            "mean": 0.0314,
+            "std": 0.0044
+          },
+          "ece": {
+            "mean": 0.112,
+            "std": 0.0374
+          },
+          "shortcut_gap": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "visual_delta": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "temp": {
+            "mean": 1.0193,
+            "std": 0.1017
+          },
+          "tau": {
+            "mean": 0.37,
+            "std": 0.0512
+          }
+        }
+      },
+      "val_auroc_mean": 0.7587
+    },
+    "clip_concat": {
+      "config": {
+        "arch": "clip_concat",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        3,
+        3,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6846,
+            "std": 0.0073
+          },
+          "f1": {
+            "mean": 0.5598,
+            "std": 0.0334
+          },
+          "fpr_conf": {
+            "mean": 0.3122,
+            "std": 0.0688
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1728,
+            "std": 0.0016
+          },
+          "aurc_c_classic": {
+            "mean": 0.0252,
+            "std": 0.0073
+          },
+          "aurc_g_diag": {
+            "mean": 0.1757,
+            "std": 0.0014
+          },
+          "aurc_c_diag": {
+            "mean": 0.0187,
+            "std": 0.007
+          },
+          "ece": {
+            "mean": 0.1302,
+            "std": 0.0157
+          },
+          "shortcut_gap": {
+            "mean": 0.1393,
+            "std": 0.0193
+          },
+          "visual_delta": {
+            "mean": 0.1545,
+            "std": 0.0278
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6846,
+            "std": 0.0073
+          },
+          "f1": {
+            "mean": 0.5598,
+            "std": 0.0334
+          },
+          "fpr_conf": {
+            "mean": 0.3122,
+            "std": 0.0688
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1728,
+            "std": 0.0016
+          },
+          "aurc_c_classic": {
+            "mean": 0.0252,
+            "std": 0.0073
+          },
+          "aurc_g_diag": {
+            "mean": 0.1778,
+            "std": 0.0014
+          },
+          "aurc_c_diag": {
+            "mean": 0.0174,
+            "std": 0.0064
+          },
+          "ece": {
+            "mean": 0.1057,
+            "std": 0.0122
+          },
+          "shortcut_gap": {
+            "mean": 0.1393,
+            "std": 0.0193
+          },
+          "visual_delta": {
+            "mean": 0.1545,
+            "std": 0.0278
+          },
+          "temp": {
+            "mean": 1.2083,
+            "std": 0.1495
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6846,
+            "std": 0.0073
+          },
+          "f1": {
+            "mean": 0.6731,
+            "std": 0.0112
+          },
+          "fpr_conf": {
+            "mean": 0.5443,
+            "std": 0.0103
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1704,
+            "std": 0.0012
+          },
+          "aurc_c_classic": {
+            "mean": 0.0465,
+            "std": 0.0005
+          },
+          "aurc_g_diag": {
+            "mean": 0.1692,
+            "std": 0.0004
+          },
+          "aurc_c_diag": {
+            "mean": 0.0354,
+            "std": 0.0016
+          },
+          "ece": {
+            "mean": 0.1302,
+            "std": 0.0157
+          },
+          "shortcut_gap": {
+            "mean": 0.1393,
+            "std": 0.0193
+          },
+          "visual_delta": {
+            "mean": 0.1545,
+            "std": 0.0278
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.28,
+            "std": 0.0601
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6846,
+            "std": 0.0073
+          },
+          "f1": {
+            "mean": 0.6731,
+            "std": 0.0112
+          },
+          "fpr_conf": {
+            "mean": 0.5443,
+            "std": 0.0103
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1707,
+            "std": 0.0006
+          },
+          "aurc_c_classic": {
+            "mean": 0.0467,
+            "std": 0.0009
+          },
+          "aurc_g_diag": {
+            "mean": 0.1688,
+            "std": 0.0009
+          },
+          "aurc_c_diag": {
+            "mean": 0.0341,
+            "std": 0.0008
+          },
+          "ece": {
+            "mean": 0.1057,
+            "std": 0.0122
+          },
+          "shortcut_gap": {
+            "mean": 0.1393,
+            "std": 0.0193
+          },
+          "visual_delta": {
+            "mean": 0.1545,
+            "std": 0.0278
+          },
+          "temp": {
+            "mean": 1.2083,
+            "std": 0.1495
+          },
+          "tau": {
+            "mean": 0.31,
+            "std": 0.0521
+          }
+        }
+      },
+      "val_auroc_mean": 0.8007
+    },
+    "clip_hadamard": {
+      "config": {
+        "arch": "clip_hadamard",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        2,
+        2,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.678,
+            "std": 0.0033
+          },
+          "f1": {
+            "mean": 0.6104,
+            "std": 0.0222
+          },
+          "fpr_conf": {
+            "mean": 0.3882,
+            "std": 0.0993
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.17,
+            "std": 0.0009
+          },
+          "aurc_c_classic": {
+            "mean": 0.0305,
+            "std": 0.0065
+          },
+          "aurc_g_diag": {
+            "mean": 0.1743,
+            "std": 0.0033
+          },
+          "aurc_c_diag": {
+            "mean": 0.0227,
+            "std": 0.005
+          },
+          "ece": {
+            "mean": 0.1038,
+            "std": 0.0052
+          },
+          "shortcut_gap": {
+            "mean": 0.126,
+            "std": 0.0008
+          },
+          "visual_delta": {
+            "mean": 0.1509,
+            "std": 0.034
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.678,
+            "std": 0.0033
+          },
+          "f1": {
+            "mean": 0.6104,
+            "std": 0.0222
+          },
+          "fpr_conf": {
+            "mean": 0.3882,
+            "std": 0.0993
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.17,
+            "std": 0.0009
+          },
+          "aurc_c_classic": {
+            "mean": 0.0305,
+            "std": 0.0065
+          },
+          "aurc_g_diag": {
+            "mean": 0.1742,
+            "std": 0.0035
+          },
+          "aurc_c_diag": {
+            "mean": 0.0225,
+            "std": 0.0056
+          },
+          "ece": {
+            "mean": 0.1019,
+            "std": 0.0058
+          },
+          "shortcut_gap": {
+            "mean": 0.126,
+            "std": 0.0008
+          },
+          "visual_delta": {
+            "mean": 0.1509,
+            "std": 0.034
+          },
+          "temp": {
+            "mean": 1.041,
+            "std": 0.0594
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.678,
+            "std": 0.0033
+          },
+          "f1": {
+            "mean": 0.6654,
+            "std": 0.0109
+          },
+          "fpr_conf": {
+            "mean": 0.5738,
+            "std": 0.0466
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1735,
+            "std": 0.0012
+          },
+          "aurc_c_classic": {
+            "mean": 0.0452,
+            "std": 0.0042
+          },
+          "aurc_g_diag": {
+            "mean": 0.1737,
+            "std": 0.0041
+          },
+          "aurc_c_diag": {
+            "mean": 0.0371,
+            "std": 0.0033
+          },
+          "ece": {
+            "mean": 0.1038,
+            "std": 0.0052
+          },
+          "shortcut_gap": {
+            "mean": 0.126,
+            "std": 0.0008
+          },
+          "visual_delta": {
+            "mean": 0.1509,
+            "std": 0.034
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.3583,
+            "std": 0.0753
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.678,
+            "std": 0.0033
+          },
+          "f1": {
+            "mean": 0.6646,
+            "std": 0.0104
+          },
+          "fpr_conf": {
+            "mean": 0.5738,
+            "std": 0.053
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1735,
+            "std": 0.0014
+          },
+          "aurc_c_classic": {
+            "mean": 0.0452,
+            "std": 0.0043
+          },
+          "aurc_g_diag": {
+            "mean": 0.1734,
+            "std": 0.0043
+          },
+          "aurc_c_diag": {
+            "mean": 0.0365,
+            "std": 0.0033
+          },
+          "ece": {
+            "mean": 0.1019,
+            "std": 0.0058
+          },
+          "shortcut_gap": {
+            "mean": 0.126,
+            "std": 0.0008
+          },
+          "visual_delta": {
+            "mean": 0.1509,
+            "std": 0.034
+          },
+          "temp": {
+            "mean": 1.041,
+            "std": 0.0594
+          },
+          "tau": {
+            "mean": 0.3667,
+            "std": 0.068
+          }
+        }
+      },
+      "val_auroc_mean": 0.8025
+    },
+    "B1_ls0.05": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.05
+      },
+      "best_epochs": [
+        2,
+        3,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6835,
+            "std": 0.0062
+          },
+          "f1": {
+            "mean": 0.5822,
+            "std": 0.0498
+          },
+          "fpr_conf": {
+            "mean": 0.3502,
+            "std": 0.0664
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1712,
+            "std": 0.0065
+          },
+          "aurc_c_classic": {
+            "mean": 0.0285,
+            "std": 0.005
+          },
+          "aurc_g_diag": {
+            "mean": 0.1789,
+            "std": 0.0087
+          },
+          "aurc_c_diag": {
+            "mean": 0.0182,
+            "std": 0.0054
+          },
+          "ece": {
+            "mean": 0.0909,
+            "std": 0.03
+          },
+          "shortcut_gap": {
+            "mean": 0.1141,
+            "std": 0.0146
+          },
+          "visual_delta": {
+            "mean": 0.128,
+            "std": 0.027
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6835,
+            "std": 0.0062
+          },
+          "f1": {
+            "mean": 0.5822,
+            "std": 0.0498
+          },
+          "fpr_conf": {
+            "mean": 0.3502,
+            "std": 0.0664
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1712,
+            "std": 0.0065
+          },
+          "aurc_c_classic": {
+            "mean": 0.0285,
+            "std": 0.005
+          },
+          "aurc_g_diag": {
+            "mean": 0.1784,
+            "std": 0.0083
+          },
+          "aurc_c_diag": {
+            "mean": 0.0185,
+            "std": 0.0051
+          },
+          "ece": {
+            "mean": 0.094,
+            "std": 0.0296
+          },
+          "shortcut_gap": {
+            "mean": 0.1141,
+            "std": 0.0146
+          },
+          "visual_delta": {
+            "mean": 0.128,
+            "std": 0.027
+          },
+          "temp": {
+            "mean": 0.9626,
+            "std": 0.0418
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6835,
+            "std": 0.0062
+          },
+          "f1": {
+            "mean": 0.6746,
+            "std": 0.0102
+          },
+          "fpr_conf": {
+            "mean": 0.6203,
+            "std": 0.0451
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1727,
+            "std": 0.0028
+          },
+          "aurc_c_classic": {
+            "mean": 0.0505,
+            "std": 0.0032
+          },
+          "aurc_g_diag": {
+            "mean": 0.174,
+            "std": 0.0005
+          },
+          "aurc_c_diag": {
+            "mean": 0.0385,
+            "std": 0.0027
+          },
+          "ece": {
+            "mean": 0.0909,
+            "std": 0.03
+          },
+          "shortcut_gap": {
+            "mean": 0.1141,
+            "std": 0.0146
+          },
+          "visual_delta": {
+            "mean": 0.128,
+            "std": 0.027
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.3233,
+            "std": 0.0193
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6835,
+            "std": 0.0062
+          },
+          "f1": {
+            "mean": 0.6721,
+            "std": 0.009
+          },
+          "fpr_conf": {
+            "mean": 0.5992,
+            "std": 0.0239
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1714,
+            "std": 0.0021
+          },
+          "aurc_c_classic": {
+            "mean": 0.0496,
+            "std": 0.0023
+          },
+          "aurc_g_diag": {
+            "mean": 0.1735,
+            "std": 0.0007
+          },
+          "aurc_c_diag": {
+            "mean": 0.0375,
+            "std": 0.0022
+          },
+          "ece": {
+            "mean": 0.094,
+            "std": 0.0296
+          },
+          "shortcut_gap": {
+            "mean": 0.1141,
+            "std": 0.0146
+          },
+          "visual_delta": {
+            "mean": 0.128,
+            "std": 0.027
+          },
+          "temp": {
+            "mean": 0.9626,
+            "std": 0.0418
+          },
+          "tau": {
+            "mean": 0.325,
+            "std": 0.0363
+          }
+        }
+      },
+      "val_auroc_mean": 0.7979
+    },
+    "B2_md0.20": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.2,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        2,
+        3,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6859,
+            "std": 0.0057
+          },
+          "f1": {
+            "mean": 0.5772,
+            "std": 0.054
+          },
+          "fpr_conf": {
+            "mean": 0.3586,
+            "std": 0.0597
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3924,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.1705,
+            "std": 0.0068
+          },
+          "aurc_c_classic": {
+            "mean": 0.0278,
+            "std": 0.0044
+          },
+          "aurc_g_diag": {
+            "mean": 0.1785,
+            "std": 0.0104
+          },
+          "aurc_c_diag": {
+            "mean": 0.0176,
+            "std": 0.0061
+          },
+          "ece": {
+            "mean": 0.1048,
+            "std": 0.0231
+          },
+          "shortcut_gap": {
+            "mean": 0.1225,
+            "std": 0.017
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0318
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6859,
+            "std": 0.0057
+          },
+          "f1": {
+            "mean": 0.5772,
+            "std": 0.054
+          },
+          "fpr_conf": {
+            "mean": 0.3586,
+            "std": 0.0597
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3924,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.1705,
+            "std": 0.0067
+          },
+          "aurc_c_classic": {
+            "mean": 0.0278,
+            "std": 0.0044
+          },
+          "aurc_g_diag": {
+            "mean": 0.1788,
+            "std": 0.0103
+          },
+          "aurc_c_diag": {
+            "mean": 0.0169,
+            "std": 0.0053
+          },
+          "ece": {
+            "mean": 0.0976,
+            "std": 0.0267
+          },
+          "shortcut_gap": {
+            "mean": 0.1225,
+            "std": 0.017
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0318
+          },
+          "temp": {
+            "mean": 1.0477,
+            "std": 0.0515
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6859,
+            "std": 0.0057
+          },
+          "f1": {
+            "mean": 0.6743,
+            "std": 0.0077
+          },
+          "fpr_conf": {
+            "mean": 0.5865,
+            "std": 0.0688
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3924,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.1697,
+            "std": 0.004
+          },
+          "aurc_c_classic": {
+            "mean": 0.047,
+            "std": 0.0034
+          },
+          "aurc_g_diag": {
+            "mean": 0.1705,
+            "std": 0.0031
+          },
+          "aurc_c_diag": {
+            "mean": 0.0344,
+            "std": 0.0042
+          },
+          "ece": {
+            "mean": 0.1048,
+            "std": 0.0231
+          },
+          "shortcut_gap": {
+            "mean": 0.1225,
+            "std": 0.017
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0318
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.3283,
+            "std": 0.0278
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6859,
+            "std": 0.0057
+          },
+          "f1": {
+            "mean": 0.6739,
+            "std": 0.0079
+          },
+          "fpr_conf": {
+            "mean": 0.5865,
+            "std": 0.0688
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3924,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.1701,
+            "std": 0.0039
+          },
+          "aurc_c_classic": {
+            "mean": 0.0471,
+            "std": 0.0035
+          },
+          "aurc_g_diag": {
+            "mean": 0.1708,
+            "std": 0.0037
+          },
+          "aurc_c_diag": {
+            "mean": 0.034,
+            "std": 0.004
+          },
+          "ece": {
+            "mean": 0.0976,
+            "std": 0.0267
+          },
+          "shortcut_gap": {
+            "mean": 0.1225,
+            "std": 0.017
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0318
+          },
+          "temp": {
+            "mean": 1.0477,
+            "std": 0.0515
+          },
+          "tau": {
+            "mean": 0.335,
+            "std": 0.0268
+          }
+        }
+      },
+      "val_auroc_mean": 0.7994
+    },
+    "B3_md0.35": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.35,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        4,
+        3,
+        3
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6915,
+            "std": 0.0044
+          },
+          "f1": {
+            "mean": 0.6258,
+            "std": 0.0108
+          },
+          "fpr_conf": {
+            "mean": 0.3713,
+            "std": 0.0239
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3544,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.1624,
+            "std": 0.0016
+          },
+          "aurc_c_classic": {
+            "mean": 0.03,
+            "std": 0.0014
+          },
+          "aurc_g_diag": {
+            "mean": 0.1702,
+            "std": 0.0004
+          },
+          "aurc_c_diag": {
+            "mean": 0.0227,
+            "std": 0.0007
+          },
+          "ece": {
+            "mean": 0.0993,
+            "std": 0.0211
+          },
+          "shortcut_gap": {
+            "mean": 0.1567,
+            "std": 0.0229
+          },
+          "visual_delta": {
+            "mean": 0.1762,
+            "std": 0.0118
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6915,
+            "std": 0.0044
+          },
+          "f1": {
+            "mean": 0.6258,
+            "std": 0.0108
+          },
+          "fpr_conf": {
+            "mean": 0.3713,
+            "std": 0.0239
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3544,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.1624,
+            "std": 0.0016
+          },
+          "aurc_c_classic": {
+            "mean": 0.03,
+            "std": 0.0014
+          },
+          "aurc_g_diag": {
+            "mean": 0.1724,
+            "std": 0.0011
+          },
+          "aurc_c_diag": {
+            "mean": 0.0214,
+            "std": 0.001
+          },
+          "ece": {
+            "mean": 0.0744,
+            "std": 0.0076
+          },
+          "shortcut_gap": {
+            "mean": 0.1567,
+            "std": 0.0229
+          },
+          "visual_delta": {
+            "mean": 0.1762,
+            "std": 0.0118
+          },
+          "temp": {
+            "mean": 1.2185,
+            "std": 0.1882
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6915,
+            "std": 0.0044
+          },
+          "f1": {
+            "mean": 0.6609,
+            "std": 0.0166
+          },
+          "fpr_conf": {
+            "mean": 0.4684,
+            "std": 0.0517
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3544,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.1639,
+            "std": 0.0011
+          },
+          "aurc_c_classic": {
+            "mean": 0.0379,
+            "std": 0.0045
+          },
+          "aurc_g_diag": {
+            "mean": 0.168,
+            "std": 0.0012
+          },
+          "aurc_c_diag": {
+            "mean": 0.0288,
+            "std": 0.0039
+          },
+          "ece": {
+            "mean": 0.0993,
+            "std": 0.0211
+          },
+          "shortcut_gap": {
+            "mean": 0.1567,
+            "std": 0.0229
+          },
+          "visual_delta": {
+            "mean": 0.1762,
+            "std": 0.0118
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.4017,
+            "std": 0.0531
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6915,
+            "std": 0.0044
+          },
+          "f1": {
+            "mean": 0.6613,
+            "std": 0.0161
+          },
+          "fpr_conf": {
+            "mean": 0.4684,
+            "std": 0.0517
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.3544,
+            "std": 0.0207
+          },
+          "aurc_g_classic": {
+            "mean": 0.164,
+            "std": 0.001
+          },
+          "aurc_c_classic": {
+            "mean": 0.0379,
+            "std": 0.0045
+          },
+          "aurc_g_diag": {
+            "mean": 0.1695,
+            "std": 0.0008
+          },
+          "aurc_c_diag": {
+            "mean": 0.0279,
+            "std": 0.0037
+          },
+          "ece": {
+            "mean": 0.0744,
+            "std": 0.0076
+          },
+          "shortcut_gap": {
+            "mean": 0.1567,
+            "std": 0.0229
+          },
+          "visual_delta": {
+            "mean": 0.1762,
+            "std": 0.0118
+          },
+          "temp": {
+            "mean": 1.2185,
+            "std": 0.1882
+          },
+          "tau": {
+            "mean": 0.4217,
+            "std": 0.0357
+          }
+        }
+      },
+      "val_auroc_mean": 0.7982
+    },
+    "C1_aux0.10": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.1,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        2,
+        3,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6844,
+            "std": 0.0063
+          },
+          "f1": {
+            "mean": 0.5783,
+            "std": 0.0538
+          },
+          "fpr_conf": {
+            "mean": 0.3544,
+            "std": 0.082
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1724,
+            "std": 0.0076
+          },
+          "aurc_c_classic": {
+            "mean": 0.0279,
+            "std": 0.0058
+          },
+          "aurc_g_diag": {
+            "mean": 0.1786,
+            "std": 0.0093
+          },
+          "aurc_c_diag": {
+            "mean": 0.0184,
+            "std": 0.006
+          },
+          "ece": {
+            "mean": 0.1098,
+            "std": 0.02
+          },
+          "shortcut_gap": {
+            "mean": 0.1331,
+            "std": 0.0114
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0268
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6844,
+            "std": 0.0063
+          },
+          "f1": {
+            "mean": 0.5783,
+            "std": 0.0538
+          },
+          "fpr_conf": {
+            "mean": 0.3544,
+            "std": 0.082
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1724,
+            "std": 0.0076
+          },
+          "aurc_c_classic": {
+            "mean": 0.0279,
+            "std": 0.0058
+          },
+          "aurc_g_diag": {
+            "mean": 0.1794,
+            "std": 0.0087
+          },
+          "aurc_c_diag": {
+            "mean": 0.0178,
+            "std": 0.0057
+          },
+          "ece": {
+            "mean": 0.1028,
+            "std": 0.0286
+          },
+          "shortcut_gap": {
+            "mean": 0.1331,
+            "std": 0.0114
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0268
+          },
+          "temp": {
+            "mean": 1.0749,
+            "std": 0.043
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6844,
+            "std": 0.0063
+          },
+          "f1": {
+            "mean": 0.6732,
+            "std": 0.0024
+          },
+          "fpr_conf": {
+            "mean": 0.5823,
+            "std": 0.031
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1697,
+            "std": 0.0032
+          },
+          "aurc_c_classic": {
+            "mean": 0.0482,
+            "std": 0.0021
+          },
+          "aurc_g_diag": {
+            "mean": 0.1717,
+            "std": 0.0021
+          },
+          "aurc_c_diag": {
+            "mean": 0.0358,
+            "std": 0.0029
+          },
+          "ece": {
+            "mean": 0.1098,
+            "std": 0.02
+          },
+          "shortcut_gap": {
+            "mean": 0.1331,
+            "std": 0.0114
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0268
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.325,
+            "std": 0.0657
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6844,
+            "std": 0.0063
+          },
+          "f1": {
+            "mean": 0.672,
+            "std": 0.0074
+          },
+          "fpr_conf": {
+            "mean": 0.5738,
+            "std": 0.0119
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4008,
+            "std": 0.0158
+          },
+          "aurc_g_classic": {
+            "mean": 0.1688,
+            "std": 0.0018
+          },
+          "aurc_c_classic": {
+            "mean": 0.0469,
+            "std": 0.0007
+          },
+          "aurc_g_diag": {
+            "mean": 0.1714,
+            "std": 0.0018
+          },
+          "aurc_c_diag": {
+            "mean": 0.0344,
+            "std": 0.0023
+          },
+          "ece": {
+            "mean": 0.1028,
+            "std": 0.0286
+          },
+          "shortcut_gap": {
+            "mean": 0.1331,
+            "std": 0.0114
+          },
+          "visual_delta": {
+            "mean": 0.1354,
+            "std": 0.0268
+          },
+          "temp": {
+            "mean": 1.0749,
+            "std": 0.043
+          },
+          "tau": {
+            "mean": 0.3417,
+            "std": 0.0554
+          }
+        }
+      },
+      "val_auroc_mean": 0.798
+    },
+    "C2_aux0.40": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.4,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        2,
+        3,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.684,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.576,
+            "std": 0.043
+          },
+          "fpr_conf": {
+            "mean": 0.3249,
+            "std": 0.0488
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.026
+          },
+          "aurc_g_classic": {
+            "mean": 0.1718,
+            "std": 0.0066
+          },
+          "aurc_c_classic": {
+            "mean": 0.0261,
+            "std": 0.0021
+          },
+          "aurc_g_diag": {
+            "mean": 0.1781,
+            "std": 0.009
+          },
+          "aurc_c_diag": {
+            "mean": 0.017,
+            "std": 0.0045
+          },
+          "ece": {
+            "mean": 0.1037,
+            "std": 0.0263
+          },
+          "shortcut_gap": {
+            "mean": 0.115,
+            "std": 0.0149
+          },
+          "visual_delta": {
+            "mean": 0.1368,
+            "std": 0.0293
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.684,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.576,
+            "std": 0.043
+          },
+          "fpr_conf": {
+            "mean": 0.3249,
+            "std": 0.0488
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.026
+          },
+          "aurc_g_classic": {
+            "mean": 0.1718,
+            "std": 0.0066
+          },
+          "aurc_c_classic": {
+            "mean": 0.0261,
+            "std": 0.0021
+          },
+          "aurc_g_diag": {
+            "mean": 0.1784,
+            "std": 0.0091
+          },
+          "aurc_c_diag": {
+            "mean": 0.0166,
+            "std": 0.0042
+          },
+          "ece": {
+            "mean": 0.1025,
+            "std": 0.0259
+          },
+          "shortcut_gap": {
+            "mean": 0.115,
+            "std": 0.0149
+          },
+          "visual_delta": {
+            "mean": 0.1368,
+            "std": 0.0293
+          },
+          "temp": {
+            "mean": 1.0351,
+            "std": 0.0165
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.684,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.6767,
+            "std": 0.0045
+          },
+          "fpr_conf": {
+            "mean": 0.5443,
+            "std": 0.0745
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.026
+          },
+          "aurc_g_classic": {
+            "mean": 0.1686,
+            "std": 0.0065
+          },
+          "aurc_c_classic": {
+            "mean": 0.0454,
+            "std": 0.007
+          },
+          "aurc_g_diag": {
+            "mean": 0.1695,
+            "std": 0.0048
+          },
+          "aurc_c_diag": {
+            "mean": 0.0337,
+            "std": 0.0059
+          },
+          "ece": {
+            "mean": 0.1037,
+            "std": 0.0263
+          },
+          "shortcut_gap": {
+            "mean": 0.115,
+            "std": 0.0149
+          },
+          "visual_delta": {
+            "mean": 0.1368,
+            "std": 0.0293
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.3317,
+            "std": 0.0704
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.684,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.6728,
+            "std": 0.0041
+          },
+          "fpr_conf": {
+            "mean": 0.5401,
+            "std": 0.0688
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4093,
+            "std": 0.026
+          },
+          "aurc_g_classic": {
+            "mean": 0.1679,
+            "std": 0.0058
+          },
+          "aurc_c_classic": {
+            "mean": 0.0447,
+            "std": 0.0064
+          },
+          "aurc_g_diag": {
+            "mean": 0.1696,
+            "std": 0.0038
+          },
+          "aurc_c_diag": {
+            "mean": 0.0326,
+            "std": 0.0054
+          },
+          "ece": {
+            "mean": 0.1025,
+            "std": 0.0259
+          },
+          "shortcut_gap": {
+            "mean": 0.115,
+            "std": 0.0149
+          },
+          "visual_delta": {
+            "mean": 0.1368,
+            "std": 0.0293
+          },
+          "temp": {
+            "mean": 1.0351,
+            "std": 0.0165
+          },
+          "tau": {
+            "mean": 0.3417,
+            "std": 0.0651
+          }
+        }
+      },
+      "val_auroc_mean": 0.7995
+    },
+    "C3_wd0.05": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.05,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "best_epochs": [
+        2,
+        3,
+        2
+      ],
+      "modes": {
+        "raw": {
+          "auroc": {
+            "mean": 0.6841,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.5821,
+            "std": 0.059
+          },
+          "fpr_conf": {
+            "mean": 0.3376,
+            "std": 0.0569
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4135,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1725,
+            "std": 0.007
+          },
+          "aurc_c_classic": {
+            "mean": 0.0281,
+            "std": 0.0051
+          },
+          "aurc_g_diag": {
+            "mean": 0.1783,
+            "std": 0.0096
+          },
+          "aurc_c_diag": {
+            "mean": 0.0178,
+            "std": 0.0057
+          },
+          "ece": {
+            "mean": 0.1104,
+            "std": 0.0228
+          },
+          "shortcut_gap": {
+            "mean": 0.1235,
+            "std": 0.0162
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "ts": {
+          "auroc": {
+            "mean": 0.6841,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.5821,
+            "std": 0.059
+          },
+          "fpr_conf": {
+            "mean": 0.3376,
+            "std": 0.0569
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4135,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1725,
+            "std": 0.007
+          },
+          "aurc_c_classic": {
+            "mean": 0.0281,
+            "std": 0.0051
+          },
+          "aurc_g_diag": {
+            "mean": 0.1787,
+            "std": 0.0097
+          },
+          "aurc_c_diag": {
+            "mean": 0.0172,
+            "std": 0.0054
+          },
+          "ece": {
+            "mean": 0.1019,
+            "std": 0.0246
+          },
+          "shortcut_gap": {
+            "mean": 0.1235,
+            "std": 0.0162
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.062,
+            "std": 0.0387
+          },
+          "tau": {
+            "mean": 0.5,
+            "std": 0.0
+          }
+        },
+        "thr": {
+          "auroc": {
+            "mean": 0.6841,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.6711,
+            "std": 0.0058
+          },
+          "fpr_conf": {
+            "mean": 0.5907,
+            "std": 0.0158
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4135,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1704,
+            "std": 0.002
+          },
+          "aurc_c_classic": {
+            "mean": 0.0486,
+            "std": 0.0019
+          },
+          "aurc_g_diag": {
+            "mean": 0.1736,
+            "std": 0.0006
+          },
+          "aurc_c_diag": {
+            "mean": 0.0372,
+            "std": 0.0029
+          },
+          "ece": {
+            "mean": 0.1104,
+            "std": 0.0228
+          },
+          "shortcut_gap": {
+            "mean": 0.1235,
+            "std": 0.0162
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "tau": {
+            "mean": 0.32,
+            "std": 0.0567
+          }
+        },
+        "ts_thr": {
+          "auroc": {
+            "mean": 0.6841,
+            "std": 0.0068
+          },
+          "f1": {
+            "mean": 0.6711,
+            "std": 0.0049
+          },
+          "fpr_conf": {
+            "mean": 0.5865,
+            "std": 0.0158
+          },
+          "fpr_conf_at_tpr60": {
+            "mean": 0.4135,
+            "std": 0.0119
+          },
+          "aurc_g_classic": {
+            "mean": 0.1703,
+            "std": 0.0018
+          },
+          "aurc_c_classic": {
+            "mean": 0.0485,
+            "std": 0.0023
+          },
+          "aurc_g_diag": {
+            "mean": 0.1741,
+            "std": 0.0008
+          },
+          "aurc_c_diag": {
+            "mean": 0.0367,
+            "std": 0.0034
+          },
+          "ece": {
+            "mean": 0.1019,
+            "std": 0.0246
+          },
+          "shortcut_gap": {
+            "mean": 0.1235,
+            "std": 0.0162
+          },
+          "visual_delta": {
+            "mean": 0.1348,
+            "std": 0.0281
+          },
+          "temp": {
+            "mean": 1.062,
+            "std": 0.0387
+          },
+          "tau": {
+            "mean": 0.3283,
+            "std": 0.0586
+          }
+        }
+      },
+      "val_auroc_mean": 0.7987
+    }
+  },
+  "winner": {
+    "variant": "B3_md0.35",
+    "mode": "raw",
+    "rule": "v2_val_auroc_and_tpr60_aurc_conf",
+    "val_auroc": 0.7982,
+    "val_only_leader": {
+      "variant": "C2_aux0.40",
+      "val_auroc": 0.7995
+    },
+    "objective_fpr60_plus_aurc_conf": 0.3771,
+    "baseline_objective": 0.4273,
+    "fpr_conf_at_tpr60": 0.3544,
+    "aurc_c_diag": 0.0227
+  },
+  "winner_v1_deprecated": {
+    "variant": "C2_aux0.40",
+    "mode": "raw",
+    "J": 0.0175
+  }
+}

@@ -1,62 +1,67 @@
 # Explicación del Proyecto y Bitácora Técnica: Moderación Multimodal Auditada
 
 ## 1. Visión General y Tesis de Ingeniería
-Este proyecto aborda el problema del **aprendizaje de atajos unimodales (*Multimodal Shortcut Learning*)** en la detección de discurso de odio sobre memes (*Hateful Memes*). En lugar de competir mediante modelos fundacionales masivos inviables en producción por coste y latencia, se diseña una **arquitectura ligera, explicable y auditada** capaz de:
+Este proyecto aborda el problema del **aprendizaje de atajos unimodales (*Multimodal Shortcut Learning*)** en la detección de discurso de odio sobre memes (*Hateful Memes*). En lugar de depender de modelos fundacionales masivos de alta latencia, se diseña una **arquitectura ligera, explicable y estadísticamente auditada** capaz de:
 
-1. **Detectar cuándo la rama textual intenta monopolizar la decisión** (*Modality Collapse*) ante pares contrafactuales (*benign confounders*).
-2. **Mitigar la dominancia léxica** mediante fusión bilineal, atención cruzada espacial con inyección de coordenadas (`CoordConv2d`), regularización por *Modality Dropout* y supervisión auxiliar multi-tarea.
-3. **Abstenerse selectivamente (*Human-in-the-Loop*)** mediante un enrutador diagnóstico que combina incertidumbre epistémica (MC-Dropout), sensibilidad visual contrafactual ($\Delta_{\text{vis}}$) y mapas de activación espacial (Grad-CAM), exponiendo toda la trazabilidad a través de una API REST.
+1. **Diagnosticar cuándo la rama textual monopoliza la decisión** (*Modality Collapse*) ante pares mínimos contrafactuales (*benign confounders*).
+2. **Mitigar la dominancia léxica** combinando representaciones multimodales alineadas (CLIP), interacciones multiplicativas y de discrepancia ($[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v}\odot\mathbf{t} \,\|\, |\mathbf{v}-\mathbf{t}|]$), *Modality Dropout* y *Label Smoothing*.
+3. **Abstenerse selectivamente (*Human-in-the-Loop*, HITL)** mediante un enrutador diagnóstico (`SelectiveSafetyRouter`) que combina incertidumbre epistémica (MC-Dropout) y sensibilidad visual contrafactual ($\Delta_{\text{vis}}$), reduciendo de forma estadísticamente significativa los falsos positivos autónomos en *confounders* ($p = 0.001$, $p_{\text{Holm}} = 0.008$).
 
 ---
 
 ## 2. Arquitectura del Pipeline (End-to-End)
 
 ### Fase A: Ingeniería de Datos y Validación Contrafactual (`src/data/`)
-* **Dataset:** Facebook Hateful Memes (8.500 muestras en `train`, 500 en `dev`, 1.000 en `test`).
-* **Aislamiento de *Benign Confounders*:** Extracción programática en `dev` de pares mínimos que comparten texto idéntico o imagen base con etiquetas opuestas (`0` frente a `1`). Este subconjunto actúa como prueba de estrés para medir la tasa real de falsos positivos (FPR) por atajos léxicos.
-* **Extracción Offline (`fp16`):**
-  * **Texto:** Embeddings de 768 dimensiones extraídos con `DistilBERT` (`{id}.pt`).
-  * **Visión:** Mapas convolucionales espaciales `[2048, 7, 7]` extraídos de `layer4` de `ResNet-50` sin *Global Average Pooling* (`{id}_img.pt`), preservando la topología espacial para atención cruzada y Grad-CAM.
+* **Dataset:** Facebook Hateful Memes (`8.500` muestras en `train`, `500` en `dev`, `1.000` en `test` sin etiquetas públicas).
+* **Aislamiento de *Benign Confounders*:** Extracción en `dev` (`data/processed/dev_confounders.json`, `159` muestras totales, `79` benignas) de pares mínimos contrafactuales donde el texto o la imagen aislados inducen falsos positivos por atajo unimodal.
+* **Extracción Offline (`fp16`) y Carga `LazyMultimodalDataset` (`memmap`):**
+  * **Rama clásica:** `DistilBERT` (`768` dim) + mapas espaciales `layer4` de `ResNet-50` (`[2048, 7, 7]`, preservando topología espacial para atención cruzada y Grad-CAM).
+  * **Rama alineada CLIP:** Embeddings visuales y textuales `fp16` (`512` dim cada uno).
+  * **Eficiencia en memoria:** `LazyMultimodalDataset` compacta tensores en cachés `memmap` de solo lectura con `num_workers=0`, `pin_memory=False` y AMP (`autocast`), manteniendo el consumo de VRAM por debajo de `0.1–2.4 GB` en una RTX 5060 Ti (16 GB).
 
-### Fase B: Escalera Experimental de Fusión (`src/models/fusion_zoo.py`)
-Todas las variantes comparten proyección latente ($d = 256$), inyección espacial `CoordConv2d` $(x, y) \in [-1, 1]$ y cabezales auxiliares unimodales ($z_T, z_V$) entrenados bajo pérdida multi-tarea ($\mathcal{L}_{\text{joint}} + 0.2(\mathcal{L}_T + \mathcal{L}_V)$):
+### Fase B: *Fusion Zoo* de 8 Arquitecturas (`src/models/fusion_zoo.py`)
+Todas las arquitecturas proyectan a $d = 256$ y entrenan con pérdida multi-tarea ($\mathcal{L}_{\text{joint}} + \lambda_{\text{aux}}(\mathcal{L}_T + \mathcal{L}_V)$, `pos_weight=1.78`):
 
-1. **`text_only` (Baseline Unimodal Texto):** DistilBERT + MLP. Fija el techo léxico.
-2. **`image_only` (Baseline Unimodal Visión):** ResNet-50 + CoordConv + MLP.
-3. **`concat` (Fusión Tardía Ingenua):** Concatenación $[\mathbf{v} \,\|\, \mathbf{t}]$. Demuestra empíricamente el colapso hacia el texto y el disparo de falsos positivos en *confounders*.
-4. **`hadamard` (Interacción Bilineal Factorizada):** Vector $[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v} \odot \mathbf{t}]$ inspirado en *Hate-CLIPper*. Actúa como puerta lógica AND diferenciable.
-5. **`cross_attn` (Atención Cruzada Espacial + Modality Dropout):** El texto interroga los 49 tokens espaciales ($7 \times 7$) de la imagen mientras *Modality Dropout* ($p=0.25$) enmascara estocásticamente el texto en entrenamiento para forzar dependencia visual.
-
-*Todos los checkpoints óptimos según AUROC en validación se serializan en `models/weights/{arch}_best.pt`.*
+1. **`text_only`:** DistilBERT + MLP (techo unimodal léxico).
+2. **`image_only`:** ResNet-50 + `CoordConv2d` + MLP (techo unimodal visual).
+3. **`concat`:** Fusión tardía $[\mathbf{v} \,\|\, \mathbf{t}]$ sobre ResNet + DistilBERT.
+4. **`hadamard`:** Interacción bilineal $[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v} \odot \mathbf{t}]$ sobre ResNet + DistilBERT.
+5. **`cross_attn`:** Atención cruzada espacial (`CoordConv2d` + MultiheadAttention 8 cabezas) donde el texto interroga los 49 tokens visuales ($7 \times 7$).
+6. **`clip_concat`:** Concatenación $[\mathbf{v} \,\|\, \mathbf{t}]$ sobre embeddings CLIP.
+7. **`clip_hadamard`:** Interacción $[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v} \odot \mathbf{t}]$ sobre CLIP.
+8. **`clip_interaction`:** Interacción completa $[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v} \odot \mathbf{t} \,\|\, |\mathbf{v} - \mathbf{t}|]$ sobre CLIP para capturar simultáneamente alineamiento y discrepancia semántica inter-modal.
 
 ### Fase C: Auditoría Espacial y Router Selectivo HITL (`src/utils/`)
-* **Grad-CAM Determinista (`gradcam_engine.py`):** Implementado mediante *hooks* nativos de PyTorch en bloques `try...finally` para evitar fugas de memoria VRAM y cuantificar la masa de activación espacial.
-* **Enrutador Diagnóstico (`selective_router.py`):** Evalúa en inferencia:
-  1. **Incertidumbre Epistémica ($\sigma^2_{\text{MC}}$):** Varianza tras $K=5$ pasadas con `Dropout` activo.
-  2. **Test Contrafactual Visual ($\Delta_{\text{vis}}$):** Caída de probabilidad al sustituir la imagen por un tensor nulo ($|p(\mathbf{v}, \mathbf{t}) - p(\mathbf{0}, \mathbf{t})|$).
-  3. **Gobernanza:** Si $\sigma^2_{\text{MC}} > \tau_{\text{var}}$ o si predice odio con $\Delta_{\text{vis}} < \tau_{\text{vis}}$ (`UNIMODAL_TEXT_SHORTCUT_DETECTED`), deriva a revisión humana (`FLAG_FOR_HUMAN_REVIEW`).
+* **Grad-CAM Determinista (`gradcam_engine.py`):** *Hooks* nativos protegidos en bloques `try...finally` sin fugas de VRAM.
+* **Enrutador Diagnóstico (`selective_router.py`):** Combina varianza epistémica $\sigma^2_{\text{MC}}$ ($K=5$ pasadas MC-Dropout) y caída de probabilidad contrafactual al anular la imagen ($\Delta_{\text{vis}} = |p(\mathbf{v}, \mathbf{t}) - p(\mathbf{0}, \mathbf{t})|$). Cuando una predicción positiva carece de respaldo visual (`UNIMODAL_TEXT_SHORTCUT_DETECTED`) o presenta alta incertidumbre, deriva a revisión humana (`FLAG_FOR_HUMAN_REVIEW`).
 
-### Fase D: Despliegue Trazable y Pruebas (`src/api/app.py` & `tests/`)
-* **Microservicio FastAPI + Pydantic:** Endpoint `POST /moderate` con validación estricta de tensores de entrada, medición de latencia (`ms`) y pico de memoria (`MB`), persistiendo cada decisión y sus señales diagnósticas en `logs/audit_trail.jsonl`.
-* **Suite `pytest` (`tests/test_safety_gate.py`):** Verifica ausencia de fugas de VRAM en Grad-CAM, bloqueo de atajos unimodales ante imágenes nulas y cumplimiento del contrato JSON de la API.
+### Fase D: Despliegue Trazable y Validación Estadística (`src/api/`, `src/evaluation/`, `tests/`)
+* **Microservicio FastAPI (`src/api/app.py`) y tests (`tests/test_safety_gate.py`):** Endpoint `POST /moderate` con trazabilidad `JSONL`.
+* **Validación Estadística Sin Fuga (`src/training/run_iterations.py`, `src/evaluation/statistical_analysis.py`):** Partición interna 85/15 de `train`, Bootstrap jerárquico conjunto (datos + 3 semillas, $B=2000$), test exacto de McNemar y corrección *step-down* de Holm-Bonferroni ($\text{FWER} < 0.05$).
 
 ---
 
-## 3. Bitácora de Ejecución y Resultados
+## 3. Resultados Consolidados y Auditoría Metodológica
 
-### Sprint 0: Estructura, Extracción Offline y Smoke Test
-* **Entorno:** Ubuntu | Portátil (4 GB VRAM, desarrollo/testing) y Torre (8 GB VRAM, entrenamiento).
-* **Estado:**
-  * [x] Jerarquía de carpetas y `.gitignore` blindados.
-  * [x] Módulos `fusion_zoo.py`, `selective_router.py`, `gradcam_engine.py`, `run_experiments.py` y `app.py` implementados.
-  * [ ] Extracción completa de tensores `fp16` en torre (`data/features/`).
-  * [ ] Ejecución de ablación completa (`results/metrics/ablation_summary.json`).
+### 3.1 Estudio Exploratorio del *Fusion Zoo* (8 arquitecturas, `results/metrics/ablation_full.json`)
+> **Nota metodológica sobre selección en `dev`:** En esta primera barrida de 8 arquitecturas (3 semillas: `42, 1024, 2026`), el mejor checkpoint por semilla se eligió maximizando `AUROC` en `dev`. Como se demuestra en la Sección 3.2, reutilizar `dev` para seleccionar la época introduce un sesgo optimista de ~`+0.04` puntos de `AUROC` (`0.7241` vs. `0.6842` limpio). Se conserva intacto para trazabilidad comparativa entre familias de *backbones*.
 
-### Registro de Métricas Comparativas (Pendiente de volcado desde Torre)
-| Arquitectura | AUROC Global (Dev) | FPR Benign Confounders ($\downarrow$) | Unimodal Shortcut Gap ($\uparrow$) |
-| :--- | :---: | :---: | :---: |
-| `text_only` (DistilBERT) | -- | -- | 0.0000 |
-| `image_only` (ResNet-50) | -- | -- | -- |
-| `concat` (Baseline Multimodal) | -- | -- | -- |
-| `hadamard` (Bilinear AND) | -- | -- | -- |
-| `cross_attn` (+ CoordConv + ModDrop) | -- | -- | -- |
+| Arquitectura | AUROC (`dev`, selección en `dev`) | F1 ($\tau=0.5$) | FPR Benign Confounders ($\downarrow$) | Shortcut Gap ($\uparrow$) | Visual Delta ($\uparrow$) | AURC Conf. Clásico → Diagnóstico ($\downarrow$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `text_only` | `0.6373 ± 0.0015` | `0.4776 ± 0.0859` | `0.3249 ± 0.0879` | `0.0000` | `0.0000` | `0.0201 → 0.0082` |
+| `image_only` | `0.5482 ± 0.0023` | `0.4734 ± 0.0220` | `0.2616 ± 0.0477` | `0.1104` | `0.1294` | `0.0129 → 0.0099` |
+| `concat` | `0.6324 ± 0.0017` | `0.5818 ± 0.0512` | `0.3924 ± 0.1367` | `0.1019` | `0.1082` | `0.0183 → 0.0101` |
+| `hadamard` | `0.6379 ± 0.0062` | `0.3892 ± 0.0955` | `0.1561 ± 0.0623`* | `0.1745` | `0.1714` | `0.0088 → 0.0028` |
+| `cross_attn` | `0.6301 ± 0.0048` | `0.5508 ± 0.0343` | `0.2996 ± 0.0391` | `0.1091` | `0.1148` | `0.0189 → 0.0109` |
+| `clip_concat` | `0.7108 ± 0.0061` | `0.5929 ± 0.0283` | `0.3333 ± 0.0569` | `0.2049` | `0.2361` | `0.0189 → 0.0162` |
+| `clip_hadamard` | `0.7221 ± 0.0037` | `0.6006 ± 0.0199` | `0.2700 ± 0.0316` | `0.2662` | `0.2830` | `0.0190 → 0.0121` |
+| **`clip_interaction`** | **`0.7241 ± 0.0018`** | `0.5579 ± 0.0327` | **`0.2321 ± 0.0260`** | `0.2587` | `0.2531` | **`0.0158 → 0.0109`** |
+
+*\*Nota: el FPR bajo de `hadamard` (`0.1561`) se debe a un colapso conservador de recall (`F1 = 0.3892`), lo que motivó medir el FPR a recall igualado (`TPR = 0.60`) en la fase confirmatoria.*
+
+### 3.2 Protocolo Estricto Sin *Leakage* y Veredicto Estadístico (`results/metrics/statistical_validation.json`)
+Dividiendo `train.jsonl` en 85 % entrenamiento / 15 % validación interna (`random_state=0`) sin tocar `dev` durante el entrenamiento ni la calibración:
+
+* **Salto multimodal real (`CLIP ≫ Texto`):** `clip_interaction` alcanza `AUROC = 0.6842` frente a `0.6249` en `text_only` ($\Delta = +0.0593$, $p = 0.009$) y reduce el `FPR Confounders @ TPR=0.60` de `0.5738` a `0.4093` (`−16.5 pp`).
+* **Candidato confirmatorio (`F_md0.35_ls0.05`: `modality_dropout=0.35 + label_smoothing=0.05`):** Eleva las medias a `AUROC = 0.6918 ± 0.0047`, `F1 = 0.6339 ± 0.0164` (reduciendo 3.5× la varianza inter-semilla), `ECE = 0.0826` (`0.0634` con *Temperature Scaling*) y **`FPR Confounders @ TPR=0.60 = 0.3586`** (significativo frente a `text_only` tras Bootstrap conjunto + Holm-Bonferroni: **$p_{\text{Holm}} = 0.036 < 0.05$**; la mejora incremental de `−5.1 pp` sobre `clip_interaction` base queda como tendencia positiva no significativa, $p_{\text{Holm}} = 1.00$, al propagar la incertidumbre de 3 semillas).
+* **Enrutamiento Diagnóstico HITL (8/8 tests significativos tras Holm-Bonferroni):** Reduce el `AURC Confounders` tanto en `clip_interaction` (`0.0283 → 0.0180`, $p_{\text{joint}} = 0.001$, **$p_{\text{Holm}} = 0.008$**) como en `F_md0.35_ls0.05` (`0.0319 → 0.0239`, $p_{\text{joint}} = 0.001$, **$p_{\text{Holm}} = 0.008$**), así como el `FPR Confounders` en coberturas del 90 %, 80 % y 70 % ($p_{\text{Holm}} \le 0.042$), recomendándose operar al **75 %–85 % de automatización** (15 %–25 % de revisión humana).

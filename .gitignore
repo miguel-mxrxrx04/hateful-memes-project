@@ -1,12 +1,14 @@
-# Entornos y caché de Python
+# Entornos, cachés de Python y respaldos locales de agente
 venv/
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+.backup_agent/
+*.tmp
 
-# Datos pesados, tensores y pesos binarios
+# Datos pesados, tensores, caché memmap y pesos binarios
 data/raw/*
 !data/raw/.gitkeep
 data/features/*
@@ -18,9 +20,18 @@ models/weights/*
 models/onnx/*
 !models/onnx/.gitkeep
 
-# Logs y métricas temporales
+# Logs, predicciones binarias intermedias y raster duplicados (los PDF vectoriales viven en paper/figures/)
 logs/*
 !logs/.gitkeep
+results/predictions/
+results/figures/*.png
+
+# Métricas temporales ignoradas; JSON finales ligeros rastreados para reproducibilidad
 results/metrics/*.json
 results/metrics/*.csv
 !results/metrics/.gitkeep
+!results/metrics/ablation_full.json
+!results/metrics/selective_routing_eval.json
+!results/metrics/iterations_clip_interaction.json
+!results/metrics/final_candidate_eval.json
+!results/metrics/statistical_validation.json
