@@ -45,7 +45,13 @@ def best_f1_threshold(p: np.ndarray, y: np.ndarray, w: np.ndarray | None = None)
     return float(grid[int(np.argmax(scores))])
 
 
-def route_scores(z: np.ndarray, z_blind: np.ndarray, z_mc: np.ndarray, temp: float = 1.0, tau: float = 0.5) -> dict:
+def route_scores(
+    z: np.ndarray,
+    z_blind: np.ndarray,
+    z_mc: np.ndarray,
+    temp: float = 1.0,
+    tau: float = 0.5,
+) -> dict[str, np.ndarray]:
     """Predicción y scores de abstención (mayor = más incierto). Con temp=1, tau=0.5 replica evaluate_selective.py.
 
     El umbral tau se implementa desplazando el logit, de modo que `pred = p >= 0.5` sobre la probabilidad desplazada.
@@ -76,7 +82,16 @@ def _fpr_at_tpr(z: np.ndarray, y: np.ndarray, benign_conf: np.ndarray, tpr: floa
     return float(np.mean(z[benign_conf] >= thr)) if benign_conf.any() else 0.0
 
 
-def core_metrics(y, conf, z, pred, classic, diagnostic, idx=None, tpr: float = 0.6) -> dict:
+def core_metrics(
+    y: np.ndarray,
+    conf: np.ndarray,
+    z: np.ndarray,
+    pred: np.ndarray,
+    classic: np.ndarray,
+    diagnostic: np.ndarray,
+    idx: np.ndarray | None = None,
+    tpr: float = 0.6,
+) -> dict[str, float]:
     """Métricas clave sobre (un remuestreo de) dev. `conf` es máscara booleana de confounders."""
     if idx is not None:
         y, conf, z, pred, classic, diagnostic = (a[idx] for a in (y, conf, z, pred, classic, diagnostic))

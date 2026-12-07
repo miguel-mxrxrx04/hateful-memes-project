@@ -35,3 +35,15 @@ results/metrics/*.csv
 !results/metrics/iterations_clip_interaction.json
 !results/metrics/final_candidate_eval.json
 !results/metrics/statistical_validation.json
+!results/metrics/synthetic_confounders_eval.json
+!results/metrics/statistical_validation_synthetic.json
+
+# Archivos auxiliares de compilación LaTeX
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

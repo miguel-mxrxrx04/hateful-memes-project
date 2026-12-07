@@ -62,7 +62,14 @@ def load_split(path: str, arch: str) -> dict[str, torch.Tensor]:
     return out
 
 
-def take(feats: dict, idx: np.ndarray) -> dict:
+def load_unified_split(path: str) -> dict[str, torch.Tensor]:
+    """Carga un split con embeddings `bert` (768) y `clip_img`/`clip_txt` (512) en `fp16` sin cargar ResNet."""
+    feats = load_split(path, "clip_interaction")
+    feats["bert"] = load_split(path, "text_only")["bert"]
+    return feats
+
+
+def take(feats: dict[str, torch.Tensor], idx: np.ndarray) -> dict[str, torch.Tensor]:
     return {k: v[idx] for k, v in feats.items()}
 
 
@@ -131,14 +138,32 @@ def train_one(cfg: dict, tr: dict, val: dict, dev: dict, seed: int, device: torc
     return res
 
 
-def seed_metrics(r: dict, conf: np.ndarray, temp: float, tau: float) -> dict:
-    y = r["dev_y"]
-    s = route_scores(r["dev_z"], r["dev_zb"], r["dev_zmc"], temp, tau)
-    m = core_metrics(y, conf, r["dev_z"], s["pred"], s["classic"], s["diagnostic"])
-    p, p_txt, p_blind = sigmoid(r["dev_z"]), sigmoid(r["dev_zt"]), sigmoid(r["dev_zb"])
-    m.update(ece=ece_score(sigmoid(r["dev_z"] / temp), y), shortcut_gap=float(np.mean(np.abs(p - p_txt))),
-             visual_delta=float(np.mean(np.abs(p - p_blind))), temp=temp, tau=tau)
+def eval_logits(
+    z: np.ndarray,
+    zt: np.ndarray,
+    zb: np.ndarray,
+    zmc: np.ndarray,
+    y: np.ndarray,
+    conf: np.ndarray,
+    temp: float = 1.0,
+    tau: float = 0.5,
+) -> dict[str, float]:
+    """Evalúa métricas completas (AUROC, F1, FPR@TPR60, AURC, ECE y dependencias modales) desde logits."""
+    s = route_scores(z, zb, zmc, temp, tau)
+    m = core_metrics(y, conf, z, s["pred"], s["classic"], s["diagnostic"])
+    p, p_txt, p_blind = sigmoid(z), sigmoid(zt), sigmoid(zb)
+    m.update(
+        ece=ece_score(sigmoid(z / temp), y),
+        shortcut_gap=float(np.mean(np.abs(p - p_txt))),
+        visual_delta=float(np.mean(np.abs(p - p_blind))),
+        temp=temp,
+        tau=tau,
+    )
     return m
+
+
+def seed_metrics(r: dict, conf: np.ndarray, temp: float, tau: float) -> dict[str, float]:
+    return eval_logits(r["dev_z"], r["dev_zt"], r["dev_zb"], r["dev_zmc"], r["dev_y"], conf, temp, tau)
 
 
 def summarize(per_seed: list[dict]) -> dict:

@@ -1,0 +1,1334 @@
+{
+  "protocol": {
+    "train_base_n": 7225,
+    "train_synth_added_n": 800,
+    "train_total_n": 8025,
+    "val_internal_clean_n": 1275,
+    "dev_human_n": 500,
+    "dev_human_benign_confounders_n": 79,
+    "dev_synth_stress_total_n": 750,
+    "dev_synth_stress_benign_confounders_n": 500,
+    "pos_weight_augmented": 2.0949,
+    "seeds": [
+      42,
+      1024,
+      2026
+    ]
+  },
+  "pre_synth_on_stress_and_human": {
+    "text_only": {
+      "dev_human_79": {
+        "auroc": {
+          "mean": 0.6249,
+          "std": 0.0025
+        },
+        "f1": {
+          "mean": 0.4529,
+          "std": 0.1166
+        },
+        "fpr_conf": {
+          "mean": 0.3122,
+          "std": 0.1329
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.5738,
+          "std": 0.0119
+        },
+        "ece": {
+          "mean": 0.1165,
+          "std": 0.047
+        },
+        "aurc_g_classic": {
+          "mean": 0.2022,
+          "std": 0.0095
+        },
+        "aurc_c_classic": {
+          "mean": 0.0192,
+          "std": 0.0098
+        },
+        "aurc_g_diag": {
+          "mean": 0.2126,
+          "std": 0.0074
+        },
+        "aurc_c_diag": {
+          "mean": 0.0095,
+          "std": 0.006
+        },
+        "shortcut_gap": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "visual_delta": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "dev_synth_stress_500": {
+        "auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.3421,
+          "std": 0.0744
+        },
+        "fpr_conf": {
+          "mean": 0.384,
+          "std": 0.1424
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "ece": {
+          "mean": 0.1769,
+          "std": 0.0339
+        },
+        "aurc_g_classic": {
+          "mean": 0.2281,
+          "std": 0.028
+        },
+        "aurc_c_classic": {
+          "mean": 0.1226,
+          "std": 0.0562
+        },
+        "aurc_g_diag": {
+          "mean": 0.2003,
+          "std": 0.0197
+        },
+        "aurc_c_diag": {
+          "mean": 0.0673,
+          "std": 0.0397
+        },
+        "shortcut_gap": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "visual_delta": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "clip_concat": {
+      "dev_human_79": {
+        "auroc": {
+          "mean": 0.6846,
+          "std": 0.0073
+        },
+        "f1": {
+          "mean": 0.5598,
+          "std": 0.0334
+        },
+        "fpr_conf": {
+          "mean": 0.3122,
+          "std": 0.0688
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4008,
+          "std": 0.0158
+        },
+        "ece": {
+          "mean": 0.1302,
+          "std": 0.0157
+        },
+        "aurc_g_classic": {
+          "mean": 0.1728,
+          "std": 0.0016
+        },
+        "aurc_c_classic": {
+          "mean": 0.0252,
+          "std": 0.0073
+        },
+        "aurc_g_diag": {
+          "mean": 0.1757,
+          "std": 0.0014
+        },
+        "aurc_c_diag": {
+          "mean": 0.0187,
+          "std": 0.007
+        },
+        "shortcut_gap": {
+          "mean": 0.1393,
+          "std": 0.0193
+        },
+        "visual_delta": {
+          "mean": 0.1545,
+          "std": 0.0278
+        }
+      },
+      "dev_synth_stress_500": {
+        "auroc": {
+          "mean": 0.5988,
+          "std": 0.0074
+        },
+        "f1": {
+          "mean": 0.4366,
+          "std": 0.0208
+        },
+        "fpr_conf": {
+          "mean": 0.3793,
+          "std": 0.0777
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4707,
+          "std": 0.0294
+        },
+        "ece": {
+          "mean": 0.1744,
+          "std": 0.0257
+        },
+        "aurc_g_classic": {
+          "mean": 0.1946,
+          "std": 0.0197
+        },
+        "aurc_c_classic": {
+          "mean": 0.1129,
+          "std": 0.0355
+        },
+        "aurc_g_diag": {
+          "mean": 0.1822,
+          "std": 0.0187
+        },
+        "aurc_c_diag": {
+          "mean": 0.0903,
+          "std": 0.0339
+        },
+        "shortcut_gap": {
+          "mean": 0.1607,
+          "std": 0.0244
+        },
+        "visual_delta": {
+          "mean": 0.1586,
+          "std": 0.0283
+        }
+      }
+    },
+    "clip_interaction": {
+      "dev_human_79": {
+        "auroc": {
+          "mean": 0.6842,
+          "std": 0.0068
+        },
+        "f1": {
+          "mean": 0.5796,
+          "std": 0.0573
+        },
+        "fpr_conf": {
+          "mean": 0.346,
+          "std": 0.0606
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4093,
+          "std": 0.006
+        },
+        "ece": {
+          "mean": 0.1072,
+          "std": 0.0249
+        },
+        "aurc_g_classic": {
+          "mean": 0.1728,
+          "std": 0.0068
+        },
+        "aurc_c_classic": {
+          "mean": 0.0283,
+          "std": 0.0053
+        },
+        "aurc_g_diag": {
+          "mean": 0.1787,
+          "std": 0.0099
+        },
+        "aurc_c_diag": {
+          "mean": 0.018,
+          "std": 0.0057
+        },
+        "shortcut_gap": {
+          "mean": 0.1234,
+          "std": 0.016
+        },
+        "visual_delta": {
+          "mean": 0.1348,
+          "std": 0.0281
+        }
+      },
+      "dev_synth_stress_500": {
+        "auroc": {
+          "mean": 0.5849,
+          "std": 0.0027
+        },
+        "f1": {
+          "mean": 0.4441,
+          "std": 0.0321
+        },
+        "fpr_conf": {
+          "mean": 0.4227,
+          "std": 0.1028
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.48,
+          "std": 0.0099
+        },
+        "ece": {
+          "mean": 0.1806,
+          "std": 0.046
+        },
+        "aurc_g_classic": {
+          "mean": 0.2104,
+          "std": 0.0202
+        },
+        "aurc_c_classic": {
+          "mean": 0.1345,
+          "std": 0.0418
+        },
+        "aurc_g_diag": {
+          "mean": 0.1921,
+          "std": 0.0216
+        },
+        "aurc_c_diag": {
+          "mean": 0.1002,
+          "std": 0.0458
+        },
+        "shortcut_gap": {
+          "mean": 0.1398,
+          "std": 0.0148
+        },
+        "visual_delta": {
+          "mean": 0.1402,
+          "std": 0.027
+        }
+      }
+    },
+    "F_md0.35_ls0.05": {
+      "dev_human_79": {
+        "auroc": {
+          "mean": 0.6918,
+          "std": 0.0047
+        },
+        "f1": {
+          "mean": 0.6339,
+          "std": 0.0164
+        },
+        "fpr_conf": {
+          "mean": 0.3882,
+          "std": 0.0391
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.3586,
+          "std": 0.0215
+        },
+        "ece": {
+          "mean": 0.0826,
+          "std": 0.0241
+        },
+        "aurc_g_classic": {
+          "mean": 0.1615,
+          "std": 0.0021
+        },
+        "aurc_c_classic": {
+          "mean": 0.0319,
+          "std": 0.0027
+        },
+        "aurc_g_diag": {
+          "mean": 0.1698,
+          "std": 0.001
+        },
+        "aurc_c_diag": {
+          "mean": 0.0239,
+          "std": 0.0017
+        },
+        "shortcut_gap": {
+          "mean": 0.148,
+          "std": 0.0212
+        },
+        "visual_delta": {
+          "mean": 0.1679,
+          "std": 0.0084
+        }
+      },
+      "dev_synth_stress_500": {
+        "auroc": {
+          "mean": 0.6021,
+          "std": 0.0061
+        },
+        "f1": {
+          "mean": 0.4818,
+          "std": 0.0099
+        },
+        "fpr_conf": {
+          "mean": 0.512,
+          "std": 0.0342
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.474,
+          "std": 0.022
+        },
+        "ece": {
+          "mean": 0.2197,
+          "std": 0.0013
+        },
+        "aurc_g_classic": {
+          "mean": 0.2252,
+          "std": 0.0086
+        },
+        "aurc_c_classic": {
+          "mean": 0.1744,
+          "std": 0.013
+        },
+        "aurc_g_diag": {
+          "mean": 0.2069,
+          "std": 0.0089
+        },
+        "aurc_c_diag": {
+          "mean": 0.1387,
+          "std": 0.0151
+        },
+        "shortcut_gap": {
+          "mean": 0.1635,
+          "std": 0.0197
+        },
+        "visual_delta": {
+          "mean": 0.1698,
+          "std": 0.0078
+        }
+      }
+    }
+  },
+  "post_synth_models": {
+    "text_only": {
+      "config": {
+        "arch": "text_only",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "weights_path": "models/weights/text_only_synth_best.pt",
+      "best_epochs": [
+        3,
+        4,
+        6
+      ],
+      "val_auroc_per_seed": [
+        0.7548,
+        0.7567,
+        0.7552
+      ],
+      "val_auroc_mean": 0.7556,
+      "peak_vram_gb": 0.0311,
+      "dev_human_79_raw": {
+        "auroc": {
+          "mean": 0.6224,
+          "std": 0.0031
+        },
+        "f1": {
+          "mean": 0.4493,
+          "std": 0.1012
+        },
+        "fpr_conf": {
+          "mean": 0.2869,
+          "std": 0.1569
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.5696,
+          "std": 0.0358
+        },
+        "ece": {
+          "mean": 0.1093,
+          "std": 0.0547
+        },
+        "aurc_g_classic": {
+          "mean": 0.2052,
+          "std": 0.0079
+        },
+        "aurc_c_classic": {
+          "mean": 0.0191,
+          "std": 0.0139
+        },
+        "aurc_g_diag": {
+          "mean": 0.2132,
+          "std": 0.0067
+        },
+        "aurc_c_diag": {
+          "mean": 0.0096,
+          "std": 0.0092
+        },
+        "shortcut_gap": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "visual_delta": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "dev_human_79_ts": {
+        "auroc": {
+          "mean": 0.6224,
+          "std": 0.0031
+        },
+        "f1": {
+          "mean": 0.4493,
+          "std": 0.1012
+        },
+        "fpr_conf": {
+          "mean": 0.2869,
+          "std": 0.1569
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.5696,
+          "std": 0.0358
+        },
+        "ece": {
+          "mean": 0.1274,
+          "std": 0.045
+        },
+        "aurc_g_classic": {
+          "mean": 0.2052,
+          "std": 0.0079
+        },
+        "aurc_c_classic": {
+          "mean": 0.0191,
+          "std": 0.0139
+        },
+        "aurc_g_diag": {
+          "mean": 0.2132,
+          "std": 0.0067
+        },
+        "aurc_c_diag": {
+          "mean": 0.0096,
+          "std": 0.0092
+        },
+        "shortcut_gap": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "visual_delta": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "dev_synth_stress_500_raw": {
+        "auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.3388,
+          "std": 0.0676
+        },
+        "fpr_conf": {
+          "mean": 0.376,
+          "std": 0.155
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "ece": {
+          "mean": 0.159,
+          "std": 0.0382
+        },
+        "aurc_g_classic": {
+          "mean": 0.224,
+          "std": 0.0359
+        },
+        "aurc_c_classic": {
+          "mean": 0.1144,
+          "std": 0.0717
+        },
+        "aurc_g_diag": {
+          "mean": 0.1997,
+          "std": 0.0266
+        },
+        "aurc_c_diag": {
+          "mean": 0.0661,
+          "std": 0.0536
+        },
+        "shortcut_gap": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "visual_delta": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "dev_synth_stress_500_ts": {
+        "auroc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.3388,
+          "std": 0.0676
+        },
+        "fpr_conf": {
+          "mean": 0.376,
+          "std": 0.155
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.6,
+          "std": 0.0
+        },
+        "ece": {
+          "mean": 0.1706,
+          "std": 0.0469
+        },
+        "aurc_g_classic": {
+          "mean": 0.224,
+          "std": 0.0359
+        },
+        "aurc_c_classic": {
+          "mean": 0.1144,
+          "std": 0.0717
+        },
+        "aurc_g_diag": {
+          "mean": 0.1997,
+          "std": 0.0266
+        },
+        "aurc_c_diag": {
+          "mean": 0.0661,
+          "std": 0.0536
+        },
+        "shortcut_gap": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "visual_delta": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "delta_vs_presynth_human": {
+        "auroc": -0.0025,
+        "f1": -0.0036,
+        "fpr_conf": -0.0253,
+        "fpr_conf_at_tpr60": -0.0042,
+        "ece": -0.0072,
+        "aurc_g_classic": 0.003,
+        "aurc_c_classic": -0.0001,
+        "aurc_g_diag": 0.0006,
+        "aurc_c_diag": 0.0001,
+        "shortcut_gap": 0.0,
+        "visual_delta": 0.0
+      },
+      "delta_vs_presynth_stress": {
+        "auroc": 0.0,
+        "f1": -0.0033,
+        "fpr_conf": -0.008,
+        "fpr_conf_at_tpr60": 0.0,
+        "ece": -0.0179,
+        "aurc_g_classic": -0.0041,
+        "aurc_c_classic": -0.0082,
+        "aurc_g_diag": -0.0006,
+        "aurc_c_diag": -0.0012,
+        "shortcut_gap": 0.0,
+        "visual_delta": 0.0
+      }
+    },
+    "clip_concat": {
+      "config": {
+        "arch": "clip_concat",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "weights_path": "models/weights/clip_concat_synth_best.pt",
+      "best_epochs": [
+        2,
+        2,
+        3
+      ],
+      "val_auroc_per_seed": [
+        0.786,
+        0.7868,
+        0.7935
+      ],
+      "val_auroc_mean": 0.7888,
+      "peak_vram_gb": 0.0309,
+      "dev_human_79_raw": {
+        "auroc": {
+          "mean": 0.6863,
+          "std": 0.0047
+        },
+        "f1": {
+          "mean": 0.5601,
+          "std": 0.0443
+        },
+        "fpr_conf": {
+          "mean": 0.3418,
+          "std": 0.0575
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.3797,
+          "std": 0.0273
+        },
+        "ece": {
+          "mean": 0.0951,
+          "std": 0.0364
+        },
+        "aurc_g_classic": {
+          "mean": 0.1716,
+          "std": 0.0055
+        },
+        "aurc_c_classic": {
+          "mean": 0.0245,
+          "std": 0.0046
+        },
+        "aurc_g_diag": {
+          "mean": 0.1763,
+          "std": 0.0055
+        },
+        "aurc_c_diag": {
+          "mean": 0.0224,
+          "std": 0.0031
+        },
+        "shortcut_gap": {
+          "mean": 0.1286,
+          "std": 0.0171
+        },
+        "visual_delta": {
+          "mean": 0.1646,
+          "std": 0.0094
+        }
+      },
+      "dev_human_79_ts": {
+        "auroc": {
+          "mean": 0.6863,
+          "std": 0.0047
+        },
+        "f1": {
+          "mean": 0.5601,
+          "std": 0.0443
+        },
+        "fpr_conf": {
+          "mean": 0.3418,
+          "std": 0.0575
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.3797,
+          "std": 0.0273
+        },
+        "ece": {
+          "mean": 0.1021,
+          "std": 0.0144
+        },
+        "aurc_g_classic": {
+          "mean": 0.1716,
+          "std": 0.0055
+        },
+        "aurc_c_classic": {
+          "mean": 0.0245,
+          "std": 0.0046
+        },
+        "aurc_g_diag": {
+          "mean": 0.1755,
+          "std": 0.0073
+        },
+        "aurc_c_diag": {
+          "mean": 0.0225,
+          "std": 0.0042
+        },
+        "shortcut_gap": {
+          "mean": 0.1286,
+          "std": 0.0171
+        },
+        "visual_delta": {
+          "mean": 0.1646,
+          "std": 0.0094
+        }
+      },
+      "dev_synth_stress_500_raw": {
+        "auroc": {
+          "mean": 0.6285,
+          "std": 0.0023
+        },
+        "f1": {
+          "mean": 0.4532,
+          "std": 0.0268
+        },
+        "fpr_conf": {
+          "mean": 0.34,
+          "std": 0.0716
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4327,
+          "std": 0.0164
+        },
+        "ece": {
+          "mean": 0.1286,
+          "std": 0.0181
+        },
+        "aurc_g_classic": {
+          "mean": 0.1759,
+          "std": 0.0157
+        },
+        "aurc_c_classic": {
+          "mean": 0.0943,
+          "std": 0.0315
+        },
+        "aurc_g_diag": {
+          "mean": 0.17,
+          "std": 0.0132
+        },
+        "aurc_c_diag": {
+          "mean": 0.0805,
+          "std": 0.0273
+        },
+        "shortcut_gap": {
+          "mean": 0.1517,
+          "std": 0.0189
+        },
+        "visual_delta": {
+          "mean": 0.1592,
+          "std": 0.0077
+        }
+      },
+      "dev_synth_stress_500_ts": {
+        "auroc": {
+          "mean": 0.6285,
+          "std": 0.0023
+        },
+        "f1": {
+          "mean": 0.4532,
+          "std": 0.0268
+        },
+        "fpr_conf": {
+          "mean": 0.34,
+          "std": 0.0716
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4327,
+          "std": 0.0164
+        },
+        "ece": {
+          "mean": 0.1309,
+          "std": 0.0275
+        },
+        "aurc_g_classic": {
+          "mean": 0.1759,
+          "std": 0.0157
+        },
+        "aurc_c_classic": {
+          "mean": 0.0943,
+          "std": 0.0315
+        },
+        "aurc_g_diag": {
+          "mean": 0.1715,
+          "std": 0.0153
+        },
+        "aurc_c_diag": {
+          "mean": 0.0829,
+          "std": 0.0318
+        },
+        "shortcut_gap": {
+          "mean": 0.1517,
+          "std": 0.0189
+        },
+        "visual_delta": {
+          "mean": 0.1592,
+          "std": 0.0077
+        }
+      },
+      "delta_vs_presynth_human": {
+        "auroc": 0.0017,
+        "f1": 0.0003,
+        "fpr_conf": 0.0296,
+        "fpr_conf_at_tpr60": -0.0211,
+        "ece": -0.0351,
+        "aurc_g_classic": -0.0012,
+        "aurc_c_classic": -0.0007,
+        "aurc_g_diag": 0.0006,
+        "aurc_c_diag": 0.0037,
+        "shortcut_gap": -0.0107,
+        "visual_delta": 0.0101
+      },
+      "delta_vs_presynth_stress": {
+        "auroc": 0.0297,
+        "f1": 0.0166,
+        "fpr_conf": -0.0393,
+        "fpr_conf_at_tpr60": -0.038,
+        "ece": -0.0458,
+        "aurc_g_classic": -0.0187,
+        "aurc_c_classic": -0.0186,
+        "aurc_g_diag": -0.0122,
+        "aurc_c_diag": -0.0098,
+        "shortcut_gap": -0.009,
+        "visual_delta": 0.0006
+      }
+    },
+    "clip_interaction": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.25,
+        "ls": 0.0
+      },
+      "weights_path": "models/weights/clip_interaction_synth_best.pt",
+      "best_epochs": [
+        3,
+        3,
+        3
+      ],
+      "val_auroc_per_seed": [
+        0.7849,
+        0.7831,
+        0.7849
+      ],
+      "val_auroc_mean": 0.7843,
+      "peak_vram_gb": 0.0351,
+      "dev_human_79_raw": {
+        "auroc": {
+          "mean": 0.6924,
+          "std": 0.0071
+        },
+        "f1": {
+          "mean": 0.6354,
+          "std": 0.0446
+        },
+        "fpr_conf": {
+          "mean": 0.3713,
+          "std": 0.0733
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.3333,
+          "std": 0.0215
+        },
+        "ece": {
+          "mean": 0.1111,
+          "std": 0.0226
+        },
+        "aurc_g_classic": {
+          "mean": 0.1656,
+          "std": 0.0023
+        },
+        "aurc_c_classic": {
+          "mean": 0.0305,
+          "std": 0.0061
+        },
+        "aurc_g_diag": {
+          "mean": 0.1671,
+          "std": 0.0038
+        },
+        "aurc_c_diag": {
+          "mean": 0.0274,
+          "std": 0.0039
+        },
+        "shortcut_gap": {
+          "mean": 0.1799,
+          "std": 0.0226
+        },
+        "visual_delta": {
+          "mean": 0.2332,
+          "std": 0.0245
+        }
+      },
+      "dev_human_79_ts": {
+        "auroc": {
+          "mean": 0.6924,
+          "std": 0.0071
+        },
+        "f1": {
+          "mean": 0.6354,
+          "std": 0.0446
+        },
+        "fpr_conf": {
+          "mean": 0.3713,
+          "std": 0.0733
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.3333,
+          "std": 0.0215
+        },
+        "ece": {
+          "mean": 0.0793,
+          "std": 0.0021
+        },
+        "aurc_g_classic": {
+          "mean": 0.1656,
+          "std": 0.0022
+        },
+        "aurc_c_classic": {
+          "mean": 0.0305,
+          "std": 0.0061
+        },
+        "aurc_g_diag": {
+          "mean": 0.1671,
+          "std": 0.005
+        },
+        "aurc_c_diag": {
+          "mean": 0.0261,
+          "std": 0.0025
+        },
+        "shortcut_gap": {
+          "mean": 0.1799,
+          "std": 0.0226
+        },
+        "visual_delta": {
+          "mean": 0.2332,
+          "std": 0.0245
+        }
+      },
+      "dev_synth_stress_500_raw": {
+        "auroc": {
+          "mean": 0.6457,
+          "std": 0.0088
+        },
+        "f1": {
+          "mean": 0.5013,
+          "std": 0.0232
+        },
+        "fpr_conf": {
+          "mean": 0.4513,
+          "std": 0.1087
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4133,
+          "std": 0.0222
+        },
+        "ece": {
+          "mean": 0.1891,
+          "std": 0.0619
+        },
+        "aurc_g_classic": {
+          "mean": 0.1974,
+          "std": 0.0222
+        },
+        "aurc_c_classic": {
+          "mean": 0.1422,
+          "std": 0.0421
+        },
+        "aurc_g_diag": {
+          "mean": 0.1891,
+          "std": 0.0149
+        },
+        "aurc_c_diag": {
+          "mean": 0.1287,
+          "std": 0.0317
+        },
+        "shortcut_gap": {
+          "mean": 0.1973,
+          "std": 0.02
+        },
+        "visual_delta": {
+          "mean": 0.2255,
+          "std": 0.0246
+        }
+      },
+      "dev_synth_stress_500_ts": {
+        "auroc": {
+          "mean": 0.6457,
+          "std": 0.0088
+        },
+        "f1": {
+          "mean": 0.5013,
+          "std": 0.0232
+        },
+        "fpr_conf": {
+          "mean": 0.4513,
+          "std": 0.1087
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4133,
+          "std": 0.0222
+        },
+        "ece": {
+          "mean": 0.1708,
+          "std": 0.0465
+        },
+        "aurc_g_classic": {
+          "mean": 0.1973,
+          "std": 0.0222
+        },
+        "aurc_c_classic": {
+          "mean": 0.1421,
+          "std": 0.0422
+        },
+        "aurc_g_diag": {
+          "mean": 0.1848,
+          "std": 0.0106
+        },
+        "aurc_c_diag": {
+          "mean": 0.1217,
+          "std": 0.0248
+        },
+        "shortcut_gap": {
+          "mean": 0.1973,
+          "std": 0.02
+        },
+        "visual_delta": {
+          "mean": 0.2255,
+          "std": 0.0246
+        }
+      },
+      "delta_vs_presynth_human": {
+        "auroc": 0.0082,
+        "f1": 0.0558,
+        "fpr_conf": 0.0253,
+        "fpr_conf_at_tpr60": -0.076,
+        "ece": 0.0039,
+        "aurc_g_classic": -0.0072,
+        "aurc_c_classic": 0.0022,
+        "aurc_g_diag": -0.0116,
+        "aurc_c_diag": 0.0094,
+        "shortcut_gap": 0.0565,
+        "visual_delta": 0.0984
+      },
+      "delta_vs_presynth_stress": {
+        "auroc": 0.0608,
+        "f1": 0.0572,
+        "fpr_conf": 0.0286,
+        "fpr_conf_at_tpr60": -0.0667,
+        "ece": 0.0085,
+        "aurc_g_classic": -0.013,
+        "aurc_c_classic": 0.0077,
+        "aurc_g_diag": -0.003,
+        "aurc_c_diag": 0.0285,
+        "shortcut_gap": 0.0575,
+        "visual_delta": 0.0853
+      }
+    },
+    "F_md0.35_ls0.05": {
+      "config": {
+        "arch": "clip_interaction",
+        "epochs": 15,
+        "lr": 0.0003,
+        "wd": 0.01,
+        "aux": 0.2,
+        "md": 0.35,
+        "ls": 0.05
+      },
+      "weights_path": "models/weights/F_md0.35_ls0.05_synth_best.pt",
+      "best_epochs": [
+        3,
+        3,
+        3
+      ],
+      "val_auroc_per_seed": [
+        0.7842,
+        0.7841,
+        0.7832
+      ],
+      "val_auroc_mean": 0.7838,
+      "peak_vram_gb": 0.0351,
+      "dev_human_79_raw": {
+        "auroc": {
+          "mean": 0.6909,
+          "std": 0.0075
+        },
+        "f1": {
+          "mean": 0.6431,
+          "std": 0.03
+        },
+        "fpr_conf": {
+          "mean": 0.4093,
+          "std": 0.0597
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.3291,
+          "std": 0.0
+        },
+        "ece": {
+          "mean": 0.0905,
+          "std": 0.0238
+        },
+        "aurc_g_classic": {
+          "mean": 0.1654,
+          "std": 0.0008
+        },
+        "aurc_c_classic": {
+          "mean": 0.0344,
+          "std": 0.0047
+        },
+        "aurc_g_diag": {
+          "mean": 0.1679,
+          "std": 0.0033
+        },
+        "aurc_c_diag": {
+          "mean": 0.0307,
+          "std": 0.0026
+        },
+        "shortcut_gap": {
+          "mean": 0.1682,
+          "std": 0.0192
+        },
+        "visual_delta": {
+          "mean": 0.2152,
+          "std": 0.0164
+        }
+      },
+      "dev_human_79_ts": {
+        "auroc": {
+          "mean": 0.6909,
+          "std": 0.0075
+        },
+        "f1": {
+          "mean": 0.6431,
+          "std": 0.03
+        },
+        "fpr_conf": {
+          "mean": 0.4093,
+          "std": 0.0597
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.3291,
+          "std": 0.0
+        },
+        "ece": {
+          "mean": 0.0738,
+          "std": 0.0178
+        },
+        "aurc_g_classic": {
+          "mean": 0.1654,
+          "std": 0.0008
+        },
+        "aurc_c_classic": {
+          "mean": 0.0344,
+          "std": 0.0047
+        },
+        "aurc_g_diag": {
+          "mean": 0.1675,
+          "std": 0.0041
+        },
+        "aurc_c_diag": {
+          "mean": 0.0289,
+          "std": 0.0009
+        },
+        "shortcut_gap": {
+          "mean": 0.1682,
+          "std": 0.0192
+        },
+        "visual_delta": {
+          "mean": 0.2152,
+          "std": 0.0164
+        }
+      },
+      "dev_synth_stress_500_raw": {
+        "auroc": {
+          "mean": 0.6436,
+          "std": 0.0087
+        },
+        "f1": {
+          "mean": 0.5039,
+          "std": 0.0176
+        },
+        "fpr_conf": {
+          "mean": 0.5,
+          "std": 0.0651
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4113,
+          "std": 0.021
+        },
+        "ece": {
+          "mean": 0.2064,
+          "std": 0.0434
+        },
+        "aurc_g_classic": {
+          "mean": 0.2097,
+          "std": 0.0139
+        },
+        "aurc_c_classic": {
+          "mean": 0.1641,
+          "std": 0.0265
+        },
+        "aurc_g_diag": {
+          "mean": 0.1993,
+          "std": 0.0075
+        },
+        "aurc_c_diag": {
+          "mean": 0.146,
+          "std": 0.0181
+        },
+        "shortcut_gap": {
+          "mean": 0.1828,
+          "std": 0.0181
+        },
+        "visual_delta": {
+          "mean": 0.209,
+          "std": 0.0169
+        }
+      },
+      "dev_synth_stress_500_ts": {
+        "auroc": {
+          "mean": 0.6436,
+          "std": 0.0087
+        },
+        "f1": {
+          "mean": 0.5039,
+          "std": 0.0176
+        },
+        "fpr_conf": {
+          "mean": 0.5,
+          "std": 0.0651
+        },
+        "fpr_conf_at_tpr60": {
+          "mean": 0.4113,
+          "std": 0.021
+        },
+        "ece": {
+          "mean": 0.1963,
+          "std": 0.0318
+        },
+        "aurc_g_classic": {
+          "mean": 0.2097,
+          "std": 0.0139
+        },
+        "aurc_c_classic": {
+          "mean": 0.1641,
+          "std": 0.0265
+        },
+        "aurc_g_diag": {
+          "mean": 0.1943,
+          "std": 0.003
+        },
+        "aurc_c_diag": {
+          "mean": 0.138,
+          "std": 0.0116
+        },
+        "shortcut_gap": {
+          "mean": 0.1828,
+          "std": 0.0181
+        },
+        "visual_delta": {
+          "mean": 0.209,
+          "std": 0.0169
+        }
+      },
+      "delta_vs_presynth_human": {
+        "auroc": -0.0009,
+        "f1": 0.0092,
+        "fpr_conf": 0.0211,
+        "fpr_conf_at_tpr60": -0.0295,
+        "ece": 0.0079,
+        "aurc_g_classic": 0.0039,
+        "aurc_c_classic": 0.0025,
+        "aurc_g_diag": -0.0019,
+        "aurc_c_diag": 0.0068,
+        "shortcut_gap": 0.0202,
+        "visual_delta": 0.0473
+      },
+      "delta_vs_presynth_stress": {
+        "auroc": 0.0415,
+        "f1": 0.0221,
+        "fpr_conf": -0.012,
+        "fpr_conf_at_tpr60": -0.0627,
+        "ece": -0.0133,
+        "aurc_g_classic": -0.0155,
+        "aurc_c_classic": -0.0103,
+        "aurc_g_diag": -0.0076,
+        "aurc_c_diag": 0.0073,
+        "shortcut_gap": 0.0193,
+        "visual_delta": 0.0392
+      }
+    }
+  }
+}

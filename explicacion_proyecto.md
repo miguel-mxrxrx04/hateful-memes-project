@@ -1,52 +1,30 @@
-# Explicación del Proyecto y Bitácora Técnica: Moderación Multimodal Auditada
+# Explicación del Proyecto y Bitácora Técnica (Memoria 6 ECTS): Moderación Multimodal Auditada
 
-## 1. Visión General y Tesis de Ingeniería
-Este proyecto aborda el problema del **aprendizaje de atajos unimodales (*Multimodal Shortcut Learning*)** en la detección de discurso de odio sobre memes (*Hateful Memes*). En lugar de depender de modelos fundacionales masivos de alta latencia, se diseña una **arquitectura ligera, explicable y estadísticamente auditada** capaz de:
+## 1. Visión General y Justificación Académica (6 Créditos ECTS)
+Este proyecto estudia de extremo a extremo el **aprendizaje de atajos unimodales (*Multimodal Shortcut Learning*)** en la detección de discurso de odio sobre memes (*Hateful Memes*). A diferencia de enfoques basados en grandes modelos fundacionales opacos y costosos de operar, diseñamos una **arquitectura ligera, explicable, estadísticamente auditada y apta para operación *Human-in-the-Loop* (HITL)** que responde a tres preguntas científicas:
 
-1. **Diagnosticar cuándo la rama textual monopoliza la decisión** (*Modality Collapse*) ante pares mínimos contrafactuales (*benign confounders*).
-2. **Mitigar la dominancia léxica** combinando representaciones multimodales alineadas (CLIP), interacciones multiplicativas y de discrepancia ($[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v}\odot\mathbf{t} \,\|\, |\mathbf{v}-\mathbf{t}|]$), *Modality Dropout* y *Label Smoothing*.
-3. **Abstenerse selectivamente (*Human-in-the-Loop*, HITL)** mediante un enrutador diagnóstico (`SelectiveSafetyRouter`) que combina incertidumbre epistémica (MC-Dropout) y sensibilidad visual contrafactual ($\Delta_{\text{vis}}$), reduciendo de forma estadísticamente significativa los falsos positivos autónomos en *confounders* ($p = 0.001$, $p_{\text{Holm}} = 0.008$).
-
----
-
-## 2. Arquitectura del Pipeline (End-to-End)
-
-### Fase A: Ingeniería de Datos y Validación Contrafactual (`src/data/`)
-* **Dataset:** Facebook Hateful Memes (`8.500` muestras en `train`, `500` en `dev`, `1.000` en `test` sin etiquetas públicas).
-* **Aislamiento de *Benign Confounders*:** Extracción en `dev` (`data/processed/dev_confounders.json`, `159` muestras totales, `79` benignas) de pares mínimos contrafactuales donde el texto o la imagen aislados inducen falsos positivos por atajo unimodal.
-* **Extracción Offline (`fp16`) y Carga `LazyMultimodalDataset` (`memmap`):**
-  * **Rama clásica:** `DistilBERT` (`768` dim) + mapas espaciales `layer4` de `ResNet-50` (`[2048, 7, 7]`, preservando topología espacial para atención cruzada y Grad-CAM).
-  * **Rama alineada CLIP:** Embeddings visuales y textuales `fp16` (`512` dim cada uno).
-  * **Eficiencia en memoria:** `LazyMultimodalDataset` compacta tensores en cachés `memmap` de solo lectura con `num_workers=0`, `pin_memory=False` y AMP (`autocast`), manteniendo el consumo de VRAM por debajo de `0.1–2.4 GB` en una RTX 5060 Ti (16 GB).
-
-### Fase B: *Fusion Zoo* de 8 Arquitecturas (`src/models/fusion_zoo.py`)
-Todas las arquitecturas proyectan a $d = 256$ y entrenan con pérdida multi-tarea ($\mathcal{L}_{\text{joint}} + \lambda_{\text{aux}}(\mathcal{L}_T + \mathcal{L}_V)$, `pos_weight=1.78`):
-
-1. **`text_only`:** DistilBERT + MLP (techo unimodal léxico).
-2. **`image_only`:** ResNet-50 + `CoordConv2d` + MLP (techo unimodal visual).
-3. **`concat`:** Fusión tardía $[\mathbf{v} \,\|\, \mathbf{t}]$ sobre ResNet + DistilBERT.
-4. **`hadamard`:** Interacción bilineal $[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v} \odot \mathbf{t}]$ sobre ResNet + DistilBERT.
-5. **`cross_attn`:** Atención cruzada espacial (`CoordConv2d` + MultiheadAttention 8 cabezas) donde el texto interroga los 49 tokens visuales ($7 \times 7$).
-6. **`clip_concat`:** Concatenación $[\mathbf{v} \,\|\, \mathbf{t}]$ sobre embeddings CLIP.
-7. **`clip_hadamard`:** Interacción $[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v} \odot \mathbf{t}]$ sobre CLIP.
-8. **`clip_interaction`:** Interacción completa $[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v} \odot \mathbf{t} \,\|\, |\mathbf{v} - \mathbf{t}|]$ sobre CLIP para capturar simultáneamente alineamiento y discrepancia semántica inter-modal.
-
-### Fase C: Auditoría Espacial y Router Selectivo HITL (`src/utils/`)
-* **Grad-CAM Determinista (`gradcam_engine.py`):** *Hooks* nativos protegidos en bloques `try...finally` sin fugas de VRAM.
-* **Enrutador Diagnóstico (`selective_router.py`):** Combina varianza epistémica $\sigma^2_{\text{MC}}$ ($K=5$ pasadas MC-Dropout) y caída de probabilidad contrafactual al anular la imagen ($\Delta_{\text{vis}} = |p(\mathbf{v}, \mathbf{t}) - p(\mathbf{0}, \mathbf{t})|$). Cuando una predicción positiva carece de respaldo visual (`UNIMODAL_TEXT_SHORTCUT_DETECTED`) o presenta alta incertidumbre, deriva a revisión humana (`FLAG_FOR_HUMAN_REVIEW`).
-
-### Fase D: Despliegue Trazable y Validación Estadística (`src/api/`, `src/evaluation/`, `tests/`)
-* **Microservicio FastAPI (`src/api/app.py`) y tests (`tests/test_safety_gate.py`):** Endpoint `POST /moderate` con trazabilidad `JSONL`.
-* **Validación Estadística Sin Fuga (`src/training/run_iterations.py`, `src/evaluation/statistical_analysis.py`):** Partición interna 85/15 de `train`, Bootstrap jerárquico conjunto (datos + 3 semillas, $B=2000$), test exacto de McNemar y corrección *step-down* de Holm-Bonferroni ($\text{FWER} < 0.05$).
+1. **¿Por qué fallan las fusiones clásicas ante *benign confounders*?** Aislamos el efecto de la arquitectura de fusión (`concat`, `hadamard`, `cross_attn` con `CoordConv2d`) frente al alineamiento previo entre modalidades (`ResNet-50 + DistilBERT` desacoplados frente a `CLIP`), demostrando que sin alineamiento contrastivo la red colapsa hacia el texto (`AUROC ~0.63`), mientras que las interacciones en espacio CLIP ($[\mathbf{v} \,\|\, \mathbf{t} \,\|\, \mathbf{v}\odot\mathbf{t} \,\|\, |\mathbf{v}-\mathbf{t}|]$) capturan simultáneamente consonancia y contradicción irónica.
+2. **¿Por qué no bastan `AUROC`, `F1@0.5` ni la selección en `dev`?** Cuantificamos un sesgo optimista de `+0.04` en `AUROC` al detener el entrenamiento usando `dev` (`0.7241` vs. `0.6842` limpio) y demostramos que `FPR Confounders` en umbral fijo $\tau=0.5$ premia modelos degenerados con bajo recall (`hadamard` `F1=0.389`, `text_only` `F1=0.453`). Por ello adoptamos un protocolo estricto sin fuga (`train_85`/`val_15`), la regla de selección **v2** invariante al umbral (`val_auroc` + `FPR Confounders @ TPR=0.60 + AURC Confounders`), calibración (`ECE` + *Temperature Scaling*) e inferencia mediante **Bootstrap jerárquico conjunto (datos + 3 semillas, $B=2000$) + Holm-Bonferroni ($\text{FWER} < 0.05$)**.
+3. **¿Cómo mitigar y gobernar el riesgo residual en *confounders*?** Combinamos regularización anti-atajos (`modality_dropout=0.35`, `label_smoothing=0.05`), **enriquecimiento contrafactual sintético disjunto** (`train_synth=800`, `dev_synth_stress=500`) y un **Enrutador Selectivo Diagnóstico** (`SelectiveSafetyRouter`: $\sigma^2_{\text{MC}} + \Delta_{\text{vis}}$) calibrado con coste operativo HITL ($\lambda=20$).
 
 ---
 
-## 3. Resultados Consolidados y Auditoría Metodológica
+## 2. Arquitectura del Pipeline (`src/`)
 
-### 3.1 Estudio Exploratorio del *Fusion Zoo* (8 arquitecturas, `results/metrics/ablation_full.json`)
-> **Nota metodológica sobre selección en `dev`:** En esta primera barrida de 8 arquitecturas (3 semillas: `42, 1024, 2026`), el mejor checkpoint por semilla se eligió maximizando `AUROC` en `dev`. Como se demuestra en la Sección 3.2, reutilizar `dev` para seleccionar la época introduce un sesgo optimista de ~`+0.04` puntos de `AUROC` (`0.7241` vs. `0.6842` limpio). Se conserva intacto para trazabilidad comparativa entre familias de *backbones*.
+* **Fase A — Datos y Enriquecimiento Contrafactual (`src/data/`):**
+  * Dataset *Hateful Memes* (`8.500` `train`, `500` `dev` con `79` *benign confounders* humanos en `dev_confounders.json`, `1.000` `test` sin etiquetas públicas).
+  * Características `fp16` pre-extraídas (`DistilBERT` 768-d, `ResNet-50 layer4` `[2048,7,7]`, `CLIP ViT-B/32` 512-d) servidas vía `LazyMultimodalDataset` (`memmap`, `num_workers=0`, `pin_memory=False`, AMP, pico < 0.04 GB VRAM en CLIP).
+  * `generate_synthetic_confounders.py`: construye `train_synth` (`800` pares `y=0`, 50 % ortogonales / 50 % superficie benigna, $\cos(\mathbf{v}_{\text{neg}}, \mathbf{v}_{\text{pos}}) < 0.45$) estrictamente dentro de `train_85` con cero solapamiento textual hacia `val_15` o `dev`, y el banco de estrés `dev_synth_stress` ($N=500$ pares sintéticos exclusivamente desde `dev` + $250$ positivos reales = $750$ muestras), preservando `dev_human_79` intacto.
+* **Fase B — *Fusion Zoo* de 8 Arquitecturas (`src/models/fusion_zoo.py`):** Proyección latente $d=256$, pérdida multi-tarea ($\mathcal{L}_{\text{joint}} + \lambda_{\text{aux}}(\mathcal{L}_T + \mathcal{L}_V)$) y *Modality Dropout* textual.
+* **Fase C — Auditoría Espacial y Router HITL (`src/utils/`):** `gradcam_engine.py` determinista sin fugas de VRAM y `selective_router.py` combinando varianza epistémica MC-Dropout ($K=5$) y caída contrafactual visual ($\Delta_{\text{vis}} = |p(\mathbf{v},\mathbf{t}) - p(\mathbf{0},\mathbf{t})|$).
+* **Fase D — Validación Estadística Unificada (`src/evaluation/statistical_analysis.py`, `hitl_utils.py`):** Código refactorizado y compacto que ejecuta Bootstrap conjunto (datos + semillas), McNemar exacto y ajuste *step-down* de Holm-Bonferroni tanto en `dev_human_79` como en `dev_synth_stress` ($N=500$).
 
-| Arquitectura | AUROC (`dev`, selección en `dev`) | F1 ($\tau=0.5$) | FPR Benign Confounders ($\downarrow$) | Shortcut Gap ($\uparrow$) | Visual Delta ($\uparrow$) | AURC Conf. Clásico → Diagnóstico ($\downarrow$) |
+---
+
+## 3. Resultados Consolidados
+
+### 3.1 Estudio Exploratorio del *Fusion Zoo* (8 Arquitecturas, Selección en `dev`, `ablation_full.json`)
+| Arquitectura | AUROC (`dev`, sel. en `dev`) | F1 ($\tau=0.5$) | FPR Benign Confounders ($\downarrow$) | Shortcut Gap | Visual Delta | AURC Conf. Clás. $\rightarrow$ Diag. |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `text_only` | `0.6373 ± 0.0015` | `0.4776 ± 0.0859` | `0.3249 ± 0.0879` | `0.0000` | `0.0000` | `0.0201 → 0.0082` |
 | `image_only` | `0.5482 ± 0.0023` | `0.4734 ± 0.0220` | `0.2616 ± 0.0477` | `0.1104` | `0.1294` | `0.0129 → 0.0099` |
@@ -57,11 +35,10 @@ Todas las arquitecturas proyectan a $d = 256$ y entrenan con pérdida multi-tare
 | `clip_hadamard` | `0.7221 ± 0.0037` | `0.6006 ± 0.0199` | `0.2700 ± 0.0316` | `0.2662` | `0.2830` | `0.0190 → 0.0121` |
 | **`clip_interaction`** | **`0.7241 ± 0.0018`** | `0.5579 ± 0.0327` | **`0.2321 ± 0.0260`** | `0.2587` | `0.2531` | **`0.0158 → 0.0109`** |
 
-*\*Nota: el FPR bajo de `hadamard` (`0.1561`) se debe a un colapso conservador de recall (`F1 = 0.3892`), lo que motivó medir el FPR a recall igualado (`TPR = 0.60`) en la fase confirmatoria.*
+*\*FPR engañosamente bajo por colapso de sensibilidad (`F1 = 0.3892`).*
 
-### 3.2 Protocolo Estricto Sin *Leakage* y Veredicto Estadístico (`results/metrics/statistical_validation.json`)
-Dividiendo `train.jsonl` en 85 % entrenamiento / 15 % validación interna (`random_state=0`) sin tocar `dev` durante el entrenamiento ni la calibración:
-
-* **Salto multimodal real (`CLIP ≫ Texto`):** `clip_interaction` alcanza `AUROC = 0.6842` frente a `0.6249` en `text_only` ($\Delta = +0.0593$, $p = 0.009$) y reduce el `FPR Confounders @ TPR=0.60` de `0.5738` a `0.4093` (`−16.5 pp`).
-* **Candidato confirmatorio (`F_md0.35_ls0.05`: `modality_dropout=0.35 + label_smoothing=0.05`):** Eleva las medias a `AUROC = 0.6918 ± 0.0047`, `F1 = 0.6339 ± 0.0164` (reduciendo 3.5× la varianza inter-semilla), `ECE = 0.0826` (`0.0634` con *Temperature Scaling*) y **`FPR Confounders @ TPR=0.60 = 0.3586`** (significativo frente a `text_only` tras Bootstrap conjunto + Holm-Bonferroni: **$p_{\text{Holm}} = 0.036 < 0.05$**; la mejora incremental de `−5.1 pp` sobre `clip_interaction` base queda como tendencia positiva no significativa, $p_{\text{Holm}} = 1.00$, al propagar la incertidumbre de 3 semillas).
-* **Enrutamiento Diagnóstico HITL (8/8 tests significativos tras Holm-Bonferroni):** Reduce el `AURC Confounders` tanto en `clip_interaction` (`0.0283 → 0.0180`, $p_{\text{joint}} = 0.001$, **$p_{\text{Holm}} = 0.008$**) como en `F_md0.35_ls0.05` (`0.0319 → 0.0239`, $p_{\text{joint}} = 0.001$, **$p_{\text{Holm}} = 0.008$**), así como el `FPR Confounders` en coberturas del 90 %, 80 % y 70 % ($p_{\text{Holm}} \le 0.042$), recomendándose operar al **75 %–85 % de automatización** (15 %–25 % de revisión humana).
+### 3.2 Protocolo Estricto Sin Fuga y Validación Ampliada (`dev_human_79` vs. `dev_synth_stress` $N=500$)
+* **Sin aumentación sintética (`statistical_validation.json`):** `clip_interaction` obtiene `AUROC = 0.6842` (`FPR@TPR60 = 0.4093`) y `F_md0.35_ls0.05` eleva `AUROC = 0.6918`, `F1 = 0.6339` (3.5× menor varianza entre semillas), `ECE = 0.0826` (`0.0634` TS) y `FPR@TPR60 = 0.3586` ($p_{\text{Holm}} = 0.0360$ vs. `text_only`). El Enrutamiento Diagnóstico HITL supera al clásico en **`8/8` contrastes** ($p_{\text{Holm}} \in [0.0080, 0.0420]$).
+* **Con enriquecimiento contrafactual sintético (`synthetic_confounders_eval.json`, `statistical_validation_synthetic.json`):**
+  * **Benchmark humano oficial (`dev_human_79`):** Cero degradación de `AUROC` (`clip_interaction`: `0.6842 → 0.6924`; `F_md0.35_ls0.05`: `0.6909`) y reducción de `FPR@TPR60` hasta **`0.3333`** (`−7.60 pp`) y **`0.3291`** (`−2.95 pp`), con $p_{\text{Holm}} = 0.0120$ frente a `text_only_synth`.
+  * **Banco sintético ampliado (`dev_synth_stress`, $N=500$):** Estrechamiento del IC 95 % entre **`1.46×` y `1.97×`**; `text_only` permanece en `AUROC=0.5000` / `FPR@60=0.6000`, mientras `F_md0.35_ls0.05_synth` (`0.4113`) y `clip_interaction_synth` (`0.4133`) lo superan con $p_{\text{Holm}} = 0.0060$ ($0.0140$ en familia ómnibus $m=14$). Además, **`F_md0.35_ls0.05_synth` logra `4/4` contrastes HITL significativos tras Holm-Bonferroni** (`AURC Conf.`: `0.1641 → 0.1460`, $p_{\text{Holm}} = 0.0080$; coberturas 90 %–70 %: $p_{\text{Holm}} \le 0.0420$).

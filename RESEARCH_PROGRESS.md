@@ -1,95 +1,73 @@
-# RESEARCH_PROGRESS — Consolidación Científica, Confounders y HITL
+# RESEARCH_PROGRESS — Consolidación Científica, Enriquecimiento Contrafactual y HITL (6 ECTS)
 
-Estado de cierre: **2026-12-03** | Hardware: **NVIDIA RTX 5060 Ti (16 GB VRAM, uso pico < 0.04 GB en CLIP)** | Entorno: **`aapi_vision`**.
+Estado de cierre: **2026-12-05** | Hardware: **NVIDIA RTX 5060 Ti (16 GB VRAM, pico < 0.04 GB en CLIP)** | Entorno: **`./.venv/bin/python` (`aapi_vision`)**.
 
 ---
 
-## 1. Resumen Ejecutivo de Cierre
+## 1. Resumen Ejecutivo y Matriz de Decisiones (Rúbrica 6 ECTS)
 
-| # | Tesis / Hipótesis Auditada | Resultado Empírico (Sin *Leakage*) | Rigor Estadístico (Bootstrap Conjunto Datos+Semillas + Holm-Bonferroni) |
+| # | Decisión / Hipótesis Auditada | Justificación Metodológica | Evidencia Empírica Verificada (Sin *Leakage*) |
 | :--- | :--- | :--- | :--- |
-| 1 | **Impacto de seleccionar época en `dev` vs. `val` interna** | `clip_interaction` pasa de `AUROC = 0.7241` (selección en `dev`) a **`0.6842`** (selección limpia en `val` 85/15), empatando con `clip_concat` (`0.6846`). | $\Delta\text{AUROC}$ vs `clip_concat` $= -0.0004$, $p_{\text{joint}} = 0.94$ (empate). |
-| 2 | **Valor real de la visión (`CLIP ≫ Texto`) en *Confounders*** | A recall igualado (`TPR = 0.60`), `FPR Confounders` cae de `0.5738` (`text_only`) a `0.4093` (`clip_interaction`) y **`0.3586`** (`F_md0.35_ls0.05`). | `F_md0.35_ls0.05` vs `text_only`: $\Delta = -0.2152$, IC 95 % conj. $[-0.3465, -0.0619]$, $p_{\text{joint}} = 0.006$, **$p_{\text{Holm}} = 0.036 < 0.05$ (✓ Significativo)**. |
-| 3 | **Candidato confirmatorio (`modality_dropout=0.35 + label_smoothing=0.05`) vs. `clip_interaction` base** | Mejora medias en `AUROC` (`0.6842 → 0.6918`), `F1` (`0.5796 → 0.6339`, **3.5× menos SD inter-semilla**), `FPR@TPR60` (`0.4093 → 0.3586`) y `ECE` (`0.1072 → 0.0826`; `0.0634` con TS). | Aunque $p_{\text{datos}} = 0.001$ en F1, al propagar las 3 semillas + Holm-Bonferroni ($m=5$), **$p_{\text{joint}} \ge 0.206$, $p_{\text{Holm}} = 1.00$ (✗ Tendencia positiva no significativa sobre el baseline CLIP)**. |
-| 4 | **Enrutamiento Diagnóstico vs. Clásico en HITL (Tesis central)** | Reduce `AURC Confounders` (`0.0283 → 0.0180` en baseline; `0.0319 → 0.0239` en candidato) y `FPR Confounders` en coberturas 90 %, 80 % y 70 %. | **8/8 contrastes significativos tras Bootstrap conjunto + Holm-Bonferroni** ($p_{\text{Holm}} = 0.0080$ en AURC y al 70 %; $p_{\text{Holm}} \in [0.028, 0.042]$ al 80 %–90 %). Sobrevive incluso en familia ómnibus ($m=14$, $p_{\text{Holm}} = 0.014$). |
-| 5 | **Punto operativo HITL óptimo ($\lambda = 20$)** | `F_md0.35_ls0.05`: **85 % automatizado / 15 % revisión humana** (`clip_interaction`: **75 % / 25 %**). | Reducción neta de coste significativa bajo IC 95 % conjunto: `0.317 [0.065, 0.590]`, *lift* de cola `2.50× [1.34, 3.64]`. |
+| 1 | **Arquitecturas (`ResNet+DistilBERT` vs. `CLIP` en 8 fusiones)** | Aislar si el colapso textual obedece a la fusión o al desalineamiento previo entre *backbones*. `clip_interaction` ($[\mathbf{v}\|\mathbf{t}\|\mathbf{v}\odot\mathbf{t}\||\mathbf{v}-\mathbf{t}|]$) captura consonancia e incongruencia. | `ResNet+DistilBERT` se estanca en el techo textual (`AUROC ~0.63`), mientras `CLIP` salta `+0.06` a `+0.08` AUROC y duplica `Visual Delta`. |
+| 2 | **Protocolo sin fuga (`0.7241` vs. `0.6842`) y Regla v2** | Elegir época en `dev` sesga `AUROC` (`+0.04`); `FPR@0.5` premia clasificadores conservadores de bajo recall. Se impone partición `85/15` en `train` + regla v2 (`val_auroc` + `FPR@TPR60 + AURC_conf`). | `clip_interaction` cae de `0.7241` a `0.6842` sin fuga; la regla v2 descarta `C2_aux0.40` (artefacto de umbral) y selecciona `B3_md0.35`. |
+| 3 | **Regularización (`md=0.35`, `ls=0.05`) y *Temperature Scaling*** | Bajar el umbral para maximizar F1 dispara `FPR Conf.` (`34.6% → 58.2%`). *Modality Dropout* fuerza uso visual y *Label Smoothing* estabiliza la calibración entre semillas. | `F_md0.35_ls0.05` eleva `F1` (`0.5796 → 0.6339`, **3.5× menos SD inter-semilla**), baja `ECE` (`0.1072 → 0.0826`; `0.0634` TS) y supera Holm-Bonferroni vs. `text_only` ($p_{\text{Holm}}=0.0360$). |
+| 4 | **Aumentación contrafactual sintética disjunta (`train_synth=800`, `dev_synth_stress=500`)** | Superar la baja potencia estadística de $n=79$ *confounders* humanos y penalizar explícitamente el atajo léxico sin solapamiento entre splits. | **Cero degradación de `AUROC` humano** (`clip_interaction`: `0.6842 → 0.6924`), `FPR@60` humano cae a `0.3333` (`−7.60 pp`) y `0.3291` en `F_md0.35_ls0.05` ($p_{\text{Holm}}=0.0120$ vs. texto). En $N=500$, los IC 95 % se estrechan **`1.46×–1.97×`** y `text_only` queda anclado en `AUROC=0.5000`, `FPR@60=0.6000`. |
+| 5 | **Enrutamiento Diagnóstico HITL ($\sigma^2_{\text{MC}} + \Delta_{\text{vis}}$, $\lambda=20$)** | Interceptar bloqueos positivos sin respaldo visual antes de ejecutar acciones autónomas, auditado con Bootstrap conjunto (`datos + 3 semillas`, $B=2000$) + Holm-Bonferroni. | Sobrevive **`8/8` tests** en `dev_human_79` ($p_{\text{Holm}} \in [0.0080, 0.0420]$) y **`4/4` tests** en `dev_synth_stress` ($N=500$) con `F_md0.35_ls0.05_synth` ($p_{\text{Holm}} \in [0.0080, 0.0420]$). Óptimo HITL ($\lambda=20$): **75 %–85 % automatizado** con ahorro neto significativo y *lift* `2.23×–2.50×`. |
 
 ---
 
-## 2. Corrección Metodológica de la Regla de Selección y Validación Confirmatoria
+## 2. Comparativa Antes vs. Después del Enriquecimiento Contrafactual (Humano $n=79$ vs. Sintético $N=500$)
 
-1. **Sustitución de la regla v1 por la regla v2 (invariante al punto de operación):**
-   * La regla inicial v1 (`J = ΔF1 − ΔFPR(τ=0.5)`) seleccionó erróneamente `C2_aux0.40` debido a un leve desplazamiento conservador en $\tau=0.5$ (mientras que a `TPR = 0.60` era idéntico al baseline: `0.4093`).
-   * En `src/training/run_iterations.py` se implementó la **regla v2**: (i) filtro primario sin fuga en validación interna (`val_auroc >= max_val_auroc - 0.002`, registrando `val_only_leader`: `C2_aux0.40` con `0.7995`, empatado en <0.0016 con el resto), seguido de (ii) minimización de `FPR Confounders @ TPR=0.60 + AURC Confounders (Diagnóstico)` en modo canónico `raw`. Bajo v2, el ganador exploratorio pasa a ser **`B3_md0.35`** (`0.3771` frente a `0.4273` del baseline).
-2. **Evaluación confirmatoria limpia (`results/metrics/final_candidate_eval.json`):**
-   * Se entrenó una única configuración combinada pre-especificada (**`F_md0.35_ls0.05`**: `modality_dropout=0.35 + label_smoothing=0.05`) en las 3 semillas (`42, 1024, 2026`), sin reutilizar `dev` para elegir época (`best_epochs = [4, 3, 3]`, `val_auroc = 0.7983 ± 0.0014`).
+Protocolo estricto sin fuga (`src/data/generate_synthetic_confounders.py` + `src/training/train_synthetic_confounders.py`, 3 semillas: `42, 1024, 2026`, `train_85 = 7225` + `train_synth = 800`, `pos_weight = 2.0949`, época elegida exclusivamente en `val_15 = 1275`):
 
----
-
-## 3. Tabla Comparativa Completa (Protocolo Sin *Leakage*, 3 Semillas, Modo `raw`)
-
-| Variante | Val AUROC (interna) | Dev AUROC ($\mu \pm \sigma$) | F1 ($\tau=0.5$) | FPR Conf. ($\tau=0.5$) | FPR Conf. @ TPR=0.60 ($\downarrow$) | ECE ($\downarrow$) | AURC Conf. Clás → Diag ($\downarrow$) | Rol / Veredicto |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `text_only` | `0.7587` | `0.6249 ± 0.0025` | `0.4529 ± 0.1166` | `0.3122` | `0.5738 ± 0.0119` | `0.1165` | `0.0192 → 0.0095` | Baseline unimodal léxico |
-| `clip_concat` | `0.8008` | `0.6846 ± 0.0073` | `0.5598 ± 0.0334` | `0.3122` | `0.4008 ± 0.0158` | `0.1302` | `0.0252 → 0.0187` | Baseline CLIP tardío |
-| `clip_hadamard` | `0.8025` | `0.6780 ± 0.0033` | `0.6104 ± 0.0222` | `0.3882` | `0.4093 ± 0.0119` | `0.1038` | `0.0305 → 0.0227` | Baseline CLIP bilineal |
-| **`clip_interaction`** | `0.7988` | `0.6842 ± 0.0068` | `0.5796 ± 0.0573` | `0.3460` | `0.4093 ± 0.0060` | `0.1072` | `0.0283 → 0.0180` | **Baseline referencia** |
-| `B1_ls0.05` | `0.7979` | `0.6835 ± 0.0062` | `0.5822 ± 0.0601` | `0.3502` | `0.4093 ± 0.0119` | `0.0909` | `0.0285 → 0.0182` | Mejora calibración (`ECE`) |
-| `B2_md0.20` | `0.7994` | `0.6859 ± 0.0057` | `0.5772 ± 0.0630` | `0.3586` | `0.3924 ± 0.0060` | `0.1048` | `0.0278 → 0.0176` | Neutro |
-| `B3_md0.35` | `0.7982` | `0.6915 ± 0.0044` | `0.6258 ± 0.0108` | `0.3713` | `0.3544 ± 0.0207` | `0.0993` | `0.0300 → 0.0227` | Ganador exploratorio (regla v2) |
-| `C1_aux0.10` | `0.7980` | `0.6844 ± 0.0063` | `0.5783 ± 0.0592` | `0.3544` | `0.4008 ± 0.0060` | `0.1098` | `0.0279 → 0.0184` | Neutro |
-| `C2_aux0.40` | `0.7995` | `0.6840 ± 0.0068` | `0.5760 ± 0.0575` | `0.3249` | `0.4093 ± 0.0119` | `0.1037` | `0.0261 → 0.0170` | Descartado por regla v2 (ruido en $\tau=0.5$) |
-| `C3_wd0.05` | `0.7987` | `0.6841 ± 0.0068` | `0.5821 ± 0.0578` | `0.3376` | `0.4135 ± 0.0158` | `0.1104` | `0.0281 → 0.0178` | Neutro |
-| **`F_md0.35_ls0.05`** | `0.7983` | **`0.6918 ± 0.0047`** | **`0.6339 ± 0.0164`** | `0.3882` | **`0.3586 ± 0.0215`** | **`0.0826`** (`0.0634` TS) | `0.0319 → 0.0239` | **Confirmatorio combinado** |
-
----
-
-## 4. Validación Estadística: Bootstrap Conjunto (Datos + Semillas) y Holm-Bonferroni
-
-Implementado en `src/evaluation/statistical_analysis.py` (`results/metrics/statistical_validation.json`, $B = 2000$ réplicas estratificadas por `label × confounder` combinadas con remuestreo multinomial de $S = 3$ semillas corregido por $\sqrt{S/(S-1)}$).
-
-### 4.1 Familia Confirmatoria: `F_md0.35_ls0.05` vs. `clip_interaction` ($m = 5$)
-| Métrica | $\Delta$ | IC 95 % Conjunto | $p_{\text{datos}}$ | $p_{\text{conjunto}}$ | $p_{\text{Holm}}$ | $\text{FWER} < 0.05$ |
+| Modelo | Régimen | Human `AUROC` ($n=500$) | Human `FPR@TPR60` ($n=79$) | Stress `AUROC` ($N=750$) | Stress `FPR@TPR60` ($N=500$) | Stress `AURC Conf.` Clás. $\rightarrow$ Diag. |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `AUROC` | `+0.0076` | `[-0.0127, +0.0302]` | `0.2709` | `0.5087` | `1.0000` | No |
-| `F1` ($\tau=0.5$) | `+0.0543` | `[-0.0360, +0.1400]` | `0.0010` | `0.2439` | `1.0000` | No (alta varianza semilla en base) |
-| `FPR Confounders @ TPR=0.60` | `-0.0506` | `[-0.1398, +0.0320]` | `0.0650` | `0.2059` | `1.0000` | No |
-| `ECE` | `-0.0246` | `[-0.0693, +0.0279]` | `0.0510` | `0.3648` | `1.0000` | No |
-| `AURC Confounders (Diag.)` | `+0.0058` | `[-0.0038, +0.0158]` | `0.0010` | `0.2259` | `1.0000` | No |
-
-### 4.2 Familia de Modelos en *Confounders* (`FPR @ TPR=0.60`, $m = 6$)
-| Contraste | $\Delta$ | IC 95 % Conjunto | $p_{\text{datos}}$ | $p_{\text{conjunto}}$ | $p_{\text{Holm}}$ | $\text{FWER} < 0.05$ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`F_md0.35_ls0.05` vs `text_only`** | **`-0.2152`** | **`[-0.3465, -0.0619]`** | **`0.0020`** | **`0.0060`** | **`0.0360`** | **Sí (✓)** |
-| `clip_interaction` vs `text_only` | `-0.1646` | `[-0.2940, -0.0210]` | `0.0120` | `0.0220` | `0.1100` | Tendencia ($p_{\text{joint}}<0.05$, no tras $m=6$) |
-| `F_md0.35_ls0.05` vs `clip_interaction` | `-0.0506` | `[-0.1398, +0.0320]` | `0.0650` | `0.2059` | `0.8236` | No |
-| `F_md0.35_ls0.05` vs `clip_concat` | `-0.0422` | `[-0.1178, +0.0348]` | `0.1279` | `0.2909` | `0.8727` | No |
-| `clip_interaction` vs `clip_concat` | `+0.0084` | `[-0.0615, +0.0822]` | `0.6917` | `0.7676` | `1.0000` | No |
-| `clip_interaction` vs `clip_hadamard` | `+0.0000` | `[-0.0793, +0.0699]` | `0.8746` | `0.8996` | `1.0000` | No |
-
-### 4.3 Familia HITL: Enrutamiento Diagnóstico vs. Clásico ($m = 8$)
-| Modelo y Punto Operativo | $\Delta$ (Diag − Clás) | IC 95 % Conjunto | $p_{\text{conjunto}}$ | $p_{\text{Holm}}$ ($m=8$) | $p_{\text{Holm}}$ Ómnibus ($m=14$) | $\text{FWER} < 0.05$ ($m=8$) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`clip_interaction` — AURC Confounders** | **`-0.0103`** | **`[-0.0167, -0.0045]`** | **`0.0010`** | **`0.0080`** | **`0.0140`** | **Sí (✓)** |
-| `clip_interaction` — FPR Conf. @ 90 % cob. | `-0.0688` | `[-0.1408, -0.0037]` | `0.0380` | **`0.0420`** | `0.1900` | **Sí (✓)** |
-| `clip_interaction` — FPR Conf. @ 80 % cob. | `-0.0977` | `[-0.1980, -0.0204]` | `0.0210` | **`0.0420`** | `0.1470` | **Sí (✓)** |
-| **`clip_interaction` — FPR Conf. @ 70 % cob.** | **`-0.1440`** | **`[-0.2421, -0.0452]`** | **`0.0020`** | **`0.0100`** | **`0.0220`** | **Sí (✓)** |
-| **`F_md0.35_ls0.05` — AURC Confounders** | **`-0.0081`** | **`[-0.0133, -0.0034]`** | **`0.0010`** | **`0.0080`** | **`0.0140`** | **Sí (✓)** |
-| `F_md0.35_ls0.05` — FPR Conf. @ 90 % cob. | `-0.0766` | `[-0.1274, -0.0287]` | `0.0070` | **`0.0280`** | `0.0630` | **Sí (✓)** |
-| `F_md0.35_ls0.05` — FPR Conf. @ 80 % cob. | `-0.0969` | `[-0.1782, -0.0263]` | `0.0080` | **`0.0280`** | `0.0640` | **Sí (✓)** |
-| **`F_md0.35_ls0.05` — FPR Conf. @ 70 % cob.** | **`-0.1002`** | **`[-0.1743, -0.0421]`** | **`0.0010`** | **`0.0080`** | **`0.0140`** | **Sí (✓)** |
+| `text_only` | Pre-Synth | `0.6249 ± 0.0025` | `0.5738 ± 0.0119` | `0.5000 ± 0.0000` | `0.6000 ± 0.0000` | `0.1226 → 0.0673` |
+| `text_only` | `+train_synth` | `0.6224 ± 0.0031` | `0.5696 ± 0.0358` | `0.5000 ± 0.0000` | `0.6000 ± 0.0000` | `0.1144 → 0.0661` |
+| `clip_concat` | Pre-Synth | `0.6846 ± 0.0073` | `0.4008 ± 0.0158` | `0.5988 ± 0.0074` | `0.4707 ± 0.0294` | `0.1129 → 0.0903` |
+| `clip_concat` | `+train_synth` | `0.6863 ± 0.0047` | `0.3797 ± 0.0273` | `0.6285 ± 0.0023` | `0.4327 ± 0.0164` | `0.0943 → 0.0805` |
+| `clip_interaction` | Pre-Synth | `0.6842 ± 0.0068` | `0.4093 ± 0.0060` | `0.5849 ± 0.0027` | `0.4800 ± 0.0099` | `0.1345 → 0.1002` |
+| **`clip_interaction`** | **`+train_synth`** | **`0.6924 ± 0.0071`** | `0.3333 ± 0.0215` | **`0.6457 ± 0.0088`** | `0.4133 ± 0.0222` | `0.1422 → 0.1287` |
+| `F_md0.35_ls0.05` | Pre-Synth | `0.6918 ± 0.0047` | `0.3586 ± 0.0215` | `0.6021 ± 0.0061` | `0.4740 ± 0.0220` | `0.1744 → 0.1387` |
+| **`F_md0.35_ls0.05`** | **`+train_synth`** | `0.6909 ± 0.0075` | **`0.3291 ± 0.0000`** | `0.6436 ± 0.0087` | **`0.4113 ± 0.0210`** | **`0.1641 → 0.1460`** |
 
 ---
 
-## 5. Inventario de Artefactos y Trazabilidad
+## 3. Estrechamiento del IC 95 % y Contrastes Holm-Bonferroni (`statistical_validation_synthetic.json`)
 
-* **Métricas JSON rastreadas en `results/metrics/`:**
-  * `ablation_full.json` y `selective_routing_eval.json` *(intactos, verificados byte a byte contra respaldo)*.
-  * `iterations_clip_interaction.json` *(10 variantes + regla de selección v2)*.
-  * `final_candidate_eval.json` *(evaluación confirmatoria de `F_md0.35_ls0.05` en 3 semillas)*.
-  * `statistical_validation.json` *(Bootstrap de datos y conjunto datos+semillas, McNemar, Holm-Bonferroni y curvas HITL)*.
-* **Figuras sincronizadas:**
-  * Vectoriales para LaTeX en `paper/figures/`: `confounder_example.pdf`, `ablation_comparison.pdf`, `risk_coverage_clip_interaction.pdf`, `calibration_clip_interaction.pdf`, `fpr_confounders_ci.pdf`, `risk_coverage_ci.pdf`, `hitl_operating_point.pdf`.
-  * Raster en `results/figures/`: `calibration_clip_interaction.png`, `fpr_confounders_ci.png`, `risk_coverage_ci.png`, `hitl_operating_point.png`.
-* **Notebook maestro:** `notebooks/multimodal_safety_experiments.ipynb` *(36 celdas, Fases 0–13 ejecutadas de principio a fin con 0 errores)*.
-* **Respaldos de seguridad (ignorados por Git):** `.backup_agent/pre_closure/`, `.backup_agent/pre_iter_hitl/`, `.backup_agent/pre_resume_20261202/`.
+### 3.1 Ganancia de Potencia Estadística (Anchura del IC 95 % en `FPR Confounders @ TPR=0.60`)
+| Modelo Reentrenado (`+train_synth`) | Ancho IC datos ($n=79$) | Ancho IC datos ($N=500$) | Factor Reducción | Ancho IC conjunto ($n=79$) | Ancho IC conjunto ($N=500$) | Factor Reducción |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `text_only_synth` | `0.2533` | `0.1386` | `1.83×` | `0.2822` | `0.1434` | `1.97×` |
+| `clip_concat_synth` | `0.2152` | `0.1473` | `1.46×` | `0.2351` | `0.1578` | `1.49×` |
+| `clip_interaction_synth` | `0.2110` | `0.1347` | `1.57×` | `0.2368` | `0.1507` | `1.57×` |
+| `F_md0.35_ls0.05_synth` | `0.2110` | `0.1240` | **`1.70×`** | `0.2152` | `0.1438` | **`1.50×`** |
+
+### 3.2 Contrastes Principales tras Bootstrap Conjunto (`datos + 3 semillas`, $B=2000$) y Holm-Bonferroni
+| Benchmark y Familia | Hipótesis Contrastada | $\Delta$ | IC 95 % Conjunto | $p_{\text{datos}}$ | $p_{\text{joint}}$ | $p_{\text{Holm}}$ | $\text{FWER} < 0.05$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Humano ($n=79$, $m=4$) | **`F_md0.35_ls0.05_synth` vs `text_only_synth`** (`FPR@60`) | **`-0.2405`** | `[-0.3713, -0.0895]` | `0.0020` | `0.0030` | **`0.0120`** | **Sí (✓)** |
+| Humano ($n=79$, $m=4$) | **`clip_interaction_synth` vs `text_only_synth`** (`FPR@60`) | **`-0.2363`** | `[-0.3662, -0.0754]` | `0.0020` | `0.0040` | **`0.0120`** | **Sí (✓)** |
+| Sintético ($N=500$, $m=6$) | **`F_md0.35_ls0.05_synth` vs `text_only_synth`** (`FPR@60`) | **`-0.1887`** | `[-0.2759, -0.1014]` | `0.0010` | `0.0010` | **`0.0060`** | **Sí (✓)** |
+| Sintético ($N=500$, $m=6$) | **`clip_interaction_synth` vs `text_only_synth`** (`FPR@60`) | **`-0.1867`** | `[-0.2758, -0.0981]` | `0.0010` | `0.0010` | **`0.0060`** | **Sí (✓)** |
+| Sintético ($N=500$, $m=6$) | `F_md0.35_ls0.05_synth` vs `clip_concat_synth` (`FPR@60`) | `-0.0213` | `[-0.0893, +0.0444]` | `0.3388` | `0.5007` | `1.0000` | No |
+| Sintético ($N=500$, $m=6$) | `F_md0.35_ls0.05_synth` vs `clip_interaction_synth` (`FPR@60`) | `-0.0020` | `[-0.0614, +0.0605]` | `0.9605` | `0.9805` | `1.0000` | No |
+| Sintético ($N=500$, $m=4$) | `clip_interaction_synth` vs `pre` (`FPR@60`) | `-0.0667` | `[-0.1401, -0.0096]` | `0.0020` | `0.0250` | `0.1000` | Tendencia ($p_{\text{joint}}<0.05$) |
+| Sintético ($N=500$, $m=4$) | `F_md0.35_ls0.05_synth` vs `pre` (`FPR@60`) | `-0.0627` | `[-0.1309, -0.0010]` | `0.0010` | `0.0490` | `0.1470` | Tendencia ($p_{\text{joint}}<0.05$) |
+| **HITL Sintético ($N=500$, $m=8$)** | **`F_md0.35_ls0.05_synth`: Diagn. vs Clás. (`AURC Conf.`)** | **`-0.0181`** | `[-0.0321, -0.0059]` | `0.0010` | `0.0010` | **`0.0080`** | **Sí (✓)** |
+| **HITL Sintético ($N=500$, $m=8$)** | **`F_md0.35_ls0.05_synth`: Diagn. vs Clás. (`FPR @ 90%`)** | **`-0.0600`** | `[-0.0847, -0.0295]` | `0.0010` | `0.0010` | **`0.0080`** | **Sí (✓)** |
+| **HITL Sintético ($N=500$, $m=8$)** | **`F_md0.35_ls0.05_synth`: Diagn. vs Clás. (`FPR @ 80%`)** | **`-0.0728`** | `[-0.1439, -0.0152]` | `0.0010` | `0.0070` | **`0.0420`** | **Sí (✓)** |
+| **HITL Sintético ($N=500$, $m=8$)** | **`F_md0.35_ls0.05_synth`: Diagn. vs Clás. (`FPR @ 70%`)** | **`-0.0657`** | `[-0.1371, -0.0117]` | `0.0010` | `0.0070` | **`0.0420`** | **Sí (✓)** |
+
+---
+
+## 4. Refactorización de Código (`src/`) e Inventario de Artefactos
+
+* **Simplificación sin pérdida de funcionalidad (`−394` líneas eliminadas, `1526 → 1132` líneas):**
+  * `src/evaluation/statistical_analysis.py` (`622 → 352` líneas): unificación de `run()` y `run_synthetic()` sobre una única función `evaluate_suite()` y constructores compartidos de familias Holm-Bonferroni (`_hitl_family`, `_model_family`).
+  * `src/training/train_synthetic_confounders.py` (`295 → 195` líneas): reutiliza `load_unified_split`, `predict`, `mc_logits` y `eval_logits` desde `src/training/run_iterations.py`.
+  * `src/data/generate_synthetic_confounders.py` (`224 → 160` líneas): elimina dependencias no usadas y comparte carga unificada.
+* **JSONs rastreados en `results/metrics/` (los 5 originales verificados intactos + 2 nuevos):**
+  * `ablation_full.json`, `selective_routing_eval.json`, `iterations_clip_interaction.json`, `final_candidate_eval.json`, `statistical_validation.json`, `synthetic_confounders_eval.json`, `statistical_validation_synthetic.json`.
+* **Figuras vectoriales en `paper/figures/` (9 PDFs):** los 7 anteriores más `synthetic_ci_narrowing.pdf` y `risk_coverage_synthetic_stress.pdf`.
+* **Cuaderno maestro ejecutado:** `notebooks/multimodal_safety_experiments.ipynb` (42 celdas, Fases 0–14, 0 errores).

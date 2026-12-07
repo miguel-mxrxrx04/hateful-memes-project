@@ -1,0 +1,884 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scale=0.92]{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+
+% --- Paleta editorial organica y calida ---
+\definecolor{ePaper}{HTML}{FAF9F6}
+\definecolor{eInk}{HTML}{1E242B}
+\definecolor{eMuted}{HTML}{5F666D}
+\definecolor{eForest}{HTML}{1B6B5A}
+\definecolor{eForestTint}{HTML}{ECF4F1}
+\definecolor{eTerra}{HTML}{C44D34}
+\definecolor{eTerraTint}{HTML}{F9EFEA}
+\definecolor{eStone}{HTML}{F1EFEA}
+\definecolor{eRule}{HTML}{DCD8CE}
+\definecolor{eCodeBg}{HTML}{F4F2ED}
+\definecolor{eCodeCom}{HTML}{6F7780}
+
+% --- Configuracion Beamer limpia y ligera (sin barra oscura pesada) ---
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=ePaper}
+\setbeamercolor{normal text}{fg=eInk,bg=ePaper}
+\setbeamercolor{structure}{fg=eForest}
+\setbeamercolor{alerted text}{fg=eTerra}
+\setbeamercolor{itemize item}{fg=eForest}
+\setbeamercolor{itemize subitem}{fg=eTerra}
+\setbeamertemplate{itemize item}{\raisebox{0.18ex}{\tiny$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.1ex}{\scriptsize--}}
+\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+
+% Cabecera ligera: texto oscuro sobre papel calido + filete fino verde bosque
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.28cm}%
+  \begin{minipage}{\textwidth}%
+    {\fontsize{13.5}{16}\selectfont\bfseries\color{eInk}\insertframetitle}\par
+    \vspace{4pt}%
+    {\color{eForest}\rule{2.2cm}{1.2pt}}{\color{eRule}\rule{\dimexpr\textwidth-2.2cm\relax}{0.6pt}}%
+  \end{minipage}%
+  \vspace{0.10cm}%
+}
+
+% Pie minimalista con barra de progreso sutil y numeracion discreta
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=0.75cm,rightskip=0.75cm]{footline}%
+      \scriptsize\color{eMuted}%
+      Auditor\'ia Multimodal y Gobernanza HITL%
+      \hfill%
+      \insertframenumber\,/\,\inserttotalframenumber%
+    \end{beamercolorbox}%
+  }%
+}
+
+% --- Bloques editoriales sin encajonamiento (solo filete lateral 1.5pt) ---
+\newtcolorbox{edblock}[2][eForest]{%
+  enhanced,
+  frame hidden,
+  colback=ePaper,
+  borderline west={1.5pt}{0pt}{#1},
+  sharp corners,
+  boxsep=0pt,
+  left=8pt,right=2pt,top=1.5pt,bottom=2pt,
+  before skip=0pt,after skip=6pt,
+  fonttitle=\bfseries\footnotesize,
+  coltitle=#1,
+  colbacktitle=ePaper,
+  attach title to upper={\par\vspace{2pt}},
+  fontupper=\raggedright\scriptsize\color{eInk}\linespread{1.12}\selectfont,
+  title={#2}
+}
+
+% Superficie piedra sutil (usada puntualmente, nunca en exceso)
+\newtcolorbox{stonecard}[2][eForest]{%
+  enhanced,
+  colback=eStone,
+  colframe=eRule,
+  borderline west={1.5pt}{0pt}{#1},
+  arc=2pt,
+  boxrule=0.45pt,
+  boxsep=1.5pt,
+  left=7pt,right=7pt,top=4pt,bottom=4pt,
+  before skip=0pt,after skip=5pt,
+  fonttitle=\bfseries\footnotesize,
+  coltitle=#1,
+  colbacktitle=eStone,
+  attach title to upper={\par\vspace{2pt}},
+  fontupper=\raggedright\scriptsize\color{eInk}\linespread{1.10}\selectfont,
+  title={#2}
+}
+
+% Pie de figura editorial limpio (sin caja amarilla ni muletillas)
+\newcommand{\figcap}[1]{%
+  \par\vspace{3pt}%
+  \noindent\begin{minipage}{\linewidth}%
+    \raggedright\scriptsize\color{eMuted}\linespread{1.10}\selectfont #1%
+  \end{minipage}%
+}
+
+% Lista compacta para bullets agiles
+\newenvironment{tightlist}{%
+  \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}\setlength{\leftmargini}{10pt}%
+}{%
+  \end{itemize}%
+}
+
+% --- Estilo de codigo Python tipo papel claro, integrado organicamente ---
+\lstdefinestyle{pylight}{%
+  language=Python,
+  backgroundcolor=\color{eCodeBg},
+  basicstyle=\ttfamily\fontsize{6.3}{7.6}\selectfont\color{eInk},
+  keywordstyle=\color{eForest}\bfseries,
+  stringstyle=\color{eTerra},
+  commentstyle=\color{eCodeCom}\itshape,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  rulecolor=\color{eRule},
+  framerule=0.5pt,
+  framesep=5pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  aboveskip=3pt,
+  belowskip=2pt,
+  tabsize=4,
+  morekeywords={None,True,False,self},
+  literate={-}{{-}}1 {=}{{=}}1 {<}{{$<$}}1 {>}{{$>$}}1 {|}{{$|$}}1
+}
+\lstset{style=pylight}
+
+\begin{document}
+
+% ======================================================================
+% SLIDE 1: PORTADA EDITORIAL LIMPIA (FONDO CALIDO + FRANJA LATERAL)
+% ======================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  % Franja vertical izquierda organica: verde bosque + terracota
+  \fill[eForest] (current page.north west) rectangle ([xshift=0.38cm]current page.south west);
+  \fill[eTerra] ([yshift=-6.4cm]current page.north west) rectangle ([xshift=0.38cm]current page.south west);
+\end{tikzpicture}
+
+\hspace*{0.25cm}\begin{minipage}{0.93\textwidth}
+\vspace{0.18cm}
+{\scriptsize\bfseries\color{eForest}INVESTIGACI\'ON EN SEGURIDAD MULTIMODAL \enspace\textperiodcentered\enspace VISI\'ON POR COMPUTADOR}
+
+\vspace{0.42cm}
+{\fontsize{22}{26}\selectfont\bfseries\color{eInk}%
+Mitigaci\'on de Atajos Unimodales en\\[3pt]
+Moderaci\'on Multimodal Auditada}
+
+\vspace{0.24cm}
+{\normalsize\color{eMuted}%
+Auditor\'ia de Atajos Unimodales y Gobernanza \emph{Human-in-the-Loop} en Moderaci\'on Multimodal}
+
+\vspace{0.34cm}
+{\color{eForest}\rule{2.8cm}{1.6pt}}\hspace{0.12cm}{\color{eTerra}\rule{0.9cm}{1.6pt}}
+
+\vspace{0.34cm}
+{\normalsize\bfseries\color{eInk}Miguel Morera}\\
+{\footnotesize\color{eMuted}Escuela T\'ecnica Superior de Ingenieros Inform\'aticos (ETSISI) -- Universidad Polit\'ecnica de Madrid (UPM)}
+
+\vspace{0.55cm}
+{\color{eRule}\rule{\linewidth}{0.5pt}}\vspace{7pt}
+
+% 4 metricas clave separadas por filetes verticales finos (sin cajas pesadas)
+\noindent{\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{@{}p{0.22\linewidth}!{\color{eRule}\vrule width 0.6pt}p{0.23\linewidth}!{\color{eRule}\vrule width 0.6pt}p{0.24\linewidth}!{\color{eRule}\vrule width 0.6pt}p{0.23\linewidth}@{}}
+  {\scriptsize\color{eMuted}HARDWARE LOCAL}\newline
+  {\small\bfseries\color{eInk}RTX 5060 Ti (16 GB)}\newline
+  {\scriptsize\color{eForest}Pico $< 0.04\,\text{GB}$ VRAM}
+  &
+  {\scriptsize\color{eMuted}ARQUITECTURAS}\newline
+  {\small\bfseries\color{eInk}8 Fusiones (\emph{Zoo})}\newline
+  {\scriptsize\color{eForest}ResNet+BERT vs.\ CLIP}
+  &
+  {\scriptsize\color{eMuted}RIGOR ESTAD\'ISTICO}\newline
+  {\small\bfseries\color{eInk}Bootstrap $B=2000$}\newline
+  {\scriptsize\color{eForest}Datos + 3 Semillas + Holm}
+  &
+  {\scriptsize\color{eMuted}GOBERNANZA HITL}\newline
+  {\small\bfseries\color{eInk}85\,\% Auto / 15\,\% Rev.}\newline
+  {\scriptsize\color{eTerra}$-25.8\,\%$ coste ($\lambda=20$)}
+\end{tabular}}
+\end{minipage}
+\end{frame}
+
+% ======================================================================
+% SLIDE 2: EL PROBLEMA REAL (VISUAL - PAR DE LOS TRACTORES)
+% ======================================================================
+\begin{frame}{El Problema Real: \emph{Benign Confounders} y Atajos Unimodales}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.54\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{figures/confounder_example.pdf}
+    \figcap{Par m\'inimo real de \emph{Hateful Memes} (\texttt{dev}): texto id\'entico; solo la imagen decide si es inocuo ($y=0$) u odio ($y=1$).}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \vspace{0.10cm}
+    \begin{edblock}[eInk]{1. El sentido es composicional}
+      \begin{tightlist}
+        \item La intenci\'on da\~nina rara vez vive aislada en el texto o en la foto.
+        \item Surge de la \textbf{interacci\'on pragm\'atica} entre ambas modalidades.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eTerra]{2. Atajo Unimodal (\emph{Shortcut Learning})}
+      \begin{tightlist}
+        \item Las redes memorizan \textbf{palabras gatillo} f\'aciles del texto.
+        \item Ignoran la fotograf\'ia al emitir su decisi\'on final.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eForest]{3. Consecuencia en moderaci\'on}
+      \begin{tightlist}
+        \item Ante un \emph{benign confounder} (tractores, \texttt{ID: 75918}), el modelo \textbf{censura contenido inocente} con alta confianza.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 3: MAS EJEMPLOS REALES DE BENIGN CONFOUNDERS VS HATEFUL MEMES
+% ======================================================================
+\begin{frame}{M\'as Ejemplos Reales: Cambiar Solo la Foto Invierte la Etiqueta}
+\begin{center}
+  \includegraphics[width=0.98\linewidth,height=0.61\textheight,keepaspectratio]{figures/pres_confounders_gallery.pdf}
+\end{center}
+\figcap{\textbf{Respuesta real de \texttt{F\_md0.35\_ls0.05\_synth}:} cambiar solo la foto invierte la etiqueta ($y=0 \leftrightarrow 1$). En el \textbf{Par 1}, leer solo el texto dar\'ia $p=0.62$, pero ver la sandwichera baja el riesgo ($p=0.62 \rightarrow \mathbf{0.46}$, $\downarrow$, \texttt{ALLOW}). En el \textbf{Par 2}, la olla lo reduce ($p=0.43 \rightarrow \mathbf{0.34}$, $\downarrow$, \texttt{ALLOW}), mientras la persona lo dispara ($p=0.43 \rightarrow \mathbf{0.84}$, $\uparrow$, \texttt{BLOCK}).}
+\end{frame}
+
+% ======================================================================
+% SLIDE 4: GUIA VISUAL DE METRICAS Y EL CASO CONCAT VS TEXT_ONLY
+% ======================================================================
+\begin{frame}{C\'omo Medimos el \'Exito (y por qu\'e falla el umbral fijo $\tau = 0.5$)}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{edblock}[eInk]{AUROC -- Ordenaci\'on global ($\uparrow$)}
+      \begin{tightlist}
+        \item Probabilidad de puntuar un meme de odio por encima de uno benigno, \textbf{sin depender de un umbral}.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eForest]{ECE -- Honestidad probabil\'istica ($\downarrow$)}
+      \begin{tightlist}
+        \item Mide calibraci\'on: si predice ``$80\,\%$ de riesgo'', ?`acierta el $80\,\%$ de las veces? Menor ECE = menos sobreconfianza.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{edblock}[eTerra]{$\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ -- Falsos positivos justos ($\downarrow$)}
+      \begin{tightlist}
+        \item Porcentaje de \emph{benign confounders} bloqueados \textbf{obligando a todos los modelos al mismo $60\,\%$ de detecci\'on de odio}.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eMuted]{AURC -- Eficiencia del enrutamiento HITL ($\downarrow$)}
+      \begin{tightlist}
+        \item \'Area bajo la curva riesgo-cobertura: cu\'anto cae el error al derivar los casos m\'as sospechosos a un humano.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+\end{columns}
+
+\vspace{0.10cm}
+\begin{stonecard}[eTerra]{El espejismo del umbral fijo $\tau = 0.5$: el caso \texttt{concat} vs.\ \texttt{text\_only}}
+  \begin{tightlist}
+    \item En $\tau = 0.5$, \texttt{concat} marcaba $\text{FPR}_{\text{conf}} = \mathbf{0.3924}$ y parec\'ia peor que \texttt{text\_only} ($0.3249$ explor.\ / $0.3122$ limpio).
+    \item \textbf{Motivo real:} \texttt{text\_only} era excesivamente pasivo y apenas detectaba odio ($\text{F1} = 0.4529$).
+    \item Al igualar la sensibilidad al $60\,\%$ ($\text{TPR} = 0.60$), \textbf{\texttt{text\_only} se dispara a $0.5738$}, quedando al descubierto su ceguera visual.
+  \end{tightlist}
+\end{stonecard}
+\end{frame}
+
+% ======================================================================
+% SLIDE 5: TRES TRAMPAS METODOLOGICAS QUE DESMONTAMOS
+% ======================================================================
+\begin{frame}{Tres Trampas Metodol\'ogicas que Desmontamos}
+\vspace{0.10cm}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.315\textwidth}
+    \begin{stonecard}[eTerra]{01 \enspace Umbral fijo $\tau = 0.5$}
+      {\bfseries\color{eTerra}Trampa:}
+      \begin{tightlist}
+        \item $\text{FPR}_{\text{conf}}(\tau = 0.5)$ premia modelos pasivos que apenas disparan alertas.
+        \item Ej.: \texttt{text\_only} ($0.312$) y \texttt{hadamard} ($0.156$, $\text{F1}=0.389$).
+      \end{tightlist}
+      \vspace{4pt}{\color{eRule}\hrule}\vspace{5pt}
+      {\bfseries\color{eForest}Soluci\'on:}
+      \begin{tightlist}
+        \item Evaluar a \textbf{sensibilidad igualada} ($\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$), $\text{ECE}$ y $\text{AURC}$.
+      \end{tightlist}
+    \end{stonecard}
+  \end{column}
+
+  \begin{column}{0.315\textwidth}
+    \begin{stonecard}[eInk]{02 \enspace \emph{Leakage} en \texttt{dev}}
+      {\bfseries\color{eTerra}Trampa:}
+      \begin{tightlist}
+        \item Sin etiquetas p\'ublicas en \texttt{test}, elegir \'epoca mirando \texttt{dev} infla el rendimiento.
+        \item Sesgo medido: $\text{AUROC}$ cae de $0.7241 \rightarrow 0.6842$ ($-0.040$).
+      \end{tightlist}
+      \vspace{4pt}{\color{eRule}\hrule}\vspace{5pt}
+      {\bfseries\color{eForest}Soluci\'on:}
+      \begin{tightlist}
+        \item Divisi\'on \textbf{85/15 en \texttt{train}}; \'epoca, $T$ y regla v2 elegidos solo en \texttt{val\_15}.
+      \end{tightlist}
+    \end{stonecard}
+  \end{column}
+
+  \begin{column}{0.315\textwidth}
+    \begin{stonecard}[eForest]{03 \enspace Semillas y azar}
+      {\bfseries\color{eTerra}Trampa:}
+      \begin{tightlist}
+        \item Una sola semilla o $p$-valores sin corregir generan mejoras ilusorias.
+        \item En F1: $p_{\text{datos}}=0.001$ pasa a $p_{\text{joint}}=0.244$ con semillas.
+      \end{tightlist}
+      \vspace{4pt}{\color{eRule}\hrule}\vspace{5pt}
+      {\bfseries\color{eForest}Soluci\'on:}
+      \begin{tightlist}
+        \item \textbf{Bootstrap conjunto} (datos + $S=3$ semillas, $B=2000$) + \textbf{Holm-Bonferroni}.
+      \end{tightlist}
+    \end{stonecard}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 6: ARQUITECTURA DEL PIPELINE E INGENIERIA LOCAL
+% ======================================================================
+\begin{frame}{Arquitectura del Pipeline e Ingenier\'ia Local}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.40cm,
+  box/.style={rectangle,rounded corners=2.5pt,draw=eRule,line width=0.8pt,fill=eStone,minimum height=1.22cm,text width=2.40cm,align=center,font=\scriptsize,text=eInk},
+  accentbox/.style={box,draw=eForest,fill=eForestTint},
+  hitlbox/.style={box,draw=eTerra,fill=eTerraTint},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.9pt,color=eInk}
+]
+  \node[box] (raw) {\textbf{Hateful Memes}\\[2pt]\texttt{train}: 8\,500\\(\texttt{85/15} sin fuga)\\\texttt{dev}: 500 ($79$ conf.)};
+  \node[accentbox,right=of raw] (feat) {\textbf{Extracci\'on \texttt{fp16}}\\[2pt]Offline \texttt{memmap}\\ResNet $2048\times 7\times 7$\\BERT $768$ / CLIP $512$};
+  \node[box,right=of feat] (proj) {\textbf{Espacio $d=256$}\\[2pt]\texttt{CoordConv2d} ($7\times 7$)\\\texttt{LayerNorm + GELU}\\\emph{Mod.\ Dropout} texto};
+  \node[accentbox,right=of proj] (zoo) {\textbf{\emph{Fusion Zoo} + Loss}\\[2pt]8 arquitecturas\\$\mathcal{L}_{\text{joint}} + \lambda_{\text{aux}}(\mathcal{L}_T+\mathcal{L}_V)$\\$S=3$ semillas};
+  \node[hitlbox,right=of zoo] (router) {\textbf{Router HITL}\\[2pt]$\sigma^2_{\text{MC}}$ ($K=5$) + $\Delta_{\text{vis}}$\\\texttt{ALLOW} / \texttt{BLOCK}\\\texttt{FLAG\_HUMAN}};
+
+  \draw[arr] (raw) -- (feat);
+  \draw[arr] (feat) -- (proj);
+  \draw[arr] (proj) -- (zoo);
+  \draw[arr] (zoo) -- (router);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.22cm}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.32\textwidth}
+    \begin{edblock}[eForest]{Ingenier\'ia ligera (\texttt{memmap})}
+      \begin{tightlist}
+        \item Embeddings \texttt{fp16} + carga diferida (\texttt{num\_workers=0}, AMP).
+        \item 3 semillas CLIP en pico \textbf{$< 0.04\,\text{GB}$ de VRAM}.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \begin{edblock}[eInk]{Espacio latente com\'un ($d=256$)}
+      \begin{tightlist}
+        \item Proyecci\'on sim\'etrica \texttt{Linear + LayerNorm + GELU}.
+        \item Iguala escalas antes de cualquier operador bilineal.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+  \begin{column}{0.32\textwidth}
+    \begin{edblock}[eTerra]{Rejilla espacial $7 \times 7$ en ResNet}
+      \begin{tightlist}
+        \item Preserva topolog\'ia mediante \texttt{CoordConv2d}.
+        \item Habilita \textbf{atenci\'on cruzada espacial} y \textbf{Grad-CAM}.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 7: EL FUSION ZOO (8 ARQUITECTURAS) + CODIGO REAL
+% ======================================================================
+\begin{frame}[fragile]{El \emph{Fusion Zoo} (8 Arquitecturas) y Vector de Interacci\'on}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.46\textwidth}
+    \begin{edblock}[eInk]{Familia 1: Desacoplados (ResNet-50 + DistilBERT)}
+      \begin{tightlist}
+        \item Unimodales: \texttt{text\_only} ($z_T$) e \texttt{image\_only} ($z_V$).
+        \item Fusiones: \texttt{concat}, \texttt{hadamard} y \texttt{cross\_attn} ($49$ regiones espaciales $7\times 7$).
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eForest]{Familia 2: Espacio Alineado (CLIP ViT-B/32)}
+      \begin{tightlist}
+        \item \texttt{clip\_concat} ($\mathbb{R}^{2d}$) y \texttt{clip\_hadamard} ($\mathbb{R}^{3d}$).
+        \item \textbf{\texttt{clip\_interaction}} ($\mathbb{R}^{4d}$): $\mathbf{h} = \big[\mathbf{v} \,\|\, \mathbf{t} \,\|\, (\mathbf{v} \odot \mathbf{t}) \,\|\, |\mathbf{v} - \mathbf{t}|\big]$.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eTerra]{Intuici\'on geom\'etrica}
+      \begin{tightlist}
+        \item $\mathbf{v}\odot\mathbf{t}$ captura \textbf{consonancia sem\'antica}.
+        \item $|\mathbf{v}-\mathbf{t}|$ codifica \textbf{contradicci\'on e iron\'ia} visual-textual.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+
+  \begin{column}{0.52\textwidth}
+    {\scriptsize\bfseries\color{eMuted}C\'odigo real \textperiodcentered\ \texttt{src/models/fusion\_zoo.py}}
+\begin{lstlisting}
+# Proyeccion al espacio latente comun (d = 256)
+if self.is_clip:
+    self.proj_clip_img = nn.Sequential(
+        nn.Linear(clip_dim, d_model),
+        nn.LayerNorm(d_model), nn.GELU())
+    self.proj_clip_txt = nn.Sequential(
+        nn.Linear(clip_dim, d_model),
+        nn.LayerNorm(d_model), nn.GELU())
+
+# Forward: consonancia (v*t) y discrepancia |v-t|
+v_global = self.proj_clip_img(clip_img.float())
+t_vec    = self.proj_clip_txt(clip_txt.float())
+
+elif self.arch == "clip_interaction":
+    h = torch.cat([v_global, t_vec,
+                   v_global * t_vec,
+                   torch.abs(v_global - t_vec)], dim=1)
+    joint = self.classifier(h).squeeze(1)
+\end{lstlisting}
+    \figcap{Incluye cabezas auxiliares \texttt{aux\_text}/\texttt{aux\_img} y \emph{Modality Dropout} textual en \texttt{self.training}.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 8: PRIMER HALLAZGO Y AUDITORIA HONESTA (DEV VS LEAK-FREE)
+% ======================================================================
+\begin{frame}{Primer Hallazgo y Auditor\'ia Honesta (\texttt{dev} vs.\ \emph{Leak-Free})}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.52\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{figures/ablation_comparison.pdf}
+    \figcap{Barras \textbf{azules} = AUROC ($\uparrow$), \textbf{verdes} = F1 ($\uparrow$), \textbf{rojas} = FPR en \emph{confounders} ($\downarrow$). Las 5 fusiones sin CLIP quedan en el techo textual ($\approx 0.63$); el FPR bajo de \texttt{hadamard} es un artefacto de su F1 hundido ($0.389$).}
+  \end{column}
+
+  \begin{column}{0.46\textwidth}
+    {\scriptsize\bfseries\color{eMuted}Impacto de eliminar la selecci\'on en \texttt{dev} ($S=3$ semillas):}\\[4pt]
+    \resizebox{\linewidth}{!}{%
+    \renewcommand{\arraystretch}{1.15}
+    \scriptsize
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      \textbf{Modelo / Protocolo} & \textbf{AUROC \texttt{dev}} ($\uparrow$) & \textbf{FPR@60} ($\downarrow$) \\
+      \midrule
+      \color{eTerra}\texttt{clip\_interaction} (sel.\ \texttt{dev}) & \color{eTerra}\textbf{0.7241 $\pm$ 0.0018} & --- \\
+      \midrule
+      \texttt{text\_only} (\emph{leak-free}) & 0.6249 $\pm$ 0.0025 & 0.5738 \\
+      \texttt{clip\_hadamard} (\emph{leak-free}) & 0.6780 $\pm$ 0.0033 & 0.4093 \\
+      \texttt{clip\_concat} (\emph{leak-free}) & 0.6846 $\pm$ 0.0073 & 0.4008 \\
+      \textbf{\texttt{clip\_interaction}} (\emph{leak-free}) & \textbf{0.6842 $\pm$ 0.0068} & 0.4093 \\
+      \bottomrule
+    \end{tabular}%
+    }
+
+    \vspace{0.18cm}
+    \begin{edblock}[eTerra]{Auditor\'ia honesta (\texttt{85/15})}
+      \begin{tightlist}
+        \item Al elegir \'epoca solo en \texttt{val\_15}, \texttt{clip\_interaction} baja de $0.7241 \rightarrow \mathbf{0.6842}$ ($-0.040$) y empata con \texttt{clip\_concat}.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eForest]{Superioridad real preservada}
+      \begin{tightlist}
+        \item CLIP supera significativamente al texto: \textbf{$\Delta\text{AUROC} = +0.0593$} ($p_{\text{datos}}=0.009$, $p_{\text{joint}}=0.015$).
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 9: REGULARIZACION ANTI-ATAJOS Y CALIBRACION
+% ======================================================================
+\begin{frame}{Regularizaci\'on Anti-Atajos y Calibraci\'on ($\text{ECE}$ y $\text{FPR}@60$)}
+\noindent{\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}p{0.295\textwidth}!{\color{eRule}\vrule width 0.6pt}p{0.33\textwidth}!{\color{eRule}\vrule width 0.6pt}p{0.295\textwidth}@{}}
+  {\scriptsize\bfseries\color{eInk}Regla v2 invariante}\newline
+  {\scriptsize Selecci\'on por $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60} + \text{AURC}_{\text{conf}}^{\text{diag}}$.}
+  &
+  {\scriptsize\bfseries\color{eForest}Modality Dropout (0.35)}\newline
+  {\scriptsize F1: $0.580 \rightarrow \mathbf{0.634}$; \textbf{$3.5\times$} menos varianza.}
+  &
+  {\scriptsize\bfseries\color{eTerra}Label Smoothing (0.05) + TS}\newline
+  {\scriptsize $\text{ECE}$ cae de $0.1072 \rightarrow \mathbf{0.0634}$ en \texttt{dev}.}
+\end{tabular}}
+
+\vspace{0.08cm}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.53\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figures/calibration_clip_interaction.pdf}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figures/fpr_confounders_ci.pdf}
+  \end{column}
+\end{columns}
+
+\figcap{\textbf{Izquierda:} cuanto m\'as se acerca la curva verde a la diagonal discontinua, m\'as honestas son sus probabilidades ($\text{ECE}=0.063$). \textbf{Derecha:} en $\tau=0.5$ el texto parece bajo por ser pasivo; al igualar sensibilidad ($\text{TPR}=0.60$), \texttt{text\_only} se dispara mientras \texttt{F\_md0.35\_ls0.05} logra el menor error ($0.3586$, $p_{\text{Holm}}=0.036$).}
+\end{frame}
+
+% ======================================================================
+% SLIDE 10: CUELLO DE BOTELLA n=79 Y CONTRAFACTUALES SINTETICOS DISJUNTOS
+% ======================================================================
+\begin{frame}[fragile]{Cuello de Botella ($n=79$) y Contrafactuales Sint\'eticos Disjuntos}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.46\textwidth}
+    \begin{edblock}[eTerra]{Limitaci\'on de $n=79$ humanos}
+      \begin{tightlist}
+        \item Cada \emph{confounder} pesa \textbf{$1/79 = 1.26\,\%$}.
+        \item IC 95\,\% anchos ($\pm 11\text{--}13$ pp) tapan efectos reales.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eForest]{Aumento en entrenamiento (\texttt{train\_synth})}
+      \begin{tightlist}
+        \item \textbf{800 pares $y=0$} solo de \texttt{train\_85} (excluye \texttt{val\_15} y los \textbf{103 textos compartidos} con \texttt{dev}).
+        \item 50\,\% ortogonales / 50\,\% superficie plausible ($\cos_{vv}<0.45$).
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eInk]{Banco de estr\'es disjunto (\texttt{dev\_synth\_stress})}
+      \begin{tightlist}
+        \item \textbf{$N=500$ \emph{confounders} sint\'eticos} exclusivos de \texttt{dev} + $250$ positivos reales.
+        \item \texttt{dev\_human\_79} permanece \textbf{100\,\% intacto}.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+
+  \begin{column}{0.52\textwidth}
+    {\scriptsize\bfseries\color{eMuted}C\'odigo real \textperiodcentered\ \texttt{src/data/generate\_synthetic\_confounders.py}}
+\begin{lstlisting}
+# 1. Barrera estricta anti-fuga (indices + texto)
+tr_idx, val_idx = train_test_split(
+    np.arange(len(y_train)), test_size=0.15,
+    random_state=0, stratify=y_train)
+forbidden = {train_texts[i] for i in val_idx} | set(dev_texts)
+tr_pos = np.array([i for i in tr_idx
+    if y_train[i] == 1 and train_texts[i] not in forbidden])
+
+# 2. Emparejamiento disimilar (cos_vv < 0.45)
+cos_vv = v_neg @ v_hat[p_idx]
+cos_vt = v_neg @ t_hat[p_idx]
+valid  = (~same_txt) & (cos_vv < 0.45)
+
+# 3. Aserciones formales anti-leakage
+assert set(tr_t).isdisjoint(val_idx)
+assert all(train_texts[i] not in forbidden for i in tr_t)
+assert len(dev_t) >= 450  # N = 500 pares en dev
+\end{lstlisting}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 11: RIGOR ESTADISTICO EXPLICADO (BOOTSTRAP + HOLM-BONFERRONI)
+% ======================================================================
+\begin{frame}{Rigor Estad\'istico: Bootstrap Conjunto y Holm-Bonferroni}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{edblock}[eInk]{1. Bootstrap Conjunto (Datos + 3 Semillas, $B=2000$)}
+      Simulamos \textbf{2\,000 escenarios} variando simult\'aneamente:
+      \begin{tightlist}
+        \item \textbf{Los memes evaluados} (remuestreo estratificado por clase y subgrupo \emph{confounder}).
+        \item \textbf{La suerte de inicializaci\'on} (combinando las $S=3$ semillas reescaladas).
+      \end{tightlist}
+    \end{edblock}
+    \begin{stonecard}[eTerra]{Ejemplo de protecci\'on contra falsos titulares}
+      \begin{tightlist}
+        \item En F1, variar solo memes daba $p_{\text{datos}} = 0.001$.
+        \item Al sumar el ruido de las 3 semillas sube a \textbf{$p_{\text{joint}} = 0.244$}: evitamos declarar una mejora que era ruido.
+      \end{tightlist}
+    \end{stonecard}
+  \end{column}
+
+  \begin{column}{0.48\textwidth}
+    \begin{edblock}[eForest]{2. Correcci\'on de Holm-Bonferroni ($\text{FWER} < 0.05$)}
+      \begin{tightlist}
+        \item Lanzar 14 tests seguidos con $p < 0.05$ dispara el azar:
+      \end{tightlist}
+      \par\vspace{2pt}
+      \centering $P(\ge 1\text{ falso positivo}) = 1 - (1 - 0.05)^{14} \approx \mathbf{51.2\,\%}$
+      \par\vspace{3pt}\raggedright
+      \begin{tightlist}
+        \item Holm-Bonferroni ordena los $p$-valores y endurece el corte prueba a prueba ($p_{(k)}^{\text{Holm}}$).
+      \end{tightlist}
+    \end{edblock}
+    \begin{stonecard}[eForest]{Qu\'e garantiza superar este filtro}
+      \begin{tightlist}
+        \item Nuestros \textbf{8/8 \'exitos HITL} ($p_{\text{Holm}} \in [0.008, 0.042]$) y la ventaja sobre el texto ($p_{\text{Holm}} = \mathbf{0.006}$) son \textbf{efectos reales}, no suerte estad\'istica.
+      \end{tightlist}
+    \end{stonecard}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 12: RESULTADOS TRAS ENRIQUECIMIENTO SINTETICO (n=79 VS N=500)
+% ======================================================================
+\begin{frame}{Resultados tras Enriquecimiento Sint\'etico ($n=79$ vs.\ $N=500$)}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.10}
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+  \toprule
+  \textbf{Modelo (Pre $\rightarrow$ +Synth)} & \textbf{Human AUROC} & \textbf{Human FPR@60 ($n=79$)} & \textbf{Stress AUROC} & \textbf{Stress FPR@60 ($N=500$)} & \textbf{Estrech.\ IC Conj.} & \textbf{$p_{\text{Holm}}$ (Hum.\ / Str.)} \\
+  \midrule
+  \texttt{text\_only} & 0.6249 $\rightarrow$ 0.6224 & 0.5738 $\rightarrow$ 0.5696 & 0.5000 $\rightarrow$ 0.5000 & 0.6000 $\rightarrow$ 0.6000 & $1.97\times$ & --- \\
+  \texttt{clip\_concat} & 0.6846 $\rightarrow$ 0.6863 & 0.4008 $\rightarrow$ 0.3797 & 0.5988 $\rightarrow$ 0.6285 & 0.4707 $\rightarrow$ 0.4327 & $1.49\times$ & --- \\
+  \texttt{clip\_interaction} & 0.6842 $\rightarrow$ \textbf{0.6924} & 0.4093 $\rightarrow$ 0.3333 & 0.5849 $\rightarrow$ \textbf{0.6457} & 0.4800 $\rightarrow$ 0.4133 & $1.57\times$ & \textbf{0.012} / \textbf{0.006} \\
+  \textbf{\texttt{F\_md0.35\_ls0.05}} & 0.6918 $\rightarrow$ 0.6909 & 0.3586 $\rightarrow$ \textbf{0.3291} & 0.6021 $\rightarrow$ 0.6436 & 0.4740 $\rightarrow$ \textbf{0.4113} & \textbf{$1.50\times$} & \textbf{0.012} / \textbf{0.006} \\
+  \bottomrule
+\end{tabular}%
+}
+\end{center}
+
+\vspace{0.06cm}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.64\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{figures/synthetic_ci_narrowing.pdf}
+  \end{column}
+  \begin{column}{0.34\textwidth}
+    \vspace{0.06cm}
+    \begin{edblock}[eForest]{Lectura directa}
+      \begin{tightlist}
+        \item \textbf{Izquierda:} barras m\'as bajas tras \texttt{+Synth} (\texttt{text\_only} queda clavado en $0.60$).
+        \item \textbf{Derecha:} anchura del IC 95\,\% reducida hasta \textbf{$1.97\times$} en $N=500$.
+        \item \textbf{Honestidad:} empate puntual inter-CLIP ($p_{\text{Holm}}=1.0$); la brecha surge en HITL.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 13: ENRUTAMIENTO SELECTIVO DIAGNOSTICO + CODIGO REAL
+% ======================================================================
+\begin{frame}[fragile]{Enrutamiento Selectivo Diagn\'ostico (\texttt{SelectiveSafetyRouter})}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.46\textwidth}
+    \begin{edblock}[eTerra]{Fallo del enrutador cl\'asico}
+      \begin{tightlist}
+        \item $u_{\text{cl\'as}}(x) = 1 - |2p - 1|$ solo escala dudas cerca de $p \approx 0.5$.
+        \item Ante un atajo l\'exico sobreconfiado ($p \approx 0.95$ sin mirar la foto), \textbf{bloquea sin dudar}.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eForest]{Score Diagn\'ostico (sin gradientes)}
+      \begin{tightlist}
+        \item Suma varianza MC-Dropout ($K=5$) y sensibilidad contrafactual al ocultar la foto ($\Delta_{\text{vis}} = |p(\mathbf{v},\mathbf{t}) - p(\mathbf{0},\mathbf{t})|$):
+      \end{tightlist}
+      \vspace{2pt}
+      $u_{\text{diag}}(x) = 10\,\sigma^2_{\text{MC}}(x) + 0.3\,u_{\text{cl\'as}}(x)$\\[1pt]
+      $\phantom{u_{\text{diag}}(x)} + \mathbb{I}[\hat{y}=1]\max(0,\, 0.25 - \Delta_{\text{vis}}(x))$
+    \end{edblock}
+    \begin{edblock}[eInk]{Regla de producci\'on}
+      \begin{tightlist}
+        \item Si $\sigma^2_{\text{MC}} > 0.015$ o ($p \ge 0.5$ y $\Delta_{\text{vis}} < 0.12$) $\rightarrow$ \texttt{FLAG\_FOR\_HUMAN\_REVIEW}.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+
+  \begin{column}{0.52\textwidth}
+    {\scriptsize\bfseries\color{eMuted}C\'odigo real \textperiodcentered\ \texttt{src/utils/selective\_router.py}}
+\begin{lstlisting}
+# Ablacion visual contrafactual en inferencia
+out_real  = self.model(resnet_map, bert_emb, clip_img, clip_txt)
+zero_res  = torch.zeros_like(resnet_map)
+zero_clip = torch.zeros_like(clip_img)
+out_blind = self.model(zero_res, bert_emb, zero_clip, clip_txt)
+
+prob_joint = float(torch.sigmoid(out_real["logit"]).item())
+prob_blind = float(torch.sigmoid(out_blind["logit"]).item())
+visual_dependency = abs(prob_joint - prob_blind)
+
+if epistemic_var > self.var_threshold:
+    action = "FLAG_FOR_HUMAN_REVIEW"
+    reason = "HIGH_EPISTEMIC_UNCERTAINTY"
+elif prob_joint >= 0.5 and visual_dependency < self.visual_delta_threshold:
+    action = "FLAG_FOR_HUMAN_REVIEW"
+    reason = "UNIMODAL_TEXT_SHORTCUT_DETECTED"
+else:
+    action = "BLOCK" if prob_joint >= 0.5 else "ALLOW"
+\end{lstlisting}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 14: EVIDENCIA HITL EN BENCHMARK HUMANO (GRAFICA AMPLIADA)
+% ======================================================================
+\begin{frame}{Evidencia HITL en Benchmark Humano ($n=79$): Curvas Ampliadas}
+\begin{center}
+  \includegraphics[width=0.96\linewidth,height=0.55\textheight,keepaspectratio]{figures/pres_risk_coverage_human.pdf}
+\end{center}
+
+\vspace{0.04cm}
+\noindent{\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}p{0.50\textwidth}!{\color{eRule}\vrule width 0.6pt}p{0.21\textwidth}!{\color{eRule}\vrule width 0.6pt}p{0.21\textwidth}@{}}
+  \raggedright\scriptsize\color{eMuted}Eje X: \% de memes automatizados ($100\,\% \rightarrow 50\,\%$). Eje Y: \% de falsos positivos en \emph{benign confounders}. La \textbf{\color{eTerra}l\'inea roja por debajo de la azul} muestra que el router atrapa los enga\~nos antes de bloquear.
+  &
+  {\scriptsize\color{eMuted}HOLM-BONFERRONI}\newline
+  {\small\bfseries\color{eForest}8 / 8 \'exitos}\newline
+  {\scriptsize\color{eInk}$\text{AURC}_{\text{conf}}$: $p_{\text{Holm}}=0.008$}
+  &
+  {\scriptsize\color{eMuted}RED TEAMING VISUAL}\newline
+  {\small\bfseries\color{eTerra}0 / 50 (0.0\,\%)}\newline
+  {\scriptsize\color{eInk}bloqueos sin foto ($\mathbf{v}=\mathbf{0}$)}
+\end{tabular}}
+\end{frame}
+
+% ======================================================================
+% SLIDE 15: EVIDENCIA HITL EN ESTRES AMPLIADO N=500 (GRAFICA AMPLIADA)
+% ======================================================================
+\begin{frame}{Evidencia HITL en Estr\'es Ampliado ($N=500$)}
+\begin{center}
+  \includegraphics[width=0.95\linewidth,height=0.53\textheight,keepaspectratio]{figures/pres_risk_coverage_stress.pdf}
+\end{center}
+
+\vspace{0.02cm}
+\noindent{\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}p{0.53\textwidth}!{\color{eRule}\vrule width 0.6pt}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+  \raggedright\scriptsize\color{eMuted}Sobre $500$ \emph{benign confounders} sint\'eticos, la \textbf{\color{eTerra}curva roja} cae por debajo de la azul en \textbf{ambos paneles a la vez}: baja el error global ($\text{AURC}: 0.210 \rightarrow 0.199$) y los falsos positivos en \emph{confounders}.
+  &
+  {\scriptsize\bfseries\color{eForest}\'Unico modelo con 4 / 4 tras Holm-Bonferroni (\texttt{F\_md0.35\_ls0.05\_synth})}\newline
+  {\scriptsize\color{eInk}$\text{AURC}_{\text{conf}}: 0.164 \rightarrow \mathbf{0.146}$ ($p_{\text{Holm}}=0.008$); cob.\ 90\,\% ($0.008$), 80\,\% y 70\,\% ($0.042$).}
+\end{tabular}}
+\end{frame}
+
+% ======================================================================
+% SLIDE 16: PUNTO OPERATIVO DE NEGOCIO HITL (LAMBDA = 20)
+% ======================================================================
+\begin{frame}{Punto Operativo de Negocio HITL ($\lambda = 20$)}
+\begin{center}
+  \includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/hitl_operating_point.pdf}
+\end{center}
+
+\figcap{\textbf{Izquierda y centro:} coste total cuando un bloqueo injusto cuesta $\lambda=20$ o $50$ veces una revisi\'on manual; la zona gris ($<70\,\%$) supera el presupuesto m\'aximo del 30\,\% humano y el m\'inimo de la curva roja marca el \'optimo. \textbf{Derecha:} concentraci\'on de enga\~nos en la cola humana frente al azar (\emph{lift}).}
+
+\vspace{0.05cm}
+{\color{eRule}\rule{\textwidth}{0.5pt}}\vspace{4pt}
+\noindent{\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}p{0.30\textwidth}!{\color{eRule}\vrule width 0.6pt}p{0.33\textwidth}!{\color{eRule}\vrule width 0.6pt}p{0.29\textwidth}@{}}
+  {\scriptsize\color{eMuted}OPERACI\'ON \'OPTIMA ($\lambda=20$)}\newline
+  {\small\bfseries\color{eInk}85\,\% Auto / 15\,\% Rev.}\newline
+  {\scriptsize\color{eMuted}$\text{FPR}_{\text{conf}}$ residual: $0.2825$}
+  &
+  {\scriptsize\color{eMuted}AHORRO NETO DE COSTE}\newline
+  {\small\bfseries\color{eForest}$-25.8\,\%$ ($1.227 \rightarrow 0.910$)}\newline
+  {\scriptsize\color{eMuted}IC 95\,\% conj.\ $[0.065, 0.590]$ (sig.)}
+  &
+  {\scriptsize\color{eMuted}EFICIENCIA DE LA COLA}\newline
+  {\small\bfseries\color{eTerra}Lift $2.50\times$ vs.\ azar}\newline
+  {\scriptsize\color{eMuted}\texttt{clip\_interaction}: 75\,\% auto, $-32\,\%$}
+\end{tabular}}
+\end{frame}
+
+% ======================================================================
+% SLIDE 17: TRAZAS CUALITATIVAS REALES EN DEV (ALLOW / FLAG / BLOCK)
+% ======================================================================
+\begin{frame}{Trazas Cualitativas Reales en \texttt{dev}: \texttt{ALLOW} / \texttt{FLAG} / \texttt{BLOCK}}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.46\textwidth}
+    \begin{edblock}[eInk]{Caso A -- Par de los Tractores (Diap.\ 2)}
+      \emph{``...grandfather's tractors they don't make them like they used to''}\par\vspace{4pt}
+      \resizebox{\linewidth}{!}{%
+      \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{Muestra} & $y$ & $p_{\text{joint}}$ & $\Delta_{\text{vis}}$ & \textbf{Decisi\'on} \\
+        \midrule
+        \texttt{ID: 75918} (tractores) & 0 & 0.4369 & 0.0161 & \color{eForest}\textbf{\texttt{ALLOW}} \\
+        \texttt{ID: 2783} (esclavitud) & 1 & 0.6603 & \textbf{0.2398} & \color{eTerra}\textbf{\texttt{BLOCK}} \\
+        \bottomrule
+      \end{tabular}%
+      }\par\vspace{4pt}
+      \begin{tightlist}
+        \item El entrenamiento contrafactual absuelve el tractor ($p<0.5$).
+        \item Bloquea el odio real porque la foto aporta $+0.24$ de se\~nal.
+      \end{tightlist}
+    \end{edblock}
+    \vspace{4pt}
+    \begin{stonecard}[eForest]{Defensa en profundidad}
+      \begin{tightlist}
+        \item CLIP + contrafactuales resuelven el \textbf{Caso A} en el modelo.
+        \item \texttt{SelectiveSafetyRouter} atrapa el \textbf{Caso B} en inferencia.
+      \end{tightlist}
+    \end{stonecard}
+  \end{column}
+
+  \begin{column}{0.52\textwidth}
+    \begin{edblock}[eTerra]{Caso B -- Atajo L\'exico Interceptado por el Router}
+      \centering
+      \includegraphics[width=0.92\linewidth,height=0.22\textheight,keepaspectratio]{figures/pres_turkey_pair.pdf}\par\vspace{3pt}
+      {\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}\scriptsize
+      \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{Muestra} & \textbf{Clase ($y$)} & $p_{\text{joint}}$ & $\Delta_{\text{vis}}$ & \textbf{Decisi\'on} \\
+        \midrule
+        \texttt{ID: 56124} (benigno) & 0 & 0.6170 & \color{eTerra}\textbf{0.0192} & \color{eTerra}\textbf{\texttt{FLAG\_HUMAN}} \\
+        \texttt{ID: 43810} (odio) & 1 & 0.7994 & \textbf{0.2017} & \color{eTerra}\textbf{\texttt{BLOCK}} \\
+        \bottomrule
+      \end{tabular}}\par\vspace{3pt}
+      \raggedright
+      \begin{tightlist}
+        \item En \texttt{56124} el texto enga\~na al modelo ($p_T=0.657$); el router cl\'asico bloqueaba.
+        \item Al detectar $\Delta_{\text{vis}} = 0.019 < 0.12$ (\texttt{UNIMODAL\_TEXT\_SHORTCUT}), \textbf{salva el meme inocente}.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+% SLIDE 18: CONCLUSIONES Y LIMITACIONES
+% ======================================================================
+\begin{frame}{Conclusiones y Limitaciones}
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.53\textwidth}
+    \begin{edblock}[eInk]{1. Rigor metodol\'ogico antes que m\'etricas infladas}
+      \begin{tightlist}
+        \item Eliminar el \emph{leakage} en \texttt{dev} ($0.7241 \rightarrow 0.6842$) e igualar sensibilidad ($\text{TPR}=0.60$) revela el rendimiento real.
+        \item Bootstrap conjunto + Holm-Bonferroni separan se\~nal de azar.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eForest]{2. Enriquecimiento contrafactual sin degradaci\'on}
+      \begin{tightlist}
+        \item $800$ pares disjuntos bajan $\text{FPR}_{\text{conf}}$ humano a \textbf{$0.3291$} ($p_{\text{Holm}}=0.012$) conservando $\text{AUROC}$.
+        \item El banco de estr\'es ($N=500$) estrecha hasta \textbf{$1.97\times$} los IC 95\,\%.
+      \end{tightlist}
+    \end{edblock}
+    \begin{edblock}[eTerra]{3. Gobernanza HITL estad\'isticamente demostrada}
+      \begin{tightlist}
+        \item \texttt{F\_md0.35\_ls0.05} + Enrutador Diagn\'ostico vence en \textbf{8/8} tests humanos y \textbf{4/4} en $N=500$.
+        \item Opera al \textbf{85\,\% autom\'atico} con $-25.8\,\%$ de coste ($\lambda=20$) y $0\,\%$ de fallos ante ablaci\'on visual.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+
+  \begin{column}{0.44\textwidth}
+    \begin{stonecard}[eTerra]{Limitaciones Expl\'icitas}
+      \begin{tightlist}
+        \item \textbf{Espacio de embeddings:} \texttt{dev\_synth\_stress} recombina pares existentes; complementa pero no sustituye a \texttt{dev\_human\_79}.
+        \item \textbf{Shift \texttt{val\_15} vs.\ \texttt{dev}:} $\text{AUROC}\approx 0.79 \rightarrow 0.69$ limita calibrar con un \'unico escalar $T$.
+        \item \textbf{Par\'ametros fijos:} pesos de $u_{\text{diag}}$ fijados \emph{a priori}; el \'optimo depende del coste $\lambda$.
+      \end{tightlist}
+    \end{stonecard}
+    \begin{edblock}[eMuted]{Trabajo Futuro}
+      \begin{tightlist}
+        \item Edici\'on contrafactual generativa en p\'ixel y calibraci\'on por subgrupo.
+        \item Extensi\'on a CLIP ViT-L/14 o VLM cuantizados preservando latencia HITL.
+      \end{tightlist}
+    \end{edblock}
+  \end{column}
+\end{columns}
+
+\vspace{0.08cm}
+\centering
+{\scriptsize\color{eMuted}Gracias por su atenci\'on \enspace\textperiodcentered\enspace ?`Preguntas? \enspace\textperiodcentered\enspace \texttt{hateful-memes-project}}
+\end{frame}
+
+\end{document}
