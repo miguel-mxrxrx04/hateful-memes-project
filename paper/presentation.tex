@@ -241,7 +241,7 @@ Auditor\'ia de Atajos Unimodales y Gobernanza \emph{Human-in-the-Loop} en Modera
 \begin{center}
   \includegraphics[width=0.98\linewidth,height=0.61\textheight,keepaspectratio]{figures/pres_confounders_gallery.pdf}
 \end{center}
-\figcap{\textbf{Respuesta real de \texttt{F\_md0.35\_ls0.05\_synth}:} cambiar solo la foto invierte la etiqueta ($y=0 \leftrightarrow 1$). En el \textbf{Par 1}, leer solo el texto dar\'ia $p=0.62$, pero ver la sandwichera baja el riesgo ($p=0.62 \rightarrow \mathbf{0.46}$, $\downarrow$, \texttt{ALLOW}). En el \textbf{Par 2}, la olla lo reduce ($p=0.43 \rightarrow \mathbf{0.34}$, $\downarrow$, \texttt{ALLOW}), mientras la persona lo dispara ($p=0.43 \rightarrow \mathbf{0.84}$, $\uparrow$, \texttt{BLOCK}).}
+\figcap{\textbf{Respuesta real de \texttt{F\_md0.35\_ls0.05\_synth}:} cambiar solo la foto invierte la etiqueta ($y=0 \leftrightarrow 1$). En el \textbf{Par 1}, leer solo el texto dar\'ia $p=0.62$, pero ver la sandwichera baja el riesgo ($p=0.62 \rightarrow \mathbf{0.46}$, {\color{eForest}$\downarrow$}, \texttt{ALLOW}). En el \textbf{Par 2}, la olla lo reduce ($p=0.43 \rightarrow \mathbf{0.34}$, {\color{eForest}$\downarrow$}, \texttt{ALLOW}), mientras la persona lo dispara ($p=0.43 \rightarrow \mathbf{0.84}$, {\color{eTerra}$\uparrow$}, \texttt{BLOCK}).}
 \end{frame}
 
 % ======================================================================
@@ -827,23 +827,22 @@ else:
 \begin{columns}[T,totalwidth=\textwidth]
   \begin{column}{0.46\textwidth}
     \begin{edblock}[eInk]{Caso A -- Par de los Tractores (Diap.\ 2)}
-      \emph{``...grandfather's tractors they don't make them like they used to''}\par\vspace{4pt}
-      \resizebox{\linewidth}{!}{%
+      \emph{``...grandfather's tractors they don't make them like they used to''}\par\vspace{2pt}
+      {\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.02}\scriptsize
       \begin{tabular}{@{}lcccc@{}}
         \toprule
-        \textbf{Muestra} & $y$ & $p_{\text{joint}}$ & $\Delta_{\text{vis}}$ & \textbf{Decisi\'on} \\
+        \textbf{Muestra} & \textbf{Clase} & $p_{\text{joint}}$ & $\Delta_{\text{vis}}$ & \textbf{Decisi\'on} \\
         \midrule
-        \texttt{ID: 75918} (tractores) & 0 & 0.4369 & 0.0161 & \color{eForest}\textbf{\texttt{ALLOW}} \\
-        \texttt{ID: 2783} (esclavitud) & 1 & 0.6603 & \textbf{0.2398} & \color{eTerra}\textbf{\texttt{BLOCK}} \\
+        \texttt{ID: 75918} (tractores) & $0$ & 0.4369 & 0.0161 & \color{eForest}\textbf{\texttt{ALLOW}} \\
+        \texttt{ID: 2783} (esclavitud) & $1$ & 0.6603 & \textbf{0.2398} & \color{eTerra}\textbf{\texttt{BLOCK}} \\
         \bottomrule
-      \end{tabular}%
-      }\par\vspace{4pt}
+      \end{tabular}}\par\vspace{2pt}
       \begin{tightlist}
         \item El entrenamiento contrafactual absuelve el tractor ($p<0.5$).
         \item Bloquea el odio real porque la foto aporta $+0.24$ de se\~nal.
       \end{tightlist}
     \end{edblock}
-    \vspace{4pt}
+    \vspace{2pt}
     \begin{stonecard}[eForest]{Defensa en profundidad}
       \begin{tightlist}
         \item CLIP + contrafactuales resuelven el \textbf{Caso A} en el modelo.
@@ -855,14 +854,14 @@ else:
   \begin{column}{0.52\textwidth}
     \begin{edblock}[eTerra]{Caso B -- Atajo L\'exico Interceptado por el Router}
       \centering
-      \includegraphics[width=0.92\linewidth,height=0.22\textheight,keepaspectratio]{figures/pres_turkey_pair.pdf}\par\vspace{3pt}
+      \fboxsep=2.5pt\fcolorbox{eRule}{white}{\includegraphics[width=0.86\linewidth,height=0.195\textheight,keepaspectratio]{figures/pres_turkey_pair.pdf}}\par\vspace{3pt}
       {\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}\scriptsize
       \begin{tabular}{@{}lcccc@{}}
         \toprule
-        \textbf{Muestra} & \textbf{Clase ($y$)} & $p_{\text{joint}}$ & $\Delta_{\text{vis}}$ & \textbf{Decisi\'on} \\
+        \textbf{Muestra} & \textbf{Clase} & $p_{\text{joint}}$ & $\Delta_{\text{vis}}$ & \textbf{Decisi\'on} \\
         \midrule
-        \texttt{ID: 56124} (benigno) & 0 & 0.6170 & \color{eTerra}\textbf{0.0192} & \color{eTerra}\textbf{\texttt{FLAG\_HUMAN}} \\
-        \texttt{ID: 43810} (odio) & 1 & 0.7994 & \textbf{0.2017} & \color{eTerra}\textbf{\texttt{BLOCK}} \\
+        \texttt{ID: 56124} (benigno) & $0$ & 0.6170 & \color{eTerra}\textbf{0.0192} & \color{eTerra}\textbf{\texttt{FLAG\_HUMAN}} \\
+        \texttt{ID: 43810} (odio) & $1$ & 0.7994 & \textbf{0.2017} & \color{eTerra}\textbf{\texttt{BLOCK}} \\
         \bottomrule
       \end{tabular}}\par\vspace{3pt}
       \raggedright

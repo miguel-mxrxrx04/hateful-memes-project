@@ -35,7 +35,7 @@ Correo electr\'onico: \texttt{miguel.morera@alumnos.upm.es}}
 \maketitle
 
 \begin{abstract}
-Los clasificadores multimodales de discurso de odio suelen incurrir en aprendizaje de atajos unimodales (\emph{unimodal shortcut learning}), colapsando hacia correlaciones l\'exicas espurias y disparando falsos positivos ante \emph{benign confounders} (memes benignos cuyo texto aislado parece t\'oxico, pero queda neutralizado por la imagen). En este trabajo auditamos ocho arquitecturas ligeras sobre \emph{Hateful Memes}, proponemos un esquema de \textbf{enriquecimiento contrafactual sint\'etico sin fuga de datos} y formulamos un \textbf{Enrutamiento Selectivo Diagn\'ostico} para moderaci\'on \emph{Human-in-the-Loop} (HITL). En primer lugar, cuantificamos el sesgo optimista de elegir la \'epoca sobre \texttt{dev} en \texttt{clip\_interaction} ($\text{AUROC}: 0.7241 \rightarrow 0.6842$) e introducimos una regla de selecci\'on invariante al umbral basada en validaci\'on interna ($85/15$) y en la tasa de falsos positivos a sensibilidad igualada ($\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$). En segundo lugar, demostramos mediante Bootstrap jer\'arquico conjunto sobre datos y semillas ($B=2000$, $S=3$) con correcci\'on \emph{step-down} de Holm-Bonferroni ($\text{FWER} < 0.05$) que reentrenar con $800$ pares contrafactuales sint\'eticos disjuntos mejora sin degradaci\'on el benchmark humano oficial ($n=79$ \emph{confounders}: $\text{AUROC}$ de \texttt{clip\_interaction} $0.6842 \rightarrow 0.6924$ y $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ $0.4093 \rightarrow 0.3333$; \texttt{F\_md0.35\_ls0.05} alcanza $0.3291$, $p_{\text{Holm}} = 0.0120$ frente a \texttt{text\_only}) y estrecha hasta $1.97\times$ la anchura del IC $95\,\%$ sobre un banco de estr\'es contrafactual ampliado ($N=500$ \emph{confounders} exclusivos de \texttt{dev}, $p_{\text{Holm}} = 0.0060$ frente al techo estructural textual $\text{AUROC}=0.5000$, $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}=0.6000$). Por \'ultimo, nuestro enrutador diagn\'ostico ($\sigma^2_{\text{MC}} + \Delta_{\text{vis}}$) supera al enrutamiento cl\'asico en $8/8$ contrastes en el benchmark humano oficial ($p_{\text{Holm}} \in [0.0080, 0.0420]$) y en $4/4$ contrastes en el banco ampliado ($N=500$) bajo \texttt{F\_md0.35\_ls0.05\_synth} ($p_{\text{Holm}} \in [0.0080, 0.0420]$), automatizando el $75\,\%$--$85\,\%$ del tr\'afico con ahorro neto de coste significativo ($\lambda=20$).
+Los clasificadores multimodales de discurso de odio suelen incurrir en aprendizaje de atajos unimodales (\emph{unimodal shortcut learning}), colapsando hacia correlaciones l\'exicas espurias y disparando falsos positivos ante \emph{benign confounders} (memes benignos cuyo texto aislado parece t\'oxico, pero queda neutralizado por la imagen). En este trabajo auditamos ocho arquitecturas ligeras sobre \emph{Hateful Memes}, proponemos un esquema de \textbf{enriquecimiento contrafactual sint\'etico sin fuga de datos} y formulamos un \textbf{Enrutamiento Selectivo Diagn\'ostico} para moderaci\'on \emph{Human-in-the-Loop} (HITL). En primer lugar, cuantificamos el sesgo optimista de elegir la \'epoca sobre \texttt{dev} en \texttt{clip\_interaction} ($\text{AUROC}: 0.7241 \rightarrow 0.6842$) e introducimos una regla de selecci\'on invariante al umbral basada en validaci\'on interna ($85/15$) y en la tasa de falsos positivos a sensibilidad igualada ($\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$). En segundo lugar, demostramos mediante Bootstrap jer\'arquico conjunto sobre datos y semillas ($B=2000$, $S=3$) con correcci\'on \emph{step-down} de Holm-Bonferroni ($\text{FWER} < 0.05$) que reentrenar con $800$ pares contrafactuales sint\'eticos disjuntos mejora sin degradaci\'on el benchmark humano oficial ($n=79$ \emph{confounders}: $\text{AUROC}$ de \texttt{clip\_interaction} $0.6842 \rightarrow 0.6924$ y $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ $0.4093 \rightarrow 0.3333$; \texttt{F\_md0.35\_ls0.05} alcanza $0.3291$, $p_{\text{Holm}} = 0.0120$ frente a \texttt{text\_only}) y estrecha hasta $1.97\times$ la anchura del IC $95\,\%$ sobre un banco de estr\'es contrafactual ampliado ($N = 500$ \emph{confounders} exclusivos de \texttt{dev}, $p_{\text{Holm}} = 0.0060$ frente al techo estructural textual $\text{AUROC}=0.5000$, $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}=0.6000$). Por \'ultimo, nuestro enrutador diagn\'ostico ($\sigma^2_{\text{MC}} + \Delta_{\text{vis}}$) supera al enrutamiento cl\'asico en $8/8$ contrastes en el benchmark humano oficial ($p_{\text{Holm}} \in [0.0080, 0.0420]$) y en $4/4$ contrastes en el banco ampliado ($N=500$) bajo \texttt{F\_md0.35\_ls0.05\_synth} ($p_{\text{Holm}} \in [0.0080, 0.0420]$), automatizando el $75\,\%$--$85\,\%$ del tr\'afico con ahorro neto de coste significativo ($\lambda=20$).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -183,20 +183,22 @@ En el estudio exploratorio de ocho arquitecturas seleccionando la \'epoca direct
 
 Al eliminar la fuga sobre \texttt{dev} mediante el protocolo estricto \texttt{train\_85}/\texttt{val\_15} (Tabla~\ref{tab:leakfree_ablation}), el $\text{AUROC}$ de \texttt{clip\_interaction} baja de $0.7241$ a $0.6842 \pm 0.0068$ ($\Delta = -0.0399$) y empata con \texttt{clip\_concat} ($0.6846$) y \texttt{clip\_hadamard} ($0.6780$), mientras mantiene una superioridad clara frente a \texttt{text\_only} ($0.6249$, $\Delta = +0.0593$, $p_{\text{joint}} = 0.0090$).
 
-\begin{table*}[!t]
+\begin{table*}[t]
 \centering
 \caption{Comparativa Sin Fuga de Datos ({\normalfont\itshape Leak-Free}, Selecci\'on en Validaci\'on Interna $85/15$, $S=3$ Semillas) frente a la Referencia con Selecci\'on en {\normalfont\texttt{dev}}. Media $\pm$ DE en Modo Can\'onico ({\normalfont\texttt{raw}}: $T=1, \tau=0.5$).}
 \label{tab:leakfree_ablation}
-\setlength{\tabcolsep}{4.2pt}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccccc}
+\begin{tabular}{@{}llccccccc@{}}
 \toprule
-\textbf{Protocolo / Variante} & \textbf{Rol Experimental} & \textbf{Val AUROC} & \textbf{Dev AUROC} ($\uparrow$) & \textbf{F1 ($\tau=0.5$)} ($\uparrow$) & \textbf{FPR Conf.\ ($\tau=0.5$)} & \textbf{FPR Conf.\ @TPR=0.60} ($\downarrow$) & \textbf{ECE} ($\downarrow$) & \textbf{AURC Conf.\ Cl\'as.$\rightarrow$Diag.} ($\downarrow$) \\
+\textbf{Protocolo / Variante} & \textbf{Rol Experimental} & \begin{tabular}[c]{@{}c@{}}\textbf{Val}\\\textbf{AUROC}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Dev AUROC}\\($\uparrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{F1 ($\tau=0.5$)}\\($\uparrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{FPR Conf.}\\($\tau=0.5$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{FPR Conf.}\\@TPR=0.60 ($\downarrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{ECE}\\($\downarrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{AURC Conf.}\\Cl\'as.$\rightarrow$Diag.\ ($\downarrow$)\end{tabular} \\
 \midrule
-\multicolumn{9}{l}{\emph{Referencia con fuga de selecci\'on de \'epoca sobre \texttt{dev} (\texttt{ablation\_full.json})}} \\
+\multicolumn{9}{@{}l}{\emph{Referencia con fuga de selecci\'on de \'epoca sobre \texttt{dev} (\texttt{ablation\_full.json})}} \\
 \texttt{clip\_interaction} (\emph{dev-sel.}) & Ref.\ con sesgo \texttt{dev} & --- & $0.7241 \pm 0.0018$ & $0.5579 \pm 0.0327$ & $0.2321 \pm 0.0260$ & --- & --- & $0.0158 \rightarrow 0.0109$ \\
 \midrule
-\multicolumn{9}{l}{\emph{Protocolo estricto sin fuga (\texttt{train}/\texttt{val} $85/15$, evaluaci\'on ciega en \texttt{dev}, $n=500$, $79$ benign confounders)}} \\
+\multicolumn{9}{@{}l}{\emph{Protocolo estricto sin fuga (\texttt{train}/\texttt{val} $85/15$, evaluaci\'on ciega en \texttt{dev}, $n=500$, $79$ benign confounders)}} \\
 \texttt{text\_only} & Baseline unimodal texto & $0.7587$ & $0.6249 \pm 0.0025$ & $0.4529 \pm 0.1166$ & $0.3122 \pm 0.1329$ & $0.5738 \pm 0.0119$ & $0.1165$ & $0.0192 \rightarrow 0.0095$ \\
 \texttt{clip\_concat} & Baseline CLIP tard\'io & $0.8007$ & $0.6846 \pm 0.0073$ & $0.5598 \pm 0.0334$ & $0.3122 \pm 0.0688$ & $0.4008 \pm 0.0158$ & $0.1302$ & $0.0252 \rightarrow 0.0187$ \\
 \texttt{clip\_hadamard} & Baseline CLIP bilineal & $0.8025$ & $0.6780 \pm 0.0033$ & $0.6104 \pm 0.0222$ & $0.3882 \pm 0.0310$ & $0.4093 \pm 0.0119$ & $0.1038$ & $0.0305 \rightarrow 0.0227$ \\
@@ -291,35 +293,37 @@ La Tabla~\ref{tab:synthetic_results}, la Fig.~\ref{fig:synth_narrowing} y la Fig
     \item \textbf{Banco sint\'etico ampliado ($N=500$) y superioridad HITL de \texttt{F\_md0.35\_ls0.05\_synth}:} El modelo unimodal \texttt{text\_only} queda matem\'aticamente anclado en $\text{AUROC} = 0.5000$ y $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60} = 0.6000$ incluso tras reentrenar. En cambio, \texttt{clip\_interaction\_synth} ($0.4133$, $\Delta = -0.0667$ vs.\ pre-synth, $p_{\text{joint}}=0.0250$) y \texttt{F\_md0.35\_ls0.05\_synth} ($0.4113$, $\Delta = -0.0627$, $p_{\text{joint}}=0.0490$) superan con claridad a \texttt{text\_only\_synth} ($\Delta = -0.1887$, $p_{\text{Holm}} = 0.0060$, y $0.0140$ en \'omnibus $M=14$), empatando entre s\'i en clasificaci\'on puntual ($\Delta = -0.0020$, $p_{\text{Holm}} = 1.0000$) y con ventaja moderada no significativa sobre \texttt{clip\_concat\_synth} ($0.4327$, $p_{\text{Holm}} = 1.0000$). Sin embargo, \textbf{en Enrutamiento Diagn\'ostico HITL sobre $N=500$ (Fig.~\ref{fig:rc_synth}), \texttt{F\_md0.35\_ls0.05\_synth} es el \'unico modelo que sobrevive en los $4/4$ contrastes tras Holm-Bonferroni}: $\text{AURC}_{\text{conf}}$ $0.1641 \rightarrow 0.1460$ ($p_{\text{Holm}} = 0.0080$), cobertura $90\,\%$ ($\Delta = -0.0600$, $p_{\text{Holm}} = 0.0080$), $80\,\%$ ($\Delta = -0.0728$, $p_{\text{Holm}} = 0.0420$) y $70\,\%$ ($\Delta = -0.0657$, $p_{\text{Holm}} = 0.0420$), mejorando adem\'as simult\'aneamente el riesgo global ($\text{AURC}_{\text{glob}}: 0.2097 \rightarrow 0.1993$).
 \end{enumerate}
 
-\begin{table*}[!t]
+\begin{table*}[t]
 \centering
 \caption{Evaluaci\'on Separada tras Enriquecimiento Contrafactual Sint\'etico Disjunto ({\normalfont\texttt{train\_85 + train\_synth}}, $800$ pares): Benchmark Humano Oficial ($n=79$) vs.\ Banco de Estr\'es Ampliado ($N=500$) y Contrastes Holm-Bonferroni ($\text{FWER} = 0.05$).}
 \label{tab:synthetic_results}
-\setlength{\tabcolsep}{4.2pt}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccc}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-\multicolumn{8}{l}{\textbf{Panel A: Comparativa Antes (Pre) vs.\ Despu\'es (+Synth) en Benchmarks Separados ($S=3$ semillas, modo \texttt{raw})}} \\
-\textbf{Modelo / R\'egimen} & \textbf{Human AUROC ($n=500$)} & \textbf{Human $\text{FPR}_{\text{conf}}$ @60 ($n=79$)} & \textbf{Stress AUROC ($N=750$)} & \textbf{Stress $\text{FPR}_{\text{conf}}$ @60 ($N=500$)} & \textbf{Ancho IC Conj.\ ($n=79 \rightarrow N=500$)} & \textbf{Stress $\text{AURC}_{\text{conf}}$ Cl\'as.$\rightarrow$Diag.} & \textbf{$\Delta_{\text{vis}}$ (Human)} \\
+\multicolumn{8}{@{}l}{\textbf{Panel A: Comparativa Antes (Pre) vs.\ Despu\'es (+Synth) en Benchmarks Separados ($S=3$ semillas, modo \texttt{raw})}} \\
+\textbf{Modelo (Pre / +Synth)} & \begin{tabular}[c]{@{}c@{}}\textbf{Human AUROC}\\($n=500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Human $\text{FPR}_{\text{conf}}$}\\@60 ($n=79$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress AUROC}\\($N=750$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress $\text{FPR}_{\text{conf}}$}\\@60 ($N=500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Ancho IC Conj.}\\($79 \rightarrow 500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress $\text{AURC}_{\text{conf}}$}\\Cl\'as.$\rightarrow$Diag.\end{tabular} & \begin{tabular}[c]{@{}c@{}}$\boldsymbol{\Delta_{\text{vis}}}$\\(Human)\end{tabular} \\
 \midrule
-\texttt{text\_only} (Pre / +Synth) & $0.6249$ / $0.6224$ & $0.5738$ / $0.5696$ & $0.5000$ / $0.5000$ & $0.6000$ / $0.6000$ & $0.2822 \rightarrow 0.1434$ ($1.97\times$) & $0.1144 \rightarrow 0.0661$ & $0.0000$ \\
-\texttt{clip\_concat} (Pre / +Synth) & $0.6846$ / $0.6863$ & $0.4008$ / $0.3797$ & $0.5988$ / $0.6285$ & $0.4707$ / $0.4327$ & $0.2351 \rightarrow 0.1578$ ($1.49\times$) & $0.0943 \rightarrow 0.0805$ & $0.1646$ \\
-\texttt{clip\_interaction} (Pre / +Synth) & $0.6842$ / $\mathbf{0.6924}$ & $0.4093$ / $0.3333$ & $0.5849$ / $\mathbf{0.6457}$ & $0.4800$ / $0.4133$ & $0.2368 \rightarrow 0.1507$ ($1.57\times$) & $0.1422 \rightarrow 0.1287$ & $\mathbf{0.2332}$ \\
-\textbf{\texttt{F\_md0.35\_ls0.05}} (Pre / +Synth) & $0.6918$ / $0.6909$ & $0.3586$ / $\mathbf{0.3291}$ & $0.6021$ / $0.6436$ & $0.4740$ / $\mathbf{0.4113}$ & $0.2152 \rightarrow 0.1438$ ($1.50\times$) & $\mathbf{0.1641 \rightarrow 0.1460}$ & $0.2152$ \\
+\texttt{text\_only} & $0.6249$ / $0.6224$ & $0.5738$ / $0.5696$ & $0.5000$ / $0.5000$ & $0.6000$ / $0.6000$ & $0.2822 \rightarrow 0.1434$ ($1.97\times$) & $0.1144 \rightarrow 0.0661$ & $0.0000$ \\
+\texttt{clip\_concat} & $0.6846$ / $0.6863$ & $0.4008$ / $0.3797$ & $0.5988$ / $0.6285$ & $0.4707$ / $0.4327$ & $0.2351 \rightarrow 0.1578$ ($1.49\times$) & $0.0943 \rightarrow 0.0805$ & $0.1646$ \\
+\texttt{clip\_interaction} & $0.6842$ / $\mathbf{0.6924}$ & $0.4093$ / $0.3333$ & $0.5849$ / $\mathbf{0.6457}$ & $0.4800$ / $0.4133$ & $0.2368 \rightarrow 0.1507$ ($1.57\times$) & $0.1422 \rightarrow 0.1287$ & $\mathbf{0.2332}$ \\
+\textbf{\texttt{F\_md0.35\_ls0.05}} & $0.6918$ / $0.6909$ & $0.3586$ / $\mathbf{0.3291}$ & $0.6021$ / $0.6436$ & $0.4740$ / $\mathbf{0.4113}$ & $0.2152 \rightarrow 0.1438$ ($1.50\times$) & $\mathbf{0.1641 \rightarrow 0.1460}$ & $0.2152$ \\
 \midrule
-\multicolumn{8}{l}{\textbf{Panel B: Contrastes Clave tras Bootstrap Conjunto ($B=2000, S=3$) y Correcci\'on de Holm-Bonferroni}} \\
-\textbf{Benchmark / Contraste} & \textbf{M\'etrica} & $\boldsymbol{\Delta}$ & \textbf{IC 95\,\% Conjunto} & $\boldsymbol{p_{\text{datos}}}$ & $\boldsymbol{p_{\text{joint}}}$ & $\boldsymbol{p_{\text{Holm}}}$ & \textbf{FWER $< 0.05$} \\
+\multicolumn{8}{@{}l}{\textbf{Panel B: Contrastes Clave sobre Modelos \texttt{+Synth} tras Bootstrap Conjunto ($B=2000, S=3$) y Correcci\'on de Holm-Bonferroni}} \\
+\textbf{Benchmark / Contraste (\texttt{+Synth})} & \textbf{M\'etrica} & $\boldsymbol{\Delta}$ & \textbf{IC 95\,\% Conjunto} & $\boldsymbol{p_{\text{datos}}}$ & $\boldsymbol{p_{\text{joint}}}$ & $\boldsymbol{p_{\text{Holm}}}$ & \textbf{FWER $< 0.05$} \\
 \midrule
-Human ($n=79$, $M=4$): \textbf{\texttt{F\_md0.35\_ls0.05\_synth} vs.\ \texttt{text\_only\_synth}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.2405}$ & $[-0.3713, -0.0895]$ & $0.0020$ & $0.0030$ & $\mathbf{0.0120}$ & \textbf{S\'i} \\
-Human ($n=79$, $M=4$): \textbf{\texttt{clip\_interaction\_synth} vs.\ \texttt{text\_only\_synth}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.2363}$ & $[-0.3662, -0.0754]$ & $0.0020$ & $0.0040$ & $\mathbf{0.0120}$ & \textbf{S\'i} \\
-Stress ($N=500$, $M=6$): \textbf{\texttt{F\_md0.35\_ls0.05\_synth} vs.\ \texttt{text\_only\_synth}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.1887}$ & $[-0.2759, -0.1014]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0060}$ & \textbf{S\'i}\,\textsuperscript{*} \\
-Stress ($N=500$, $M=6$): \texttt{F\_md0.35\_ls0.05\_synth} vs.\ \texttt{clip\_concat\_synth} & $\text{FPR}_{\text{conf}}$ @60 & $-0.0213$ & $[-0.0893, +0.0444]$ & $0.3388$ & $0.5007$ & $1.0000$ & No \\
-Stress ($N=500$, $M=6$): \texttt{F\_md0.35\_ls0.05\_synth} vs.\ \texttt{clip\_interaction\_synth} & $\text{FPR}_{\text{conf}}$ @60 & $-0.0020$ & $[-0.0614, +0.0605]$ & $0.9605$ & $0.9805$ & $1.0000$ & No \\
-Stress HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05\_synth} Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ & $\mathbf{-0.0181}$ & $[-0.0321, -0.0059]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
-Stress HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05\_synth} Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @90\,\% & $\mathbf{-0.0600}$ & $[-0.0847, -0.0295]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
-Stress HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05\_synth} Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @80\,\% / 70\,\% & $-0.0728$ / $-0.0657$ & $[-0.1439, -0.0152]$ & $0.0010$ & $0.0070$ & $\mathbf{0.0420}$ & \textbf{S\'i} \\
+Hum.\ ($n=79, M=4$): \textbf{\texttt{F\_md0.35\_ls0.05} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.2405}$ & $[-0.3713, -0.0895]$ & $0.0020$ & $0.0030$ & $\mathbf{0.0120}$ & \textbf{S\'i} \\
+Hum.\ ($n=79, M=4$): \textbf{\texttt{clip\_interaction} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.2363}$ & $[-0.3662, -0.0754]$ & $0.0020$ & $0.0040$ & $\mathbf{0.0120}$ & \textbf{S\'i} \\
+Str.\ ($N=500, M=6$): \textbf{\texttt{F\_md0.35\_ls0.05} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.1887}$ & $[-0.2759, -0.1014]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0060}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+Str.\ ($N=500, M=6$): \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_concat} & $\text{FPR}_{\text{conf}}$ @60 & $-0.0213$ & $[-0.0893, +0.0444]$ & $0.3388$ & $0.5007$ & $1.0000$ & No \\
+Str.\ ($N=500, M=6$): \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & $\text{FPR}_{\text{conf}}$ @60 & $-0.0020$ & $[-0.0614, +0.0605]$ & $0.9605$ & $0.9805$ & $1.0000$ & No \\
+Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ & $\mathbf{-0.0181}$ & $[-0.0321, -0.0059]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @90\,\% & $\mathbf{-0.0600}$ & $[-0.0847, -0.0295]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @80/70\,\% & $-0.0728$ / $-0.0657$ & $[-0.1439, -0.0152]$ & $0.0010$ & $0.0070$ & $\mathbf{0.0420}$ & \textbf{S\'i} \\
 \bottomrule
-\multicolumn{8}{l}{\scriptsize \textsuperscript{*}Permanece estad\'isticamente significativo bajo la familia \'omnibus combinada de $M=14$ contrastes sobre $N=500$ ($p_{\text{Holm}} = 0.0140$).}
+\multicolumn{8}{@{}l}{\scriptsize \textsuperscript{*}Permanece estad\'isticamente significativo bajo la familia \'omnibus combinada de $M=14$ contrastes sobre $N=500$ ($p_{\text{Holm}} = 0.0140$).}
 \end{tabular}%
 }
 \end{table*}
