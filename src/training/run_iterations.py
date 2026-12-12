@@ -98,24 +98,38 @@ def mc_logits(model: nn.Module, feats: dict, device: torch.device) -> np.ndarray
     return out
 
 
-def train_one(cfg: dict, tr: dict, val: dict, dev: dict, seed: int, device: torch.device) -> dict:
+def fit_best_head(
+    cfg: dict,
+    tr: dict[str, torch.Tensor],
+    val: dict[str, torch.Tensor],
+    seed: int,
+    device: torch.device,
+    pos_weight: float = 1.78,
+) -> tuple[nn.Module, dict, int, float, float]:
+    """Entrena una cabeza de fusión en AMP seleccionando la mejor época exclusivamente en `val`."""
     seed_everything(seed)
     model = MultimodalFusionZoo(arch=cfg["arch"], modality_dropout=cfg["md"]).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["wd"])
-    scaler = torch.amp.GradScaler("cuda")
-    bce = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([1.78], device=device))
-    keys = ["bert", "clip_img", "clip_txt", "label"]
-    loader = DataLoader(TensorDataset(*[tr[k] for k in keys]), batch_size=BATCH_SIZE, shuffle=True,
-                        num_workers=0, pin_memory=False)
+    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+    bce = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight], device=device))
+    keys = ("bert", "clip_img", "clip_txt", "label")
+    loader = DataLoader(
+        TensorDataset(*[tr[k] for k in keys]),
+        batch_size=BATCH_SIZE,
+        shuffle=True,
+        num_workers=0,
+        pin_memory=False,
+    )
     y_val = val["label"].numpy()
     best_auc, best_state, best_epoch = -1.0, None, 0
-    torch.cuda.reset_peak_memory_stats(device)
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
     for epoch in range(1, cfg["epochs"] + 1):
         model.train()
         for bert, c_img, c_txt, y in loader:
             bert, c_img, c_txt, y = (t.to(device) for t in (bert, c_img, c_txt, y))
-            y_s = y * (1 - cfg["ls"]) + 0.5 * cfg["ls"]
-            with torch.amp.autocast("cuda"):
+            y_s = y * (1.0 - cfg["ls"]) + 0.5 * cfg["ls"]
+            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
                 out = model(torch.empty(len(y), 0, device=device), bert, c_img, c_txt)
                 loss = bce(out["logit"], y_s) + cfg["aux"] * (bce(out["logit_text"], y_s) + bce(out["logit_image"], y_s))
             opt.zero_grad(set_to_none=True)
@@ -127,14 +141,24 @@ def train_one(cfg: dict, tr: dict, val: dict, dev: dict, seed: int, device: torc
         if auc > best_auc:
             best_auc, best_epoch, best_state = auc, epoch, copy.deepcopy(model.state_dict())
     model.load_state_dict(best_state)
+    peak_vram = torch.cuda.max_memory_allocated(device) / (1024 ** 3) if device.type == "cuda" else 0.0
+    del opt, scaler
+    return model, best_state, best_epoch, best_auc, peak_vram
+
+
+def train_one(cfg: dict, tr: dict, val: dict, dev: dict, seed: int, device: torch.device) -> dict:
+    model, best_state, best_epoch, best_auc, peak_vram = fit_best_head(cfg, tr, val, seed, device)
     z, zt = predict(model, dev, device)
-    res = {"dev_z": z, "dev_zt": zt, "dev_zb": predict(model, dev, device, blind=True)[0],
-           "dev_zmc": mc_logits(model, dev, device), "val_z": predict(model, val, device)[0],
-           "val_y": y_val, "dev_y": dev["label"].numpy(), "best_epoch": best_epoch, "val_auroc": best_auc,
-           "peak_vram_gb": torch.cuda.max_memory_allocated(device) / 1024 ** 3}
-    del model, opt, scaler, best_state
+    res = {
+        "dev_z": z, "dev_zt": zt, "dev_zb": predict(model, dev, device, blind=True)[0],
+        "dev_zmc": mc_logits(model, dev, device), "val_z": predict(model, val, device)[0],
+        "val_y": val["label"].numpy(), "dev_y": dev["label"].numpy(),
+        "best_epoch": best_epoch, "val_auroc": best_auc, "peak_vram_gb": peak_vram,
+    }
+    del model, best_state
     gc.collect()
-    torch.cuda.empty_cache()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
     return res
 
 

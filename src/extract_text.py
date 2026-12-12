@@ -1,35 +1,40 @@
-import os
+"""Prototipo inicial de extracción textual con DistilBERT congelado en fp16.
+
+Nota: el pipeline completo multimodal (DistilBERT + ResNet-50 + CLIP ViT-B/32)
+reside en `src/data/extract_all_features.py`.
+"""
+import json
+from pathlib import Path
 import torch
-from datasets import load_dataset
-from transformers import DistilBertTokenizer, DistilBertModel
+from transformers import DistilBertModel, DistilBertTokenizerFast
 from tqdm import tqdm
 
 
-def extract_text_features(batch_size=128):
-    print("Cargando DistilBERT...")
+def extract_text_features(
+    raw_dir: str = "data/raw",
+    out_dir: str = "data/features",
+    batch_size: int = 128,
+) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    tokenizer = DistilBertTokenizer.from_pretrained("distilbert-base-uncased")
-    model = DistilBertModel.from_pretrained("distilbert-based-uncased").to(device)
-    model.eval()
+    tokenizer = DistilBertTokenizerFast.from_pretrained("distilbert-base-uncased")
+    model = DistilBertModel.from_pretrained("distilbert-base-uncased").to(device).eval()
+    model.requires_grad_(False)
 
-    dataset = load_dataset("limjiayi/hateful_memes_expanded")
-    os.makedirs("data/features", exist_ok=True)
+    out_path = Path(out_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
 
-    for split in dataset.keys():
-        print(f"\nProcesando partición: {split}")
-        split_data = dataset[split]
-        text_features_dict = {}
-        for i in tqdm(range(0,len(split_data), batch_size)):
-            batch = split_data[i : i + batch_size]
-            ids = batch['id']
-            texts = batch['text']
-
-            inputs = tokenizer(
-                texts,
-                padding='max_length',
-                truncation=True,
-                max_length=64,
-                return_tensors="pt"
-            ).to(device)
-            with torch.no_grad():
-                outputs = model(**inputs)
+    with torch.no_grad(), torch.amp.autocast("cuda", enabled=torch.cuda.is_available()):
+        for split_name in ("train.jsonl", "dev.jsonl", "test.jsonl"):
+            jsonl_path = Path(raw_dir) / split_name
+            if not jsonl_path.exists():
+                continue
+            records = [json.loads(line) for line in open(jsonl_path, encoding="utf-8")]
+            for i in tqdm(range(0, len(records), batch_size), desc=f"DistilBERT [{split_name}]"):
+                batch = records[i : i + batch_size]
+                inputs = tokenizer(
+                    [r["text"] for r in batch],
+                    padding=True, truncation=True, max_length=64, return_tensors="pt",
+                ).to(device)
+                cls_emb = model(**inputs).last_hidden_state[:, 0, :].half().cpu()
+                for r, emb in zip(batch, cls_emb):
+                    torch.save(emb, out_path / f"{r['id']}_distilbert.pt")

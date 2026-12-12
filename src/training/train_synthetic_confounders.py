@@ -5,25 +5,19 @@ Guarda pesos en `models/weights/*_synth_best.pt` y resultados en `results/metric
 
 Uso: PYTHONPATH=. ./.venv/bin/python src/training/train_synthetic_confounders.py
 """
-import copy
 import gc
 import json
 from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn as nn
-from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
-from torch.utils.data import DataLoader, TensorDataset
 
 from src.evaluation.hitl_utils import calibration_params
-from src.models.fusion_zoo import MultimodalFusionZoo
-from src.training.run_experiments import seed_everything
 from src.training.run_iterations import (
-    BATCH_SIZE,
     SEEDS,
     eval_logits,
+    fit_best_head,
     load_unified_split,
     mc_logits,
     predict,
@@ -69,51 +63,23 @@ def fit_and_eval(
     pos_weight: float,
     device: torch.device,
 ) -> tuple[dict, dict]:
-    seed_everything(seed)
-    model = MultimodalFusionZoo(arch=cfg["arch"], modality_dropout=cfg["md"]).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["wd"])
-    scaler = torch.amp.GradScaler("cuda")
-    bce = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([pos_weight], device=device))
-
-    keys = ("bert", "clip_img", "clip_txt", "label")
-    loader = DataLoader(TensorDataset(*[tr_data[k] for k in keys]), batch_size=BATCH_SIZE, shuffle=True,
-                        num_workers=0, pin_memory=False)
-    y_val = val_15["label"].numpy()
-    best_auc, best_epoch, best_state = -1.0, 0, None
-    torch.cuda.reset_peak_memory_stats(device)
-
-    for epoch in range(1, cfg["epochs"] + 1):
-        model.train()
-        for bert, c_img, c_txt, y in loader:
-            bert, c_img, c_txt, y = (t.to(device) for t in (bert, c_img, c_txt, y))
-            y_s = y * (1.0 - cfg["ls"]) + 0.5 * cfg["ls"]
-            with torch.amp.autocast("cuda"):
-                out = model(torch.empty(len(y), 0, device=device), bert, c_img, c_txt)
-                loss = bce(out["logit"], y_s) + cfg["aux"] * (bce(out["logit_text"], y_s) + bce(out["logit_image"], y_s))
-            opt.zero_grad(set_to_none=True)
-            scaler.scale(loss).backward()
-            scaler.step(opt)
-            scaler.update()
-        model.eval()
-        auc = float(roc_auc_score(y_val, predict(model, val_15, device)[0]))
-        if auc > best_auc:
-            best_auc, best_epoch, best_state = auc, epoch, copy.deepcopy(model.state_dict())
-
-    model.load_state_dict(best_state)
+    model, best_state, best_epoch, best_auc, peak_vram = fit_best_head(
+        cfg, tr_data, val_15, seed, device, pos_weight=pos_weight
+    )
     zh, zht = predict(model, dev_human, device)
     zs, zst = predict(model, dev_stress, device)
     pack = {
-        "val_z": predict(model, val_15, device)[0], "val_y": y_val,
+        "val_z": predict(model, val_15, device)[0], "val_y": val_15["label"].numpy(),
         "dev_z": zh, "dev_zt": zht, "dev_zb": predict(model, dev_human, device, blind=True)[0],
         "dev_zmc": mc_logits(model, dev_human, device), "dev_y": dev_human["label"].numpy(),
         "stress_z": zs, "stress_zt": zst, "stress_zb": predict(model, dev_stress, device, blind=True)[0],
         "stress_zmc": mc_logits(model, dev_stress, device), "stress_y": dev_stress["label"].numpy(),
-        "best_epoch": best_epoch, "val_auroc": best_auc,
-        "peak_vram_gb": torch.cuda.max_memory_allocated(device) / (1024 ** 3),
+        "best_epoch": best_epoch, "val_auroc": best_auc, "peak_vram_gb": peak_vram,
     }
-    del model, opt, scaler
+    del model
     gc.collect()
-    torch.cuda.empty_cache()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
     return pack, best_state
 
 

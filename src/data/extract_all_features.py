@@ -41,6 +41,10 @@ def extract_all(
     clip_processor = CLIPProcessor.from_pretrained(clip_name)
     clip_model = CLIPModel.from_pretrained(clip_name).to(device).eval()
 
+    # Congelacion explicita de backbones preentrenados (solo feature extraction en fp16)
+    for backbone in (bert_model, spatial_resnet, clip_model):
+        backbone.requires_grad_(False)
+
     splits = ["train.jsonl", "dev.jsonl", "dev_seen.jsonl", "test.jsonl"]
     for filename in splits:
         jsonl_path = Path(raw_dir) / filename
