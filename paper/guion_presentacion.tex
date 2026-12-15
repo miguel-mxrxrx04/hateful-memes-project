@@ -5,7 +5,7 @@
 \usepackage{lmodern}
 \usepackage[scale=0.94]{tgheros}
 \renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=2.0cm,top=2.2cm,bottom=2.0cm,headheight=22pt]{geometry}
+\usepackage[margin=1.9cm,top=2.1cm,bottom=1.9cm,headheight=22pt]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{xcolor}
@@ -30,23 +30,22 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\footnotesize\color{mMuted}\textbf{Guion de Exposici\'on (20 min)} \textperiodcentered\ Moderaci\'on Multimodal Auditada}
+\lhead{\footnotesize\color{mMuted}\textbf{Guion de Defensa (19 Diap.\ \textperiodcentered\ $\sim$19--20 min)} \textperiodcentered\ Visi\'on por Computador y Multimodalidad}
 \rhead{\footnotesize\color{mMuted}Miguel Morera (ETSISI -- UPM)}
 \cfoot{\footnotesize\color{mMuted}P\'agina \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{mCardBorder}\leaders\hrule height \headrulewidth\hfill}}
 
-% Caja por diapositiva con marca de tiempo y gesto visual (estilo editorial claro)
 \newtcolorbox{slidebox}[3]{%
   enhanced,
-  breakable=false,
+  breakable=true,
   colback=mCardBg,
   colframe=mCardBorder,
   borderline west={2.5pt}{0pt}{mTeal},
   arc=2.5pt,
   boxrule=0.45pt,
-  left=8pt,right=8pt,top=6pt,bottom=6pt,
-  before skip=5pt,after skip=6pt,
+  left=8pt,right=8pt,top=5.5pt,bottom=5.5pt,
+  before skip=4.5pt,after skip=5.5pt,
   coltitle=mNavy,
   colbacktitle=mStone,
   fonttitle=\bfseries\small,
@@ -71,15 +70,16 @@
 }
 
 \newcommand{\cue}[1]{{\footnotesize\bfseries\color{mTeal}[Se\~nalar: #1]}}
+\newcommand{\pausa}{{\footnotesize\bfseries\color{mCoral}[PAUSA 2s]}}
 \newcommand{\trans}[1]{\par\vspace{2pt}{\footnotesize\itshape\color{mAmber}Transici\'on: #1}}
 
 \begin{document}
 
 % --- CABECERA EDITORIAL LIGERA ---
-\begin{tcolorbox}[enhanced,colback=mCardBg,colframe=mCardBorder,borderline west={3.5pt}{0pt}{mTeal},arc=2.5pt,boxrule=0.5pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
-  {\scriptsize\bfseries\color{mTeal}GUION CRONOMETRADO DE DEFENSA \textperiodcentered\ 18 DIAPOSITIVAS \textperiodcentered\ 20:00 MINUTOS}\\[3pt]
+\begin{tcolorbox}[enhanced,colback=mCardBg,colframe=mCardBorder,borderline west={3.5pt}{0pt}{mTeal},arc=2.5pt,boxrule=0.5pt,left=12pt,right=12pt,top=9pt,bottom=9pt]
+  {\scriptsize\bfseries\color{mTeal}GUION CRONOMETRADO DE DEFENSA \textperiodcentered\ 19 DIAPOSITIVAS \textperiodcentered\ $\sim$19:00--20:00 MIN REALES ($\sim$135 PPM)}\\[3pt]
   {\Large\bfseries\color{mNavy}Mitigaci\'on de Atajos Unimodales en Moderaci\'on Multimodal Auditada}\\[3pt]
-  {\small\color{mMuted}Miguel Morera -- ETSISI, Universidad Polit\'ecnica de Madrid (UPM) \textperiodcentered\ Tono natural, divulgativo y preciso}
+  {\small\color{mMuted}Miguel Morera -- ETSISI, Universidad Polit\'ecnica de Madrid (UPM) \textperiodcentered\ Enfoque cient\'ifico en Visi\'on por Computador y Multimodalidad}
 \end{tcolorbox}
 
 \vspace{4pt}
@@ -90,154 +90,173 @@
   \toprule
   \textbf{Bloque de la exposici\'on} & \textbf{Diapositivas} & \textbf{Tramo} & \textbf{Duraci\'on} \\
   \midrule
-  1. Problema, ejemplos reales, m\'etricas y trampas & Diap.\ 1 -- 5 & \texttt{00:00 -- 05:30} & 5 min 30 s \\
-  2. Pipeline, \emph{Fusion Zoo}, auditor\'ia \emph{leak-free} y calibraci\'on & Diap.\ 6 -- 9 & \texttt{05:30 -- 10:15} & 4 min 45 s \\
-  3. Cuello de botella $n=79$, rigor estad\'istico y contrafactuales & Diap.\ 10 -- 12 & \texttt{10:15 -- 14:00} & 3 min 45 s \\
-  4. Enrutador HITL, curvas ampliadas, coste $\lambda=20$, trazas y cierre & Diap.\ 13 -- 18 & \texttt{14:00 -- 20:00} & 6 min 00 s \\
+  1. Problema, ejemplos reales, estado del arte y motivaci\'on & Diap.\ 1 a 4 & \texttt{00:00 -- 04:05} & 4 min 05 s \\
+  2. M\'etricas justas, trampas, ingenier\'ia local y \emph{Fusion Zoo} & Diap.\ 5 a 8 & \texttt{04:05 -- 08:55} & 4 min 50 s \\
+  3. Auditor\'ia \emph{leak-free}, calibraci\'on, contrafactuales y estad\'istica & Diap.\ 9 a 13 & \texttt{08:55 -- 14:25} & 5 min 30 s \\
+  4. Auditor\'ia causal en inferencia (HITL), coste, trazas y cierre & Diap.\ 14 a 19 & \texttt{14:25 -- 20:00} & 5 min 35 s \\
   \bottomrule
 \end{tabular}
 \end{center}
 
 \vspace{2pt}
-\noindent{\footnotesize\color{mSlate}\textbf{Consejo de ritmo:} No leas el texto palabra por palabra ni recites f\'ormulas en voz alta; usa las marcas \cue{...} para guiar la vista del p\'ublico a la parte exacta de cada gr\'afica. Al final del documento tienes una \textbf{chuleta de 1 p\'agina} para el turno de preguntas.}
+\noindent{\footnotesize\color{mSlate}\textbf{Gu\'ia de ritmo ($\sim$135 palabras/min):} Habla despacio, en tono directo y sin recitar f\'ormulas. Respeta cada marca \pausa{} para dejar leer las gr\'aficas y usa \cue{...} para guiar la vista del p\'ublico. Al final tienes la \textbf{chuleta de 1 p\'agina} con respuestas de 3 frases para el turno de preguntas.}
 
 % ======================================================================
 % BLOQUE 1
 % ======================================================================
-\section*{\color{mNavy}Bloque 1 -- El Problema, Ejemplos Reales y C\'omo Medir Sin Enga\~nos (\texttt{00:00 -- 05:30})}
+\section*{\color{mNavy}Bloque 1 -- Problema, Ejemplos Reales y Estado del Arte (\texttt{00:00 -- 04:05})}
 
-\begin{slidebox}{1}{Portada}{00:00 -- 00:45 \textperiodcentered\ 45 s}
-  Buenos d\'ias a todos. Hoy vengo a contaros nuestro trabajo sobre \textbf{moderaci\'on autom\'atica de memes} y un fallo muy silencioso que sufren casi todos los clasificadores multimodales: los \textbf{atajos unimodales}. Veremos por qu\'e una red que parece funcionar bien sobre el papel puede censurar contenido completamente inocente, c\'omo auditamos ocho arquitecturas ligeras en una sola GPU local con menos de $0.04\,\text{GB}$ de memoria, y c\'omo dise\~namos un sistema \emph{Human-in-the-Loop} que automatiza el 85\,\% del tr\'afico reduciendo costes de forma estad\'isticamente demostrada.
-  \trans{Para entender el problema en diez segundos, vamos directamente a un ejemplo real.}
+\begin{slidebox}{1}{Portada}{00:00 -- 00:40 \textperiodcentered\ 40 s}
+  Buenos d\'ias. Hoy presento nuestro proyecto de visi\'on por computador y aprendizaje multimodal sobre c\'omo detectar y frenar los \textbf{atajos unimodales} en moderaci\'on de memes. Veremos por qu\'e redes aparentemente potentes memorizan palabras e ignoran la foto, c\'omo comparamos ocho arquitecturas ligeras en una sola GPU con menos de $0.04\,\text{GB}$ de VRAM, y c\'omo auditamos causalmente en inferencia si el modelo mira realmente la imagen antes de bloquear. \pausa
+  \trans{Para entender el problema en diez segundos, veamos un caso real.}
 \end{slidebox}
 
-\begin{slidebox}{2}{El Problema Real: \emph{Benign Confounders} y Atajos Unimodales}{00:45 -- 02:00 \textperiodcentered\ 1 min 15 s}
-  \cue{Las dos im\'agenes de la izquierda y el texto superior.} Mirad estas dos im\'agenes reales del conjunto \emph{Hateful Memes}. Las dos llevan \textbf{exactamente la misma frase}: algo sobre ``los tractores de mi tatarabuelo, ya no los hacen como antes''. A la izquierda vemos literalmente un tractor antiguo en un campo: es un meme totalmente inofensivo. A la derecha, exactamente la misma frase acompa\~na una ilustraci\'on sobre la esclavitud, convirti\'endolo en discurso de odio grave.
+\begin{slidebox}{2}{El Problema Real: \emph{Benign Confounders} y Atajos Unimodales}{00:40 -- 01:45 \textperiodcentered\ 1 min 05 s}
+  \cue{Las dos fotos de los tractores y el texto compartido arriba.} Estas dos im\'agenes reales de \emph{Hateful Memes} llevan \textbf{exactamente la misma frase}: ``los tractores de mi tatarabuelo, ya no los hacen como antes''. A la izquierda vemos un tractor antiguo en un campo: meme inocente, etiqueta cero. A la derecha, esa misma frase sobre una escena de esclavitud se convierte en discurso de odio grave, etiqueta uno. \pausa
 
-  ?`D\'onde fallan los modelos est\'andar? En el \textbf{aprendizaje de atajos unimodales}: como el texto suele ser m\'as f\'acil de memorizar que una fotograf\'ia compleja, la red aprende palabras gatillo e ignora la foto. Cuando le llega el meme inocuo de los tractores ---lo que llamamos un \emph{benign confounder}--- el sistema lo bloquea convencido de que es odio.
-  \trans{Y esto no es un caso aislado; veamos dos pares reales m\'as.}
+  Aqu\'i falla el entrenamiento est\'andar por \textbf{atajos unimodales}: como las palabras del texto son mucho m\'as f\'aciles de memorizar que el contenido visual, la red toma el camino corto e ignora la foto. Ante un \textbf{\emph{benign confounder}} como el tractor inocuo, censura contenido inofensivo con total confianza.
+  \trans{Veamos dos pares reales m\'as para comprobar que no es un caso aislado.}
 \end{slidebox}
 
-\begin{slidebox}{3}{M\'as Ejemplos Reales: Cambiar Solo la Foto Invierte la Etiqueta}{02:00 -- 03:15 \textperiodcentered\ 1 min 15 s}
-  \cue{Par 1 a la izquierda y Par 2 a la derecha, se\~nalando las cajas de probabilidad inferiores.} Aqu\'i ten\'eis otros dos pares reales de \texttt{dev}. A la izquierda, la frase dice ``toda cocina necesita una sandwichera como esta''. Si nuestro modelo solo lee el texto, sospecha y dispara un $62\,\%$ de probabilidad de odio. Pero al ver la foto de una sandwichera real, la probabilidad cae al $46\,\%$ y lo deja pasar; si en cambio ve a una mujer, sube al $67\,\%$ porque capta el ataque sexista.
+\begin{slidebox}{3}{M\'as Ejemplos Reales: Cambiar Solo la Foto Invierte la Etiqueta}{01:45 -- 02:45 \textperiodcentered\ 1 min 00 s}
+  \cue{Par 1 izquierda, Par 2 derecha y cajas de probabilidad.} Aqu\'i ten\'eis otros dos pares reales de \texttt{dev} evaluados con nuestro modelo final. A la izquierda, con ``toda cocina necesita una sandwichera como esta'', leer solo el texto dispara un $62\,\%$ de riesgo. Al ver la sandwichera real cae al $46\,\%$ (\texttt{ALLOW}), mientras que con la mujer sube al $67\,\%$ al captar el ataque sexista. \pausa
 
-  A la derecha pasa lo mismo con ``me encanta mi olla de cocci\'on lenta'': con la olla real baja al $34\,\%$; al cambiar la foto por una persona con discapacidad, se dispara al $84\,\%$ y el sistema bloquea el ataque. Todo el proyecto gira en torno a que el modelo entienda esa interacci\'on... y sepa pedir ayuda cuando dude.
-  \trans{Antes de ver n\'umeros, conviene dejar claro qu\'e mide cada m\'etrica para no caer en trampas.}
+  A la derecha, con ``me encanta mi olla de cocci\'on lenta'', la olla real baja el riesgo de $0.43$ a $0.34$ (\texttt{ALLOW}); cambiar la foto por una persona con discapacidad lo dispara a $0.84$ (\texttt{BLOCK}). Todo el sistema busca aprender esa interacci\'on y pedir ayuda si duda.
+  \trans{Situemos primero este reto dentro del estado del arte.}
 \end{slidebox}
 
-\begin{slidebox}{4}{C\'omo Medimos el \'Exito (y por qu\'e falla $\tau = 0.5$)}{03:15 -- 04:30 \textperiodcentered\ 1 min 15 s}
-  \cue{Las 4 m\'etricas superiores y luego el bloque inferior.} Usamos cuatro m\'etricas muy intuitivas. \textbf{AUROC} mide c\'omo de bien ordena el modelo los memes de odio por encima de los inocuos, sin elegir ning\'un corte. \textbf{ECE} mide si las probabilidades son honestas: si dice $80\,\%$, deber\'ia acertar el $80\,\%$ de las veces. \textbf{AURC} resume cu\'anto cae el error conforme enviamos los casos m\'as dudosos a un humano.
+\begin{slidebox}{4}{Trabajos Previos y Motivaci\'on: De \emph{Hateful Memes} a \emph{Hate-CLIPper}}{02:45 -- 04:05 \textperiodcentered\ 1 min 20 s}
+  \cue{Columna izquierda: Kiela et al.\ 2020 y Hate-CLIPper 2022.} En la literatura destacan dos hitos. Primero, \textbf{Kiela et al.\ (NeurIPS 2020)} crearon \emph{Hateful Memes} con \emph{benign confounders} y probaron fusiones sobre extractores entrenados por separado ---una CNN de ImageNet y un Transformer de texto---. Al vivir en espacios desacoplados, esos modelos quedaron muy lejos del nivel humano.
 
-  Pero la m\'etrica m\'as delicada es la tasa de falsos positivos en \emph{confounders}. \cue{Bloque inferior (\texttt{concat} vs.\ \texttt{text\_only}).} Fijaos en esta trampa: si medimos en el umbral cl\'asico $\tau = 0.5$, un modelo multimodal sencillo como \texttt{concat} marcaba un $39.2\,\%$ de falsos positivos y parec\'ia peor que un modelo de solo texto (\texttt{text\_only}, $31\text{--}32\,\%$). ?`Por qu\'e? No porque el texto fuera listo, sino porque era muy pasivo y casi nunca disparaba alertas ($\text{F1} = 0.45$). En cuanto obligamos a todos los modelos a detectar el mismo $60\,\%$ de odio real ($\text{TPR}=0.60$), \textbf{\texttt{text\_only} se dispara al $57.4\,\%$ de errores}, dejando al descubierto su ceguera visual.
-  \trans{Esa no fue la \'unica trampa metodol\'ogica que nos encontramos al auditar el problema.}
-\end{slidebox}
+  Segundo, \textbf{\emph{Hate-CLIPper} (Kumar y Nandakumar, ACL 2022)} dio el salto al espacio contrastivo pre-alineado de \textbf{CLIP}, usando el producto de Hadamard ($\mathbf{v}\odot\mathbf{t}$) para modelar interacci\'on sin reentrenar modelos gigantes. \pausa
 
-\begin{slidebox}{5}{Tres Trampas Metodol\'ogicas que Desmontamos}{04:30 -- 05:30 \textperiodcentered\ 1 min 00 s}
-  \cue{Recorrer las tres columnas de izquierda a derecha.} Resumiendo, desmontamos tres vicios muy comunes en la literatura. Primero, abandonar el umbral fijo $\tau = 0.5$ en favor de sensibilidad igualada al $60\,\%$. Segundo, eliminar el \textbf{\emph{data leakage} en \texttt{dev}}: como \emph{Hateful Memes} no tiene etiquetas p\'ublicas en \texttt{test}, mucha gente elige la mejor \'epoca mirando \texttt{dev}, y nosotros comprobamos que eso infla artificialmente el AUROC en cuatro puntos. Por eso reservamos un $15\,\%$ interno de \texttt{train} para todas las decisiones y dejamos \texttt{dev} completamente ciego. Y tercero, nunca fiarse de una sola semilla ni de pruebas m\'ultiples sin correcci\'on estad\'istica.
-  \trans{Con estas reglas del juego claras, pasemos a ver la arquitectura del sistema.}
+  \cue{Tarjeta derecha con los tres vac\'ios.} Nosotros identificamos \textbf{tres vac\'ios claros}: primero, $\mathbf{v}\odot\mathbf{t}$ captura consonancia pero omite la \textbf{contradicci\'on expl\'icita} ($|\mathbf{v}-\mathbf{t}|$) clave ante iron\'ias; segundo, la evaluaci\'on cl\'asica arrastra fuga en \texttt{dev} y el sesgo del umbral $0.5$; y tercero, falta una auditor\'ia causal en inferencia frente a atajos sobreconfiados.
+  \trans{Veamos primero por qu\'e el umbral cl\'asico nos puede enga\~nar.}
 \end{slidebox}
 
 % ======================================================================
 % BLOQUE 2
 % ======================================================================
-\section*{\color{mNavy}Bloque 2 -- Arquitectura, \emph{Fusion Zoo} y Auditor\'ia Sin Fuga (\texttt{05:30 -- 10:15})}
+\section*{\color{mNavy}Bloque 2 -- M\'etricas Justas, Ingenier\'ia Local y \emph{Fusion Zoo} (\texttt{04:05 -- 08:55})}
 
-\begin{slidebox}{6}{Arquitectura del Pipeline e Ingenier\'ia Local}{05:30 -- 06:30 \textperiodcentered\ 1 min 00 s}
-  \cue{Diagrama superior de izquierda a derecha.} A nivel de ingenier\'ia quer\'iamos un sistema r\'apido, reproducible y ligero. Pre-extraemos las representaciones visuales y textuales en \texttt{fp16} y las leemos bajo demanda mediante \texttt{memmap}; as\'i entrenamos tres semillas de nuestros modelos CLIP usando menos de $0.04\,\text{GB}$ de VRAM.
+\begin{slidebox}{5}{C\'omo Medimos el \'Exito (y por qu\'e falla el umbral fijo $\tau = 0.5$)}{04:05 -- 05:15 \textperiodcentered\ 1 min 10 s}
+  \cue{Las cuatro m\'etricas superiores y luego el bloque inferior.} Medimos cuatro cosas muy concretas. \textbf{AUROC} eval\'ua c\'omo ordena el modelo odio frente a benigno sin fijar cortes. \textbf{ECE} mide si las probabilidades son honestas: si dice $80\,\%$, debe acertar el $80\,\%$ de las veces. \textbf{AURC} mide cu\'anto cae el error al derivar los casos sospechosos a un humano. Y \textbf{$\text{FPR}_{\text{conf}}$ a $\text{TPR}=0.60$} mide cu\'antos \emph{confounders} bloquea cada modelo obligando a todos a detectar el mismo $60\,\%$ de odio. \pausa
 
-  Despu\'es proyectamos imagen y texto a un espacio com\'un de $256$ dimensiones con \texttt{LayerNorm} y \texttt{GELU} para que ninguna modalidad domine por escala. Y un detalle importante en ResNet: en lugar de aplastar la imagen a un solo vector, conservamos su rejilla espacial $7\times 7$ con \texttt{CoordConv2d} para poder hacer atenci\'on cruzada espacial y mapas de explicabilidad Grad-CAM.
-  \trans{Sobre este pipeline construimos una escalera controlada de ocho arquitecturas.}
+  Mirad la trampa abajo: en $\tau = 0.5$, \texttt{concat} marcaba $39.2\,\%$ de falsos positivos y parec\'ia peor que \texttt{text\_only} ($31\text{--}32\,\%$). Pero a umbral $0.5$ el texto parece mejor solo porque casi no dispara ($\text{F1}=0.45$). Al igualar sensibilidad al $60\,\%$, \textbf{\texttt{text\_only} se dispara al $57.4\,\%$}, destapando su ceguera visual.
+  \trans{Esa fue una de las tres trampas metodol\'ogicas que corregimos.}
 \end{slidebox}
 
-\begin{slidebox}{7}{El \emph{Fusion Zoo} (8 Arquitecturas) y Vector de Interacci\'on}{06:30 -- 07:45 \textperiodcentered\ 1 min 15 s}
-  \cue{Familia 1 vs.\ Familia 2 a la izquierda, luego c\'odigo de la derecha.} Quer\'iamos responder una pregunta concreta: ?`el colapso al texto ocurre porque la fusi\'on es simple o porque ResNet y DistilBERT no hablan el mismo idioma sem\'antico? Por eso comparamos cinco modelos con \emph{backbones} desacoplados frente a tres modelos sobre \textbf{CLIP}, que ya alinea imagen y texto por entrenamiento contrastivo.
+\begin{slidebox}{6}{Tres Trampas Metodol\'ogicas que Desmontamos}{05:15 -- 06:15 \textperiodcentered\ 1 min 00 s}
+  \cue{Recorrer las tres columnas de izquierda a derecha.} Resumiendo, desmontamos tres vicios frecuentes. Primero, abandonar $\tau = 0.5$ ---que tambi\'en hac\'ia parecer bueno a \texttt{hadamard} con $\text{F1}=0.389$--- en favor de sensibilidad igualada al $60\,\%$, ECE y AURC.
 
-  \cue{L\'ineas finales del c\'odigo en \texttt{fusion\_zoo.py}.} Mirad c\'omo se construye nuestra arquitectura principal, \texttt{clip\_interaction}, en apenas cuatro l\'ineas reales de PyTorch: adem\'as de concatenar visi\'on y texto, a\~nadimos el producto de Hadamard ($\mathbf{v}\odot\mathbf{t}$), que captura cu\'ando foto y frase coinciden, y la diferencia absoluta ($|\mathbf{v}-\mathbf{t}|$), dise\~nada expresamente para capturar contradicciones e iron\'ias como las de los tractores o la sandwichera.
-  \trans{Veamos qu\'e pas\'o al enfrentar estas ocho arquitecturas.}
+  Segundo, eliminar el \textbf{\emph{leakage} en \texttt{dev}}: sin etiquetas p\'ublicas en \texttt{test}, elegir la \'epoca mirando \texttt{dev} inflaba la nota $4$ puntos ($0.7241$ frente a $0.6842$). Por eso dividimos \texttt{train} en \texttt{85/15} y decidimos \'epoca, calibraci\'on y regla v2 solo en \texttt{val\_15}. \pausa
+
+  Tercero, propagar siempre las $3$ semillas con Bootstrap conjunto y Holm-Bonferroni: en F1, variar solo memes daba $p=0.001$, pero al sumar semillas sub\'ia a $0.244$.
+  \trans{Con el protocolo limpio, pasemos a la ingenier\'ia en nuestra GPU local.}
 \end{slidebox}
 
-\begin{slidebox}{8}{Primer Hallazgo y Auditor\'ia Honesta (\texttt{dev} vs.\ \emph{Leak-Free})}{07:45 -- 09:00 \textperiodcentered\ 1 min 15 s}
-  \cue{Gr\'afica de barras a la izquierda.} Si mir\'ais las barras azules de AUROC a la izquierda, el veredicto es inmediato: las cinco arquitecturas basadas en ResNet y DistilBERT se estancan en el techo del texto, alrededor de $0.63$. Solo cuando entramos en el espacio CLIP a la derecha pegamos el salto real por encima de $0.71$. Y fijaos en la barra roja tan bajita de \texttt{hadamard}: es otro espejismo, porque su barra verde de F1 se hunde a $0.39$.
+\begin{slidebox}{7}{Ingenier\'ia Local: Congelaci\'on de \emph{Backbones}, \texttt{fp16} y \texttt{np.memmap}}{06:15 -- 07:35 \textperiodcentered\ 1 min 20 s}
+  \cue{Diagrama superior y luego el c\'odigo real a la derecha.} En visi\'on por computador tomamos una decisi\'on clave: \textbf{congelar completamente los \emph{backbones}} ---ResNet-50, DistilBERT y CLIP--- con \texttt{requires\_grad\_(False)} y \texttt{torch.no\_grad()}. ?`Por qu\'e no reentrenar todo CLIP? Primero, con solo $7\,225$ memes, descongelar millones de par\'ametros provoca \textbf{olvido catastr\'ofico} del alineamiento contrastivo y sobreajuste; segundo, extraer una sola vez en \texttt{fp16} permite ejecutar ablaciones rigurosas con $3$ semillas en segundos. \pausa
 
-  \cue{Tabla a la derecha.} Ahora bien, seamos totalmente honestos: al aplicar nuestro protocolo limpio sin mirar \texttt{dev}, el AUROC de \texttt{clip\_interaction} baja de $0.724$ a $0.684$ y empata con \texttt{clip\_concat}. Eso demuestra lo grave que era la fuga de datos. Lo importante es que la superioridad de CLIP sobre el texto sigue siendo totalmente real y estad\'isticamente significativa: casi $+6$ puntos de AUROC.
-  \trans{Una vez limpio el protocolo, ?`c\'omo reducimos la varianza y mejoramos la calibraci\'on?}
+  Para no saturar RAM con mapas de ResNet, \texttt{LazyMultimodalDataset} los compacta en disco y los lee bajo demanda v\'ia \texttt{np.memmap} con \texttt{AMP}, dejando el pico de CLIP bajo \textbf{$0.04\,\text{GB}$ de VRAM}. Adem\'as, en ResNet conservamos la \textbf{rejilla espacial $7\times 7$} con \texttt{CoordConv2d} (coordenadas $(x, y)$), preservando d\'onde est\'a cada objeto para atenci\'on cruzada espacial y mapas Grad-CAM.
+  \trans{Sobre esta ingenier\'ia construimos nuestra escalera de ocho arquitecturas.}
 \end{slidebox}
 
-\begin{slidebox}{9}{Regularizaci\'on Anti-Atajos y Calibraci\'on ($\text{ECE}$ y $\text{FPR}@60$)}{09:00 -- 10:15 \textperiodcentered\ 1 min 15 s}
-  \cue{Resumen superior y luego gr\'aficas izquierda y derecha.} Para obligar al modelo a mirar la foto sin sobreajustar, combinamos dos t\'ecnicas muy limpias: \textbf{\emph{Modality Dropout} al $35\,\%$} sobre el texto ---durante el entrenamiento le tapamos la frase un tercio de las veces para que no pueda vivir de atajos l\'exicos--- y \textbf{\emph{Label Smoothing} ($0.05$)} m\'as \emph{Temperature Scaling} ajustado en validaci\'on interna.
+\begin{slidebox}{8}{El \emph{Fusion Zoo} (8 Arquitecturas) y Vector de Interacci\'on}{07:35 -- 08:55 \textperiodcentered\ 1 min 20 s}
+  \cue{Familia 1 vs.\ Familia 2 izquierda y c\'odigo de \texttt{fusion\_zoo.py} derecha.} Enfrentamos ocho arquitecturas para responder una pregunta cient\'ifica concreta: ?`el colapso al texto viene de una fusi\'on simple o de usar espacios desacoplados? Comparamos cinco modelos con ResNet y DistilBERT ---incluyendo \texttt{hadamard} y \texttt{cross\_attn} sobre las $49$ regiones $7\times 7$--- frente a tres modelos sobre CLIP.
 
-  \cue{Curvas de fiabilidad a la izquierda.} En la gr\'afica de calibraci\'on, cuanto m\'as pegada est\'a la curva verde a la diagonal, m\'as honestas son sus probabilidades: nuestro candidato \texttt{F\_md0.35\_ls0.05} recorta el ECE de $0.107$ a $0.063$ y reduce $3.5\times$ la inestabilidad de F1 entre semillas. \cue{Barras de la derecha.} Y a la derecha se ve visualmente lo que coment\'abamos antes: en $\tau=0.5$ el texto parec\'ia peque\~no, pero al igualar el \emph{recall} al $60\,\%$, la barra gris se dispara y la verde consigue la menor tasa de falsos positivos ($35.9\,\%$).
-  \trans{Sin embargo, al mirar esas barras de error tan largas nos topamos con un cuello de botella del propio dataset.}
+  Proyectamos siempre imagen y texto a $d=256$ con \texttt{Linear + LayerNorm + GELU} para igualar escalas antes de operar. \pausa
+
+  \cue{Bloque \texttt{elif self.arch == "clip\_interaction"}.} En el c\'odigo veis nuestra extensi\'on de \emph{Hate-CLIPper}: adem\'as de $\mathbf{v}$ y $\mathbf{t}$, construimos el \textbf{producto de Hadamard} ($\mathbf{v}\odot\mathbf{t}$), que captura \textbf{consonancia sem\'antica} cuando foto y frase coinciden, y la \textbf{discrepancia absoluta} ($|\mathbf{v}-\mathbf{t}|$), dise\~nada para exponer \textbf{contradicci\'on e iron\'ia}, entrenado todo con cabezas auxiliares y \emph{Modality Dropout} textual.
+  \trans{Veamos qu\'e ocurri\'o al enfrentar ambas familias.}
 \end{slidebox}
 
 % ======================================================================
 % BLOQUE 3
 % ======================================================================
-\section*{\color{mNavy}Bloque 3 -- Contrafactuales Sint\'eticos y Rigor Estad\'istico (\texttt{10:15 -- 14:00})}
+\section*{\color{mNavy}Bloque 3 -- Auditor\'ia Sin Fuga, Contrafactuales y Estad\'istica (\texttt{08:55 -- 14:25})}
 
-\begin{slidebox}{10}{Cuello de Botella ($n=79$) y Contrafactuales Sint\'eticos Disjuntos}{10:15 -- 11:30 \textperiodcentered\ 1 min 15 s}
-  \cue{Bloques de la izquierda y c\'odigo de la derecha.} En \texttt{dev} solo hay \textbf{79 \emph{benign confounders} humanos}. Cada meme pesa un $1.26\,\%$, as\'i que los intervalos de confianza miden m\'as de $\pm 11$ puntos porcentuales. Para atacar esto a la vez en entrenamiento y en evaluaci\'on construimos dos conjuntos sint\'eticos \textbf{estrictamente disjuntos}, sin tocar jam\'as los 79 humanos.
+\begin{slidebox}{9}{Primer Hallazgo y Auditor\'ia Honesta (\texttt{dev} vs.\ \emph{Leak-Free})}{08:55 -- 10:05 \textperiodcentered\ 1 min 10 s}
+  \cue{Gr\'afica izquierda y luego tabla derecha.} La respuesta de la izquierda es rotunda: incluso con ResNet-50, rejilla $7\times 7$ con \texttt{CoordConv2d} y atenci\'on cruzada espacial (\texttt{cross\_attn}), las cinco fusiones desacopladas quedan atrapadas en el techo del texto ($\approx 0.63$). Con pocos miles de memes, una cabeza ligera no puede alinear desde cero ImageNet y lenguaje natural; solo el espacio pre-alineado de CLIP rompe ese techo por encima de $0.71$. \pausa
 
-  \cue{Bloques 1, 2 y 3 del c\'odigo en \texttt{generate\_synthetic\_confounders.py}.} En entrenamiento creamos $800$ pares benignos cruzando textos de odio solo de \texttt{train\_85} con fotos inocuas visualmente distintas ($\cos_{vv}<0.45$), bloqueando expl\'icitamente cualquier texto que aparezca en validaci\'on o en \texttt{dev} ---eliminamos los $103$ textos repetidos de f\'abrica---. Y en evaluaci\'on creamos un banco de estr\'es de $N=500$ \emph{confounders} usando exclusivamente \texttt{dev}, con aserciones autom\'aticas que impiden cualquier fuga.
-  \trans{Antes de ver las mejoras, dediquemos un minuto a explicar por qu\'e nuestra estad\'istica es tan estricta.}
+  Ahora bien, al pasar al protocolo limpio \texttt{85/15} sin mirar \texttt{dev}, mostramos el dato honesto: \texttt{clip\_interaction} baja de $0.7241$ a $0.6842$ y empata con \texttt{clip\_concat} ($0.6846$). Aun as\'i, la ventaja real de CLIP sobre solo texto se mantiene firme: casi $+6$ puntos de AUROC ($p_{\text{joint}} = 0.015$).
+  \trans{Con el protocolo limpio, veamos c\'omo estabilizamos y calibramos el modelo.}
 \end{slidebox}
 
-\begin{slidebox}{11}{Rigor Estad\'istico: Bootstrap Conjunto y Holm-Bonferroni}{11:30 -- 12:45 \textperiodcentered\ 1 min 15 s}
-  \cue{Columna izquierda primero, luego columna derecha.} Para que nadie pueda decirnos que un resultado sali\'o por suerte, aplicamos dos filtros exigentes. El primero es el \textbf{Bootstrap conjunto}: simulamos $2\,000$ escenarios distintos variando simult\'aneamente qu\'e memes entran en la evaluaci\'on y qu\'e semillas aleatorias de entrenamiento elegimos. Fijaos en lo \'util que es: en F1, variar solo memes daba $p=0.001$, pero al sumar el ruido de las tres semillas subi\'o a $0.244$; as\'i evitamos vender mejoras ilusorias.
+\begin{slidebox}{10}{Regularizaci\'on Anti-Atajos y Calibraci\'on ($\text{ECE}$ y $\text{FPR}@60$)}{10:05 -- 11:10 \textperiodcentered\ 1 min 05 s}
+  \cue{Franja superior, curvas de calibraci\'on izquierda y barras derecha.} En nuestras ablaciones controladas destacaron dos se\~nales ortogonales. Subir \textbf{\emph{Modality Dropout} textual al $35\,\%$} ---tapar la frase un tercio de las veces entrenando para obligar a mirar la foto--- eleva el F1 a $0.634$ y recorta \textbf{$3.5\times$ la varianza entre semillas}. A\~nadir \textbf{\emph{Label Smoothing} ($0.05$)} m\'as \emph{Temperature Scaling} en \texttt{val\_15} frena la sobreconfianza y baja el ECE de $0.1072$ a \textbf{$0.0634$}. \pausa
 
-  \cue{F\'ormula de la columna derecha.} El segundo filtro es \textbf{Holm-Bonferroni}. Si haces $14$ pruebas estad\'isticas seguidas con el t\'ipico list\'on de $0.05$, la probabilidad de que al menos una salga positiva por puro azar supera el $51\,\%$. Holm-Bonferroni sube el list\'on a cada contraste para controlar el error familiar por debajo del $5\,\%$. Todo lo que sobrevive a esto es evidencia s\'olida.
-  \trans{Veamos qu\'e sobrevive tras reentrenar con nuestros contrafactuales sint\'eticos.}
+  A la derecha se aprecia nuestra regla v2: a sensibilidad igualada ($\text{TPR}=0.60$), \texttt{text\_only} se dispara mientras nuestro candidato combinado \texttt{F\_md0.35\_ls0.05} logra el menor error en \emph{confounders} ($35.9\,\%$, $p_{\text{Holm}}=0.036$).
+  \trans{Sin embargo, esas barras de error tan largas se\~nalaban un cuello de botella en los datos.}
 \end{slidebox}
 
-\begin{slidebox}{12}{Resultados tras Enriquecimiento Sint\'etico ($n=79$ vs.\ $N=500$)}{12:45 -- 14:00 \textperiodcentered\ 1 min 15 s}
-  \cue{Tabla superior, luego panel izquierdo y panel derecho de la gr\'afica.} Reportamos siempre los dos bancos por separado. En el \textbf{benchmark humano oficial} de 79 casos no hay ninguna degradaci\'on: \texttt{clip\_interaction} incluso sube a $0.692$ de AUROC y ambos modelos CLIP recortan sus falsos positivos humanos hasta el $32.9\,\%$, venciendo al texto tras Holm-Bonferroni ($p_{\text{Holm}}=0.012$).
+\begin{slidebox}{11}{Cuello de Botella ($n=79$) y Contrafactuales Sint\'eticos Disjuntos}{11:10 -- 12:15 \textperiodcentered\ 1 min 05 s}
+  \cue{Bloques izquierdos y aserciones del c\'odigo derecho.} En \texttt{dev} solo hay \textbf{79 \emph{benign confounders} humanos}: cada caso pesa un $1.26\,\%$ y los intervalos de confianza superan $\pm 11$ puntos porcentuales. Para ganar potencia sin contaminar datos, creamos dos bancos sint\'eticos \textbf{totalmente disjuntos}. \pausa
 
-  \cue{Panel derecho de barras azules y rojas.} Y mirad el panel derecho de la gr\'afica: cada barra muestra la anchura del intervalo de confianza. Al pasar de $79$ a $500$ casos, esa incertidumbre se encoge casi a la mitad ---hasta $1.97\times$---. En ese banco ampliado, \texttt{text\_only} queda matem\'aticamente clavado en el azar ($\text{AUROC}=0.50$, $\text{FPR}=0.60$), mientras nuestros modelos CLIP caen al $41.1\,\%$ ($p_{\text{Holm}}=0.006$). Y con total honestidad cient\'ifica: entre variantes CLIP hay empate puntual en clasificaci\'on directa. ?`D\'onde se marca la gran diferencia? En el enrutamiento HITL.
-  \trans{Pasemos ahora al coraz\'on operativo del sistema: el Enrutador Diagn\'ostico.}
+  Para entrenar (\texttt{train\_synth}), generamos $800$ pares benignos cruzando textos de odio \emph{solo} de \texttt{train\_85} con fotos inocuas distintas ($\cos_{vv}<0.45$), bloqueando cualquier frase presente en \texttt{val\_15} o \texttt{dev} ---eliminando los \textbf{103 textos compartidos de f\'abrica}--- y mezclando mitad pares ortogonales y mitad plausibles. Para evaluar, creamos aparte $N=500$ \emph{confounders} exclusivos de \texttt{dev} (\texttt{dev\_synth\_stress}), manteniendo intactos los $79$ humanos bajo aserciones formales.
+  \trans{Veamos brevemente c\'omo validamos estas diferencias sin dejarnos llevar por el azar.}
+\end{slidebox}
+
+\begin{slidebox}{12}{Rigor Estad\'istico: Bootstrap Conjunto y Holm-Bonferroni}{12:15 -- 13:15 \textperiodcentered\ 1 min 00 s}
+  \cue{Columna izquierda y f\'ormula de la derecha.} Para no confundir suerte con mejora real aplicamos dos filtros. El \textbf{Bootstrap conjunto} ($B=2000$) remuestrea a la vez los memes evaluados y las $3$ semillas reescaladas sin sesgo. Ved su utilidad en F1: variar solo memes daba $p=0.001$, pero al sumar las semillas subi\'o a $0.244$, frenando un falso titular. \pausa
+
+  El segundo filtro es \textbf{Holm-Bonferroni}: lanzar $14$ pruebas seguidas con corte $0.05$ da m\'as de un $51\,\%$ de probabilidad de sacar alg\'un falso positivo por azar. Holm-Bonferroni endurece el list\'on prueba a prueba para mantener el error familiar por debajo del $5\,\%$.
+  \trans{Comprobemos qu\'e resultados superan este filtro tras el aumento contrafactual.}
+\end{slidebox}
+
+\begin{slidebox}{13}{Resultados tras Enriquecimiento Sint\'etico ($n=79$ vs.\ $N=500$)}{13:15 -- 14:25 \textperiodcentered\ 1 min 10 s}
+  \cue{Tabla superior y panel derecho de anchura de IC.} Reportamos siempre humanos y sint\'eticos por separado. En los \textbf{79 humanos oficiales} no hay degradaci\'on: \texttt{clip\_interaction} sube a $0.6924$ de AUROC y ambos CLIP bajan sus falsos positivos humanos hasta $32.9\,\%$, venciendo a \texttt{text\_only} tras Holm-Bonferroni ($p_{\text{Holm}}=0.012$). \pausa
+
+  A la derecha, pasar de $79$ a $500$ casos estrecha el ancho del IC 95\,\% hasta \textbf{$1.97\times$}. En ese banco ampliado, \texttt{text\_only} queda clavado en el azar ($0.50$ AUROC, $0.60$ FPR), mientras CLIP baja a $41.1\,\%$ ($p_{\text{Holm}}=0.006$). Y con honestidad: en clasificaci\'on directa entre variantes CLIP hay empate ($p_{\text{Holm}}=1.0$); la brecha real aparece al auditar el modelo en inferencia.
+  \trans{Pasemos ahora al coraz\'on de inferencia: nuestra auditor\'ia causal.}
 \end{slidebox}
 
 % ======================================================================
 % BLOQUE 4
 % ======================================================================
-\section*{\color{mNavy}Bloque 4 -- Enrutamiento HITL, Coste de Negocio, Trazas y Cierre (\texttt{14:00 -- 20:00})}
+\section*{\color{mNavy}Bloque 4 -- Auditor\'ia Causal en Inferencia (HITL), Coste y Cierre (\texttt{14:25 -- 20:00})}
 
-\begin{slidebox}{13}{Enrutamiento Selectivo Diagn\'ostico (\texttt{SelectiveSafetyRouter})}{14:00 -- 15:15 \textperiodcentered\ 1 min 15 s}
-  \cue{Bloques de la izquierda y luego rama \texttt{elif} del c\'odigo a la derecha.} Si un modelo no es perfecto, necesitamos saber cu\'ando escalar un meme a un moderador humano. Un enrutador cl\'asico solo pide ayuda cuando la probabilidad ronda el $50\,\%$. ?`Su tal\'on de Aquiles? Si un atajo textual dispara un $95\,\%$ de confianza ignorando la foto, el router cl\'asico bloquea sin dudar.
+\begin{slidebox}{14}{Enrutamiento Selectivo Diagn\'ostico (\texttt{SelectiveSafetyRouter})}{14:25 -- 15:40 \textperiodcentered\ 1 min 15 s}
+  \cue{Bloques izquierdos y l\'ineas de ablaci\'on visual en \texttt{selective\_router.py}.} Un enrutador cl\'asico solo pide ayuda cerca de $p \approx 0.5$. Su fallo cr\'itico es la ceguera ante atajos sobreconfiados: si una palabra gatillo dispara $p=0.95$ ignorando la foto, bloquea sin dudar.
 
-  Nuestro \textbf{\texttt{SelectiveSafetyRouter}} hace algo mucho m\'as inteligente en inferencia y sin calcular gradientes: pasa el meme real y despu\'es lo vuelve a pasar \textbf{poniendo la imagen a cero}. Si el modelo quiere bloquear pero la probabilidad apenas cambia al taparle la foto ($\Delta_{\text{vis}}$ peque\~no), sabemos que est\'a usando un atajo l\'exico y autom\'aticamente lo desviamos a revisi\'on humana, sum\'andole adem\'as la incertidumbre epist\'emica por MC-Dropout.
-  \trans{Veamos qu\'e ocurre cuando enfrentamos este enrutador al cl\'asico sobre las curvas riesgo-cobertura.}
+  Por eso dise\~namos \textbf{\texttt{SelectiveSafetyRouter}} como una \textbf{herramienta de auditor\'ia causal en inferencia}, sin gradientes ni reentrenamiento. Evaluamos el meme real y despu\'es \textbf{le tapamos la foto poniendo su vector visual a cero} ($\mathbf{v}\leftarrow\mathbf{0}$). La ca\'ida $\Delta_{\text{vis}} = |p(\mathbf{v},\mathbf{t}) - p(\mathbf{0},\mathbf{t})|$ mide causalmente si la foto sostiene la decisi\'on. \pausa
+
+  Si el modelo quiere bloquear ($p \ge 0.5$) pero tapar la foto apenas cambia la salida ($\Delta_{\text{vis}} < 0.12$), detectamos un atajo textual y lo derivamos a revisi\'on humana, sum\'andole la duda epist\'emica $\sigma^2_{\text{MC}}$ de cinco pasadas MC-Dropout.
+  \trans{Veamos qu\'e logra esta auditor\'ia causal sobre las curvas riesgo-cobertura.}
 \end{slidebox}
 
-\begin{slidebox}{14}{Evidencia HITL en Benchmark Humano ($n=79$): Curvas Ampliadas}{15:15 -- 16:30 \textperiodcentered\ 1 min 15 s}
-  \cue{Eje X de izquierda a derecha, l\'inea azul vs.\ l\'inea roja en ambos paneles.} Vamos a leer esta gr\'afica despacio porque es uno de los resultados m\'as claros del proyecto. En el eje horizontal, de izquierda a derecha, vamos pasando del $100\,\%$ de memes automatizados al $50\,\%$, derivando los m\'as sospechosos a revisi\'on humana. En el eje vertical tenemos el porcentaje de falsos positivos en \emph{benign confounders}.
+\begin{slidebox}{15}{Evidencia HITL en Benchmark Humano ($n=79$): Curvas Ampliadas}{15:40 -- 16:45 \textperiodcentered\ 1 min 05 s}
+  \cue{Eje X de izquierda a derecha, curva azul vs.\ curva roja.} Aqu\'i vemos el efecto directo de auditar $\Delta_{\text{vis}}$ sobre los $79$ humanos. En el eje horizontal bajamos del $100\,\%$ al $50\,\%$ de decisiones automatizadas, enviando a humanos los casos m\'as sospechosos; en el eje vertical medimos el FPR residual en \emph{confounders}.
 
-  Fijaos en la l\'inea azul del enrutador cl\'asico: es pr\'acticamente plana; aunque derivemos a un humano el $30\,\%$ del tr\'afico, sigue cometiendo los mismos errores en los memes enga\~nosos. En cambio, \textbf{la l\'inea roja de nuestro Enrutador Diagn\'ostico cae en picado} desde el principio: ahorra entre $10$ y $14.4$ puntos porcentuales al $70\,\%$ de automatizaci\'on y supera \textbf{8 de 8 contrastes tras Holm-Bonferroni}. Adem\'as, en una prueba de \emph{red teaming} tapando la imagen a 50 memes de odio, el router permiti\'o exactamente \textbf{cero de 50 bloqueos aut\'onomos}.
-  \trans{Y ?`qu\'e pasa cuando llevamos este mismo router al banco ampliado de 500 \emph{confounders}?}
+  La curva azul del router cl\'asico es casi plana: incluso derivando el $30\,\%$, no atrapa los atajos. En cambio, \textbf{la curva roja diagn\'ostica cae de inmediato}, ahorrando entre $10$ y $14.4$ puntos al $70\,\%$ de cobertura y ganando \textbf{8 de 8 contrastes tras Holm-Bonferroni} ($p_{\text{Holm}}=0.008$). \pausa
+
+  Como prueba causal definitiva, en \emph{red teaming} tapando la imagen a $50$ memes de odio ($\mathbf{v}=\mathbf{0}$), el router permiti\'o exactamente \textbf{cero de $50$ bloqueos aut\'onomos}.
+  \trans{Comprobemos ahora qu\'e ocurre sobre el banco ampliado de 500 casos.}
 \end{slidebox}
 
-\begin{slidebox}{15}{Evidencia HITL en Estr\'es Ampliado ($N=500$)}{16:30 -- 17:30 \textperiodcentered\ 1 min 00 s}
-  \cue{Ambos paneles ampliados y el resumen inferior derecho.} Aqu\'i aparece la gran ventaja de nuestra regularizaci\'on con \emph{Modality Dropout} y \emph{Label Smoothing}. Sobre $500$ \emph{confounders}, la l\'inea roja vuelve a situarse limpiamente por debajo de la azul en \textbf{los dos paneles a la vez}: a la izquierda baja el error global y a la derecha bajan los falsos positivos en \emph{confounders}. Y lo m\'as revelador: \textbf{\texttt{F\_md0.35\_ls0.05\_synth} es el \'unico modelo que supera los 4 de 4 contrastes HITL tras Holm-Bonferroni} porque su baja varianza entre semillas hace que la mejora sea estable.
-  \trans{Traduzcamos ahora estas curvas a una decisi\'on concreta de negocio: ?`cu\'anto tr\'afico automatizamos?}
+\begin{slidebox}{16}{Evidencia HITL en Estr\'es Ampliado ($N=500$)}{16:45 -- 17:40 \textperiodcentered\ 55 s}
+  \cue{Ambos paneles ampliados y resumen verde inferior derecho.} En el banco de estr\'es de $500$ \emph{confounders} emerge el valor cient\'ifico real de nuestra regularizaci\'on con \emph{Modality Dropout} ($0.35$) y \emph{Label Smoothing} ($0.05$).
+
+  La curva roja de la auditor\'ia diagn\'ostica cae claramente por debajo de la azul \textbf{en los dos paneles a la vez}: baja el error global ($\text{AURC}: 0.210 \rightarrow 0.199$) y baja el FPR en \emph{confounders} ($0.164 \rightarrow 0.146$). Y bajo Holm-Bonferroni, \textbf{\texttt{F\_md0.35\_ls0.05\_synth} es el \'unico modelo que vence los 4 de 4 contrastes} ($p_{\text{Holm}} \in [0.008, 0.042]$), porque su baja varianza entre semillas estabiliza la se\~nal $\Delta_{\text{vis}}$. \pausa
+  \trans{Traduzcamos brevemente estas curvas a un punto operativo pr\'actico.}
 \end{slidebox}
 
-\begin{slidebox}{16}{Punto Operativo de Negocio HITL ($\lambda = 20$)}{17:30 -- 18:30 \textperiodcentered\ 1 min 00 s}
-  \cue{Panel izquierdo ($\lambda=20$), zona gris y panel derecho (\emph{lift}).} En moderaci\'on real, bloquear injustamente a un usuario inocente cuesta mucho m\'as que pagar una revisi\'on manual ---por ejemplo $\lambda = 20$ veces m\'as---, y adem\'as tenemos un presupuesto m\'aximo del $30\,\%$ de revisi\'on humana, de ah\'i la zona gris excluida a la derecha.
-
-  Si mir\'ais el punto m\'as bajo de la curva roja a la izquierda, el \'optimo cae justo en el \textbf{85\,\% de automatizaci\'on y solo un 15\,\% de revisi\'on humana}. Con ese 15\,\% reducimos el coste total en un \textbf{25.8\,\%} de forma estad\'isticamente significativa, y en el panel derecho vemos que nuestra cola humana concentra \textbf{$2.5$ veces m\'as \emph{confounders}} que revisar al azar.
-  \trans{Para cerrar la parte t\'ecnica, veamos en acci\'on dos casos reales traza a traza.}
+\begin{slidebox}{17}{Punto Operativo de Negocio HITL ($\lambda = 20$)}{17:40 -- 18:20 \textperiodcentered\ 40 s}
+  \cue{Panel izquierdo ($\lambda=20$), m\'inimo en $85\,\%$ y \emph{lift} a la derecha.} En clave pr\'actica, esta gr\'afica traduce las curvas Riesgo--Cobertura a un punto de operaci\'on concreto. Si bloquear un \emph{confounder} cuesta $\lambda = 20$ veces una revisi\'on manual ---con tope del $30\,\%$ humano---, el \'optimo cae en \textbf{85\,\% autom\'atico y 15\,\% revisi\'on}. Eso ahorra un \textbf{$25.8\,\%$} de coste significativo y concentra \textbf{$2.5$ veces m\'as \emph{confounders}} en la cola que revisar al azar. \pausa
+  \trans{Cerremos la parte t\'ecnica viendo dos trazas reales en \texttt{dev}.}
 \end{slidebox}
 
-\begin{slidebox}{17}{Trazas Cualitativas Reales en \texttt{dev}: \texttt{ALLOW} / \texttt{FLAG} / \texttt{BLOCK}}{18:30 -- 19:15 \textperiodcentered\ 45 s}
-  \cue{Caso A a la izquierda y Caso B con las dos fotos a la derecha.} Aqu\'i cerramos el c\'irculo con dos ejemplos reales trazados por nuestro modelo final. A la izquierda, en el par de los tractores del inicio, el entrenamiento contrafactual ya logra absolver al tractor ($p=0.44$, \texttt{ALLOW}) y bloquear el meme de odio porque la foto aporta $+0.24$ de se\~nal visual.
+\begin{slidebox}{18}{Trazas Cualitativas Reales en \texttt{dev}: \texttt{ALLOW} / \texttt{FLAG} / \texttt{BLOCK}}{18:20 -- 19:15 \textperiodcentered\ 55 s}
+  \cue{Caso A izquierda y Caso B derecha.} Aqu\'i vemos nuestra defensa en profundidad sobre casos reales. En el \textbf{Caso A} (los tractores), el entrenamiento contrafactual ya absuelve el tractor inocente ($p=0.44$, \texttt{ALLOW}) y bloquea la esclavitud porque la foto aporta $+0.24$ de se\~nal.
 
-  Pero ?`qu\'e pasa cuando el modelo a\'un se equivoca? Mirad el Caso B a la derecha: dos fotos con la frase sobre ``c\'omo cocinar pavo en EE.UU.\ y en Ruman\'ia''. En el meme inocente de cocina, el texto enga\~na al modelo ($p=0.62$) y un router cl\'asico lo habr\'ia bloqueado. Pero nuestro \texttt{SelectiveSafetyRouter} ve que al tapar la foto la predicci\'on apenas cambia ($\Delta_{\text{vis}}=0.019 < 0.12$), dispara la alerta de atajo textual y \textbf{salva el contenido inocente}, mientras bloquea con seguridad el meme de odio real ($\Delta_{\text{vis}}=0.202$).
-  \trans{Con esto llegamos a las conclusiones y limitaciones del trabajo.}
+  Cuando el texto a\'un enga\~na al modelo ---\textbf{Caso B}, ``c\'omo cocinar pavo''---, en la foto inocente (\texttt{ID: 56124}) el modelo dispara $p=0.62$ y un router cl\'asico bloqueaba. Nuestra auditor\'ia causal ve que tapar la foto apenas mueve la salida ($\Delta_{\text{vis}}=0.019 < 0.12$), dispara \texttt{UNIMODAL\_TEXT\_SHORTCUT} y \textbf{salva el meme inocente}, mientras bloquea el odio real ($\Delta_{\text{vis}}=0.202$). \pausa
+  \trans{Terminemos con nuestras conclusiones y limitaciones.}
 \end{slidebox}
 
-\begin{slidebox}{18}{Conclusiones y Limitaciones}{19:15 -- 20:00 \textperiodcentered\ 45 s}
-  \cue{Las tres conclusiones a la izquierda y las limitaciones a la derecha.} Me gustar\'ia que os quedarais con tres conclusiones. Primero, que el rigor metodol\'ogico ---quitar el \emph{leakage}, igualar sensibilidad y propagar semillas con Holm-Bonferroni--- cambia radicalmente la historia frente a mirar una cifra inflada. Segundo, que enriquecer el entrenamiento con contrafactuales sint\'eticos disjuntos mejora el rendimiento humano sin degradaci\'on y duplica la potencia estad\'istica. Y tercero, que combinar regularizaci\'on anti-atajos con nuestro Enrutador Diagn\'ostico permite operar de forma segura al $85\,\%$ de automatizaci\'on con ahorro real y $0\,\%$ de fallos ante ablaci\'on visual.
+\begin{slidebox}{19}{Conclusiones y Limitaciones}{19:15 -- 20:00 \textperiodcentered\ 45 s}
+  \cue{Tres conclusiones izquierda y limitaciones derecha.} Tres conclusiones clave. Primera: el rigor metodol\'ogico ---sin fuga en \texttt{dev}, sensibilidad igualada y Holm-Bonferroni--- cambia radicalmente qu\'e resultados son reales. Segunda: el aumento contrafactual disjunto baja los falsos positivos humanos a $32.9\,\%$ sin degradar AUROC y encoge los IC casi a la mitad. Tercera: auditar causalmente $\Delta_{\text{vis}}$ en inferencia gana $8/8$ pruebas humanas, $4/4$ en $N=500$ y bloquea $0/50$ ataques sin imagen. \pausa
 
-  Dejamos tambi\'en expl\'icitas nuestras limitaciones ---trabajamos por recombinaci\'on en espacio de embeddings, existe un salto de distribuci\'on hacia \texttt{dev} y los pesos del router se fijaron a priori--- que abren l\'ineas muy claras de trabajo futuro con edici\'on generativa y modelos VLM eficientes. Muchas gracias por vuestra atenci\'on; quedo a vuestra disposici\'on para cualquier pregunta.
+  Dejamos expl\'icitas nuestras limitaciones ---recombinaci\'on en embeddings, salto hacia \texttt{dev} y pesos fijados a priori--- como hoja de ruta hacia edici\'on en p\'ixel y VLMs eficientes. Muchas gracias; quedo a vuestra disposici\'on para preguntas.
 \end{slidebox}
 
 % ======================================================================
@@ -250,27 +269,27 @@
 \end{tcolorbox}
 
 \begin{qabox}{1}{?`Por qu\'e \texttt{concat} ten\'ia un FPR tan alto ($0.3924$) en $\tau=0.5$ mientras \texttt{text\_only} parec\'ia mejor ($0.3249$ / $0.3122$)?}
-  Porque en el umbral fijo $\tau = 0.5$ cada modelo opera en un punto distinto de sensibilidad (\emph{recall}): \texttt{text\_only} era muy conservador y apenas predec\'ia odio ($\text{F1} = 0.4529$), as\'i que bloqueaba poco por pura inacci\'on. En cuanto fijamos el mismo \emph{recall} del $60\,\%$ para todos ($\text{TPR}=0.60$), \texttt{text\_only} se dispara hasta $0.5738$ de falsos positivos en \emph{confounders}, demostrando ser el peor modelo. Por eso descartamos $\tau = 0.5$ y adoptamos $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ como m\'etrica justa e invariante al umbral.
+  Porque a umbral fijo $\tau = 0.5$ cada modelo opera en un punto distinto de sensibilidad: \texttt{text\_only} era muy pasivo y casi nunca disparaba alertas ($\text{F1} = 0.4529$), as\'i que bloqueaba poco por pura inacci\'on. En cuanto obligamos a todos los modelos a detectar el mismo $60\,\%$ del odio ($\text{TPR}=0.60$), \texttt{text\_only} se dispara hasta $0.5738$ de falsos positivos en \emph{confounders}, demostrando ser el peor modelo. Por eso descartamos $\tau = 0.5$ y adoptamos $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ como m\'etrica justa e invariante al umbral.
 \end{qabox}
 
 \begin{qabox}{2}{?`Por qu\'e baj\'o el AUROC de \texttt{clip\_interaction} de $0.7241$ a $0.6842$ al cambiar el protocolo?}
-  Porque en el estudio exploratorio inicial eleg\'iamos la mejor \'epoca de entrenamiento mirando directamente el conjunto \texttt{dev}, lo que introduce un sesgo optimista por selecci\'on (\emph{data leakage} de unos $4$ puntos de AUROC). Al pasar al protocolo estricto \texttt{85/15} dentro de \texttt{train}, donde la \'epoca, la calibraci\'on $T$ y la selecci\'on se deciden exclusivamente en \texttt{val\_15}, reportamos la capacidad de generalizaci\'on real sin inflar. Aun con esa correcci\'on honesta, CLIP mantiene una ventaja real y significativa de $+0.0593$ sobre el texto ($p_{\text{datos}}=0.009$, $p_{\text{joint}}=0.015$).
+  Porque en el barrido exploratorio inicial eleg\'iamos en qu\'e \'epoca parar mirando directamente \texttt{dev}, lo que inflaba la nota unos $4$ puntos por sobreajuste de selecci\'on (\emph{data leakage}). Al pasar al protocolo limpio \texttt{85/15} dentro de \texttt{train}, donde \'epoca, temperatura $T$ y selecci\'on se deciden solo en \texttt{val\_15}, reportamos la generalizaci\'on real sin maquillar. Aun con esa correcci\'on honesta, CLIP conserva una superioridad clara y significativa de $+0.0593$ sobre el texto ($p_{\text{datos}}=0.009$, $p_{\text{joint}}=0.015$).
 \end{qabox}
 
-\begin{qabox}{3}{?`Qu\'e hace exactamente el producto de Hadamard ($\mathbf{v}\odot\mathbf{t}$) junto con la discrepancia $|\mathbf{v}-\mathbf{t}|$?}
-  Tras proyectar imagen y texto al mismo espacio latente de $256$ dimensiones con \texttt{LayerNorm + GELU}, la concatenaci\'on simple obliga a la MLP posterior a descubrir interacciones no lineales desde cero. El producto elemento a elemento $\mathbf{v}\odot\mathbf{t}$ captura expl\'icitamente la \textbf{consonancia sem\'antica} entre ambas modalidades, mientras que $|\mathbf{v}-\mathbf{t}|$ codifica directamente la \textbf{discrepancia o iron\'ia visual-textual}. Esa geometr\'ia explica por qu\'e al enriquecer con contrafactuales \texttt{clip\_interaction} eleva su dependencia visual $\Delta_{\text{vis}}$ hasta $0.233$ y alcanza el mejor AUROC humano ($0.6924$).
+\begin{qabox}{3}{?`Por qu\'e congelasteis los \emph{backbones} y qu\'e aporta $|\mathbf{v}-\mathbf{t}|$ junto a Hadamard ($\mathbf{v}\odot\mathbf{t}$)?}
+  Descongelar todo CLIP sobre solo $7\,225$ memes suele causar olvido catastr\'ofico del alineamiento contrastivo y dispara el coste de GPU; congelarlos en \texttt{fp16} + \texttt{np.memmap} mantiene el pico bajo $0.04\,\text{GB}$ y nos permiti\'o auditar $8$ arquitecturas con $3$ semillas completas. Sobre ese espacio proyectado a $d=256$ con \texttt{LayerNorm + GELU}, el producto de Hadamard ($\mathbf{v}\odot\mathbf{t}$) captura \textbf{consonancia sem\'antica} y la diferencia absoluta ($|\mathbf{v}-\mathbf{t}|$) expone directamente la \textbf{contradicci\'on o iron\'ia} visual-textual. Esa geometr\'ia permite que tras el aumento contrafactual \texttt{clip\_interaction} eleve su $\Delta_{\text{vis}}$ a $0.233$ y logre el mejor AUROC humano ($0.6924$).
 \end{qabox}
 
-\begin{qabox}{4}{?`C\'omo funciona el Enrutador Diagn\'ostico (\texttt{SelectiveSafetyRouter}) sin reentrenar ni usar gradientes?}
-  Durante la inferencia ejecuta dos sondas ligeras sobre el mismo modelo ya entrenado: primero calcula la varianza epist\'emica $\sigma^2_{\text{MC}}$ haciendo $K=5$ pasadas con \emph{Dropout} activo, y segundo realiza una pasada contrafactual poniendo a cero el tensor visual para medir cu\'anto cae la probabilidad ($\Delta_{\text{vis}} = |p(\mathbf{v},\mathbf{t}) - p(\mathbf{0},\mathbf{t})|$). Si el modelo quiere bloquear ($p \ge 0.5$) pero ocultar la imagen apenas altera su decisi\'on ($\Delta_{\text{vis}} < 0.12$), sabemos que est\'a dependiendo de un atajo l\'exico y desviamos el caso a revisi\'on humana. Al usar solo pasadas \emph{forward} sobre embeddings de $256$ dimensiones, a\~nade un coste de c\'omputo despreciable y logra $0/50$ bloqueos aut\'onomos sin foto.
+\begin{qabox}{4}{?`C\'omo audita causalmente \texttt{SelectiveSafetyRouter} en inferencia sin reentrenar ni usar gradientes?}
+  Sobre el mismo modelo ya entrenado ejecuta dos comprobaciones ligeras: mide la varianza epist\'emica $\sigma^2_{\text{MC}}$ con $K=5$ pasadas MC-Dropout y realiza una segunda pasada tapando la imagen ($\mathbf{v}\leftarrow\mathbf{0}$) para medir cu\'anto cambia la probabilidad ($\Delta_{\text{vis}} = |p(\mathbf{v},\mathbf{t}) - p(\mathbf{0},\mathbf{t})|$). Si el modelo quiere bloquear ($p \ge 0.5$) pero quitar la foto apenas altera su decisi\'on ($\Delta_{\text{vis}} < 0.12$), detecta un atajo l\'exico y deriva el caso a revisi\'on humana. Al operar solo sobre vectores de $256$ dimensiones, tiene coste despreciable y logra $0/50$ bloqueos aut\'onomos sin foto.
 \end{qabox}
 
-\begin{qabox}{5}{?`Por qu\'e se a\~nadieron contrafactuales sint\'eticos y c\'omo asegur\'ais que no hay fuga ni degradaci\'on?}
-  En el conjunto oficial \texttt{dev} solo existen $n=79$ \emph{benign confounders} humanos, lo que genera intervalos de confianza de $\pm 11\text{--}13$ puntos porcentuales con baja potencia estad\'istica. Para aislar completamente las particiones, los $800$ pares de entrenamiento (\texttt{train\_synth}) salen \'unicamente de \texttt{train\_85} excluyendo los $103$ textos compartidos con \texttt{dev} y cualquier texto de \texttt{val\_15}, mientras que los $500$ de estr\'es (\texttt{dev\_synth\_stress}) salen solo de \texttt{dev} y se reportan siempre por separado de los $79$ humanos. El resultado confirma cero degradaci\'on en humanos (\texttt{FPR@60} baja a $0.3291$, $p_{\text{Holm}}=0.012$) y un estrechamiento del IC 95\,\% de hasta $1.97\times$.
+\begin{qabox}{5}{?`Por qu\'e a\~nadisteis contrafactuales sint\'eticos y c\'omo asegur\'ais cero fuga y cero degradaci\'on?}
+  En \texttt{dev} solo existen $n=79$ \emph{benign confounders} humanos, lo que produce intervalos de confianza de $\pm 11\text{--}13$ puntos porcentuales con baja potencia estad\'istica. Para garantizar aislamiento total, los $800$ pares de entrenamiento (\texttt{train\_synth}) salen \'unicamente de \texttt{train\_85} excluyendo cualquier texto de \texttt{val\_15} y los $103$ textos compartidos con \texttt{dev}, mientras los $500$ de estr\'es (\texttt{dev\_synth\_stress}) salen solo de \texttt{dev} y se reportan siempre aparte de los $79$ humanos. Esto mejora el rendimiento humano sin degradar AUROC (\texttt{FPR@60} baja a $0.3291$, $p_{\text{Holm}}=0.012$) y encoge el IC 95\,\% hasta $1.97\times$.
 \end{qabox}
 
-\begin{qabox}{6}{?`Por qu\'e usar Bootstrap conjunto + Holm-Bonferroni en vez de un test simple o un intervalo est\'andar?}
-  Un intervalo o bootstrap solo sobre los datos subestima la incertidumbre porque ignora la variabilidad de inicializar y entrenar redes neuronales con distintas semillas ---por ejemplo, en F1 nos habr\'ia dado un falso positivo con $p_{\text{datos}}=0.001$ que desaparece al propagar las $3$ semillas ($p_{\text{joint}}=0.244$)---. Adem\'as, al evaluar m\'ultiples m\'etricas y modelos en paralelo ($M=6$ a $14$ contrastes), sin correcci\'on por multiplicidad la probabilidad de hallar un falso positivo por azar superar\'ia el $50\,\%$. El ajuste \emph{step-down} de Holm-Bonferroni garantiza que todos los resultados declarados significativos ---como los $8/8$ contrastes HITL humanos y $4/4$ en $N=500$--- controlan la tasa de error familiar por debajo del $5\,\%$.
+\begin{qabox}{6}{?`Por qu\'e Bootstrap conjunto + Holm-Bonferroni en vez de media $\pm$ desviaci\'on o un test simple?}
+  Un bootstrap solo sobre datos ignora que inicializar y entrenar una red con otra semilla cambia el resultado: en F1 habr\'ia dado un falso positivo con $p_{\text{datos}}=0.001$ que desaparece al propagar las $3$ semillas ($p_{\text{joint}}=0.244$). Adem\'as, al lanzar $14$ pruebas en paralelo sin corregir multiplicidad, la probabilidad de hallar al menos un falso positivo por azar supera el $51\,\%$. Holm-Bonferroni endurece el list\'on prueba a prueba y garantiza que nuestros resultados declarados significativos ---$8/8$ contrastes HITL humanos y $4/4$ en $N=500$--- controlan el error familiar por debajo del $5\,\%$.
 \end{qabox}
 
 \end{document}

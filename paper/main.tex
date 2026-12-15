@@ -9,6 +9,7 @@
 \usepackage{cite}
 \usepackage{microtype}
 \usepackage{stfloats}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 
 \renewcommand{\dbltopfraction}{0.88}
@@ -35,99 +36,105 @@ Correo electr\'onico: \texttt{miguel.morera@alumnos.upm.es}}
 \maketitle
 
 \begin{abstract}
-Los clasificadores multimodales de discurso de odio suelen incurrir en aprendizaje de atajos unimodales (\emph{unimodal shortcut learning}), colapsando hacia correlaciones l\'exicas espurias y disparando falsos positivos ante \emph{benign confounders} (memes benignos cuyo texto aislado parece t\'oxico, pero queda neutralizado por la imagen). En este trabajo auditamos ocho arquitecturas ligeras sobre \emph{Hateful Memes}, proponemos un esquema de \textbf{enriquecimiento contrafactual sint\'etico sin fuga de datos} y formulamos un \textbf{Enrutamiento Selectivo Diagn\'ostico} para moderaci\'on \emph{Human-in-the-Loop} (HITL). En primer lugar, cuantificamos el sesgo optimista de elegir la \'epoca sobre \texttt{dev} en \texttt{clip\_interaction} ($\text{AUROC}: 0.7241 \rightarrow 0.6842$) e introducimos una regla de selecci\'on invariante al umbral basada en validaci\'on interna ($85/15$) y en la tasa de falsos positivos a sensibilidad igualada ($\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$). En segundo lugar, demostramos mediante Bootstrap jer\'arquico conjunto sobre datos y semillas ($B=2000$, $S=3$) con correcci\'on \emph{step-down} de Holm-Bonferroni ($\text{FWER} < 0.05$) que reentrenar con $800$ pares contrafactuales sint\'eticos disjuntos mejora sin degradaci\'on el benchmark humano oficial ($n=79$ \emph{confounders}: $\text{AUROC}$ de \texttt{clip\_interaction} $0.6842 \rightarrow 0.6924$ y $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ $0.4093 \rightarrow 0.3333$; \texttt{F\_md0.35\_ls0.05} alcanza $0.3291$, $p_{\text{Holm}} = 0.0120$ frente a \texttt{text\_only}) y estrecha hasta $1.97\times$ la anchura del IC $95\,\%$ sobre un banco de estr\'es contrafactual ampliado ($N = 500$ \emph{confounders} exclusivos de \texttt{dev}, $p_{\text{Holm}} = 0.0060$ frente al techo estructural textual $\text{AUROC}=0.5000$, $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}=0.6000$). Por \'ultimo, nuestro enrutador diagn\'ostico ($\sigma^2_{\text{MC}} + \Delta_{\text{vis}}$) supera al enrutamiento cl\'asico en $8/8$ contrastes en el benchmark humano oficial ($p_{\text{Holm}} \in [0.0080, 0.0420]$) y en $4/4$ contrastes en el banco ampliado ($N=500$) bajo \texttt{F\_md0.35\_ls0.05\_synth} ($p_{\text{Holm}} \in [0.0080, 0.0420]$), automatizando el $75\,\%$--$85\,\%$ del tr\'afico con ahorro neto de coste significativo ($\lambda=20$).
+Los clasificadores multimodales de discurso de odio suelen tomar el atajo f\'acil: memorizan palabras sensibles del texto e ignoran la imagen. Como consecuencia, bloquean por error muchos \emph{benign confounders} (memes inocentes cuyo texto aislado parece t\'oxico, pero queda neutralizado por la foto). En este trabajo auditamos ocho arquitecturas ligeras sobre \emph{Hateful Memes}, proponemos un aumento con pares contrafactuales sint\'eticos sin fuga de datos y dise\~namos un \textbf{Enrutamiento Selectivo Diagn\'ostico} para moderaci\'on \emph{Human-in-the-Loop} (HITL, decisi\'on asistida por humanos). Primero, medimos cu\'anto inflaba los resultados hacer trampa involuntaria al elegir en qu\'e \'epoca parar mirando \texttt{dev} en \texttt{clip\_interaction} ($\text{AUROC}: 0.7241 \rightarrow 0.6842$), e introducimos una selecci\'on limpia en validaci\'on interna ($85/15$) usando la tasa de falsos positivos a sensibilidad igualada ($\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$). Segundo, mediante Bootstrap conjunto sobre datos y semillas ($B = 2000$, $S = 3$) con correcci\'on de Holm-Bonferroni (un filtro que endurece el list\'on prueba a prueba para no celebrar falsos positivos por puro azar, $\text{FWER} < 0.05$), probamos que entrenar con $800$ pares contrafactuales sint\'eticos disjuntos mejora sin degradaci\'on el benchmark humano oficial ($n = 79$ \emph{confounders}: $\text{AUROC}$ de \texttt{clip\_interaction} $0.6842 \rightarrow 0.6924$ y $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ $0.4093 \rightarrow 0.3333$; \texttt{F\_md0.35\_ls0.05} logra $0.3291$, $p_{\text{Holm}} = 0.0120$ frente a \texttt{text\_only}). Sobre un banco ampliado de $N = 500$ \emph{confounders} exclusivos de \texttt{dev}, los intervalos de confianza al $95\,\%$ se estrechan hasta $1.97\times$ ($p_{\text{Holm}} = 0.0060$ frente al techo textual $\text{AUROC} = 0.5000$, $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60} = 0.6000$). Por \'ultimo, nuestro enrutador diagn\'ostico ($\sigma^2_{\text{MC}} + \Delta_{\text{vis}}$) vence al enrutamiento cl\'asico en $8/8$ contrastes humanos ($p_{\text{Holm}} \in [0.0080, 0.0420]$) y en $4/4$ contrastes en $N = 500$ bajo \texttt{F\_md0.35\_ls0.05\_synth}, automatizando el $75\,\%$--$85\,\%$ del tr\'afico con ahorro neto significativo ($\lambda = 20$).
 \end{abstract}
 
 \begin{IEEEkeywords}
-Aprendizaje multimodal, aprendizaje de atajos, contrafactuales sint\'eticos, clasificaci\'on selectiva, \emph{Human-in-the-Loop}, CLIP, validaci\'on estad\'istica.
+Aprendizaje multimodal, atajos unimodales, contrafactuales sint\'eticos, clasificaci\'on selectiva, \emph{Human-in-the-Loop}, CLIP, validaci\'on estad\'istica.
 \end{IEEEkeywords}
 
 \section{Introducci\'on y Problem\'atica}
-La moderaci\'on autom\'atica de memes constituye un problema esencialmente composicional: la intenci\'on da\~nina rara vez reside aislada en la imagen o en el texto, sino en la interacci\'on pragm\'atica entre ambas modalidades~\cite{kiela2020hateful}. Las redes neuronales entrenadas por minimizaci\'on del riesgo emp\'irico tienden, sin embargo, a explotar correlaciones espurias de menor complejidad (\emph{shortcut learning}~\cite{geirhos2020shortcut}). En detecci\'on de discurso de odio multimodal, este fen\'omeno produce \emph{colapso unimodal hacia el texto}: el modelo memoriza palabras sensibles del texto e ignora el contexto visual, generando falsos positivos sistem\'aticos sobre \emph{benign confounders} (pares m\'inimos contrafactuales donde una imagen inocua neutraliza una frase potencialmente hostil, Fig.~\ref{fig:confounder_example}).
+Moderar memes de forma autom\'atica exige entender imagen y texto juntos. El mensaje da\~nino casi nunca est\'a solo en la frase ni solo en la fotograf\'ia, sino en el cruce entre ambos~\cite{kiela2020hateful}. Sin embargo, con el entrenamiento est\'andar, las redes neuronales tienden a tomar el atajo f\'acil (\emph{shortcut learning}~\cite{geirhos2020shortcut}): memorizan palabras del texto e ignoran la imagen.
+
+Este fallo provoca censura injusta sobre los llamados \emph{benign confounders} (memes inofensivos que comparten la misma frase que un meme de odio, pero cuya foto cambia por completo el sentido). La Fig.~\ref{fig:confounder_example} muestra un ejemplo real: exactamente el mismo texto resulta inocuo sobre un tractor antiguo y ofensivo sobre una escena de esclavitud.
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\linewidth]{figures/confounder_example.pdf}
-    \caption{Ejemplo de par m\'inimo contrafactual en \emph{Hateful Memes} (\texttt{dev}). Ambas muestras comparten exactamente la misma cadena textual, pero la imagen decide si el meme es un \emph{benign confounder} inocuo (izquierda, \texttt{ID: 75918}, $y=0$) o discurso de odio (derecha, \texttt{ID: 2783}, $y=1$).}
+    \caption{Par m\'inimo real en \emph{Hateful Memes} (\texttt{dev}). Ambas im\'agenes comparten la misma frase; solo la foto decide si el meme es un \emph{benign confounder} inocuo (izquierda, \texttt{ID: 75918}, $y=0$) o discurso de odio (derecha, \texttt{ID: 2783}, $y=1$).}
     \label{fig:confounder_example}
 \end{figure}
 
-Frente a esta problem\'atica, y priorizando arquitecturas reproducibles sobre una GPU local de consumo (NVIDIA RTX 5060 Ti de $16\,\text{GB}$ de VRAM), nuestras cuatro contribuciones principales son:
+Para atacar este problema de forma reproducible en una sola GPU de consumo (NVIDIA RTX 5060 Ti de $16\,\text{GB}$ de VRAM), presentamos cuatro contribuciones:
 \begin{itemize}
-    \item \textbf{Auditor\'ia arquitect\'onica y correcci\'on de protocolo:} Contrastamos \emph{backbones} desacoplados (ResNet-50 + DistilBERT) frente al espacio contrastivo alineado CLIP~\cite{radford2021learning,kumar2022hateclipper} en ocho fusiones, cuantificando el sesgo de selecci\'on en \texttt{dev} ($0.7241 \rightarrow 0.6842$) y sustituyendo la selecci\'on dependiente de umbral (v1) por una regla invariante al punto de operaci\'on (v2).
-    \item \textbf{Enriquecimiento contrafactual sint\'etico sin fuga:} Construimos $800$ pares contrafactuales benignos exclusivos de entrenamiento (\texttt{train\_synth}, cero solapamiento textual con validaci\'on o \texttt{dev}) y un banco de estr\'es disjunto de $N = 500$ \emph{benign confounders} sint\'eticos de \texttt{dev} (\texttt{dev\_synth\_stress}), reportando siempre por separado la evaluaci\'on humana oficial ($n=79$) y la sint\'etica ampliada ($N=500$).
-    \item \textbf{Enrutamiento Selectivo Diagn\'ostico para HITL:} Integramos incertidumbre epist\'emica por MC-Dropout~\cite{gal2016dropout} y sensibilidad contrafactual visual ($\Delta_{\text{vis}}$) en inferencia dentro de un marco de clasificaci\'on selectiva~\cite{geifman2017selective} con coste operativo $\lambda$.
-    \item \textbf{Validaci\'on mediante Bootstrap conjunto y Holm-Bonferroni:} Propagamos incertidumbre de datos y de $S=3$ semillas ($B=2000$) con ajuste \emph{step-down} de Holm-Bonferroni~\cite{holm1979simple}, documentando con transparencia tanto los logros significativos ($8/8$ contrastes HITL humanos y $4/4$ en $N=500$) como los empates entre variantes CLIP.
+    \item \textbf{Auditor\'ia de arquitecturas y protocolo limpio:} Comparamos modelos desacoplados (ResNet-50 + DistilBERT) frente a CLIP~\cite{radford2021learning,kumar2022hateclipper} (modelo que alinea imagen y texto en un mismo espacio) en ocho fusiones. Medimos cu\'anto inflaba los resultados elegir la \'epoca mirando \texttt{dev} ($0.7241 \rightarrow 0.6842$) y pasamos a una selecci\'on sin fuga (regla v2) que no depende del umbral de corte.
+    \item \textbf{Contrafactuales sint\'eticos sin fuga:} Creamos $800$ pares benignos solo para entrenar (\texttt{train\_synth}, sin repetir textos de validaci\'on ni de \texttt{dev}) y un banco de prueba aparte con $N = 500$ \emph{benign confounders} sint\'eticos de \texttt{dev} (\texttt{dev\_synth\_stress}). Reportamos siempre por separado el conjunto humano oficial ($n = 79$) y el banco ampliado ($N = 500$).
+    \item \textbf{Enrutamiento Selectivo Diagn\'ostico para HITL:} En inferencia combinamos MC-Dropout~\cite{gal2016dropout} (repetir pasadas con neuronas apagadas al azar para medir dudas del modelo) con una prueba simple: le tapamos la imagen al modelo para comprobar si depende de la foto o solo del texto ($\Delta_{\text{vis}}$), integr\'andolo en un esquema selectivo~\cite{geifman2017selective} con coste operativo $\lambda$.
+    \item \textbf{Validaci\'on estad\'istica exigente:} Usamos Bootstrap conjunto sobre datos y $S = 3$ semillas ($B = 2000$) junto con Holm-Bonferroni~\cite{holm1979simple}, un filtro que endurece el list\'on prueba a prueba para no celebrar falsos positivos por azar. Documentamos tanto las mejoras s\'olidas ($8/8$ pruebas HITL humanas y $4/4$ en $N = 500$) como los empates honestos entre variantes CLIP.
 \end{itemize}
 
 \section{Trabajos Previos y Motivaci\'on}
 
 \subsection{Estado del Arte: De \emph{Hateful Memes} a \emph{Hate-CLIPper}}
-El desaf\'io \emph{Hateful Memes} (Kiela et al., NeurIPS 2020~\cite{kiela2020hateful}) introdujo el benchmark de referencia para evaluar razonamiento multimodal mediante la inclusi\'on deliberada de \emph{benign confounders}. Su estudio evalu\'o modelos unimodales y fusiones tempranas y tard\'ias sobre extractores desacoplados (redes convolucionales para visi\'on y codificadores Transformer independientes para texto), revelando una brecha sustancial frente al criterio humano debido a la dificultad de alinear desde cero dos espacios latentes heterog\'eneos.
+El desaf\'io \emph{Hateful Memes} (Kiela et al., NeurIPS 2020~\cite{kiela2020hateful}) cre\'o el banco de pruebas de referencia al a\~nadir \emph{benign confounders} a prop\'osito. Sus experimentos probaron fusiones cl\'asicas sobre extractores entrenados por separado (una CNN para la foto y un Transformer independiente para el texto). Al no hablar el mismo idioma sem\'antico, esos modelos quedaron muy lejos del nivel humano.
 
-Posteriormente, \emph{Hate-CLIPper} (Kumar y Nandakumar, ACL 2022~\cite{kumar2022hateclipper}) demostr\'o que sustituir extractores desacoplados por las representaciones contrastivas pre-alineadas de CLIP~\cite{radford2021learning}, seguidas de proyecciones lineales al espacio com\'un y una interacci\'on bilineal mediante el producto de Hadamard ($\mathbf{v} \odot \mathbf{t}$), mejora sustancialmente la clasificaci\'on sin requerir costosos modelos visi\'on-lenguaje de extremo a extremo. En paralelo, las l\'ineas de clasificaci\'on selectiva~\cite{geifman2017selective}, incertidumbre bayesiana aproximada v\'ia MC-Dropout~\cite{gal2016dropout} y calibraci\'on post-hoc mediante \emph{Temperature Scaling}~\cite{guo2017calibration} han proporcionado herramientas formales para abstenerse ante muestras inciertas, aunque su despliegue frente a atajos unimodales sigue siendo limitado.
+Despu\'es, \emph{Hate-CLIPper} (Kumar y Nandakumar, ACL 2022~\cite{kumar2022hateclipper}) dio un salto claro al usar CLIP~\cite{radford2021learning}. En lugar de entrenar enormes modelos visi\'on-lenguaje desde cero, proyect\'o ambos vectores a un espacio com\'un y los combin\'o con el producto de Hadamard ($\mathbf{v} \odot \mathbf{t}$, multiplicaci\'on coordenada a coordenada). En paralelo, la clasificaci\'on selectiva~\cite{geifman2017selective}, MC-Dropout~\cite{gal2016dropout} y \emph{Temperature Scaling}~\cite{guo2017calibration} (ajuste de confianza tras entrenar) permiten pedir ayuda humana ante dudas, pero apenas se han evaluado frente a atajos textuales.
 
-\subsection{Motivaci\'on y Vac\'io de la Literatura}
-A partir de este estado del arte identificamos cuatro vac\'ios concretos que motivan nuestras modificaciones de arquitectura, entrenamiento, evaluaci\'on e inferencia:
+\subsection{Motivaci\'on: Cuatro Vac\'ios por Resolver}
+Al revisar estos trabajos detectamos cuatro huecos concretos que gu\'ian todas nuestras decisiones:
 \begin{enumerate}
-    \item \textbf{Insuficiencia del producto de Hadamard ante la contradicci\'on:} Aunque $\mathbf{v} \odot \mathbf{t}$ en \emph{Hate-CLIPper} captura la \emph{consonancia} sem\'antica entre imagen y texto, no explicita la \emph{discrepancia o iron\'ia visual-textual} ($|\mathbf{v} - \mathbf{t}|$) que caracteriza a los \emph{benign confounders}.
-    \item \textbf{Fuga de selecci\'on en \texttt{dev} y sesgo del umbral fijo $\tau = 0.5$:} Al carecer \emph{Hateful Memes} de etiquetas p\'ublicas en \texttt{test}, seleccionar \'epoca o hiperpar\'ametros maximizando $\text{AUROC}$ sobre \texttt{dev} infla artificialmente los resultados. Asimismo, $\text{FPR}_{\text{conf}}(\tau = 0.5)$ premia clasificadores pasivos de baja sensibilidad, exigiendo m\'etricas invariantes al umbral ($\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$, $\text{ECE}$ y $\text{AURC}$).
-    \item \textbf{Baja potencia estad\'istica ($n=79$) y omisi\'on de semillas:} El subconjunto oficial dispone de solo $79$ \emph{benign confounders} humanos (intervalos de confianza de $\pm 11\text{--}13$ puntos porcentuales), y omitir la varianza entre semillas o la correcci\'on por pruebas m\'ultiples (FWER) induce conclusiones espurias.
-    \item \textbf{Ceguera del enrutamiento cl\'asico ante atajos sobreconfiados:} Abstenerse solo cuando $p \approx 0.5$ falla catastr\'oficamente cuando un atajo l\'exico dispara $p > 0.9$ ignorando la imagen; es imprescindible una gobernanza \emph{Human-in-the-Loop} (HITL) que audite causalmente la dependencia visual en inferencia.
+    \item \textbf{Falta una se\~nal directa de contradicci\'on:} El producto de Hadamard ($\mathbf{v} \odot \mathbf{t}$) de \emph{Hate-CLIPper} resalta cu\'ando foto y texto coinciden, pero no muestra de forma directa cu\'ando se contradicen ($|\mathbf{v} - \mathbf{t}|$), justo lo que define la iron\'ia y los \emph{benign confounders}.
+    \item \textbf{Fuga en \texttt{dev} y trampa del umbral $\tau = 0.5$:} Como \emph{Hateful Memes} no tiene etiquetas p\'ublicas en \texttt{test}, parar el entrenamiento mirando \texttt{dev} infla el AUROC (capacidad global de ordenar odio por encima de benigno sin fijar umbral). Adem\'as, medir falsos positivos en $\tau = 0.5$ premia modelos pasivos que apenas disparan alertas. Necesitamos m\'etricas justas: $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ (falsos positivos obligando a todos a detectar el $60\,\%$ del odio), ECE (honestidad de las probabilidades) y AURC (\'area bajo la curva error-cobertura).
+    \item \textbf{Poca potencia con $n = 79$ y olvido de las semillas:} Solo hay $79$ \emph{benign confounders} humanos en \texttt{dev}, lo que deja m\'argenes de error muy anchos ($\pm 11\text{--}13$ puntos porcentuales). Si adem\'as se ignora la suerte de inicializaci\'on entre semillas o el azar al hacer muchas pruebas a la vez, es f\'acil declarar mejoras falsas.
+    \item \textbf{El enrutamiento cl\'asico cae en la trampa:} Pedir revisi\'on humana solo cuando la probabilidad ronda el $50\,\%$ ($p \approx 0.5$) falla cuando un atajo de texto dispara $p > 0.9$ sin mirar la foto. Hace falta un enrutador HITL que compruebe en inferencia si la imagen realmente importa.
 \end{enumerate}
 
 \section{Metodolog\'ia y Modificaciones Propuestas}
 
-\subsection{Ingenier\'ia Local: Extracci\'on Congelada, \texttt{fp16} y \texttt{memmap}}
-Para maximizar reproducibilidad y eficiencia computacional en una \'unica GPU de consumo (RTX 5060 Ti, $16\,\text{GB}$ de VRAM) sin sacrificar rigor experimental, separamos la representaci\'on de la fusi\'on mediante \emph{feature extraction} congelada (\texttt{extract\_all\_features.py}): los pesos de ResNet-50~\cite{he2016deep}, DistilBERT~\cite{sanh2019distilbert} y CLIP ViT-B/32~\cite{radford2021learning} se congelan expl\'icitamente (\texttt{requires\_grad\_(False)}, \texttt{eval()} y \texttt{torch.no\_grad()}) y se exportan en media precisi\'on (\texttt{fp16}). Durante el entrenamiento, \texttt{LazyMultimodalDataset} compacta y accede a dichos tensores bajo demanda desde disco mediante vistas de memoria mapeada (\texttt{np.memmap}, \texttt{batch\_size=128}, \texttt{num\_workers=0}, \texttt{pin\_memory=False}) con precisi\'on mixta autom\'atica (\texttt{AMP}). Este dise\~no elimina el cuello de botella de I/O y RAM, permitiendo entrenar y validar $S=3$ semillas completas de modelos CLIP con un pico inferior a \textbf{$0.04\,\text{GB}$ de VRAM}.
+\subsection{Ingenier\'ia Local: Backbones Congelados, \texttt{fp16} y \texttt{memmap}}
+Para iterar r\'apido en una sola GPU local (RTX 5060 Ti, $16\,\text{GB}$) sin desbordar memoria, separamos la extracci\'on de caracter\'isticas del entrenamiento (\texttt{extract\_all\_features.py}). Congelamos por completo ResNet-50~\cite{he2016deep}, DistilBERT~\cite{sanh2019distilbert} y CLIP ViT-B/32~\cite{radford2021learning} (\texttt{requires\_grad\_(False)}, \texttt{eval()} y \texttt{torch.no\_grad()}) y guardamos sus salidas en media precisi\'on (\texttt{fp16}).
 
-\subsection{Arquitecturas (\emph{Fusion Zoo}) y Vector de Interacci\'on Completo}
-Para discriminar si el colapso textual se origina en el operador de fusi\'on o en la falta de alineamiento sem\'antico previo, dise\~namos una escalera controlada de ocho arquitecturas (\texttt{MultimodalFusionZoo}) sobre embeddings \texttt{fp16} proyectados sim\'etricamente a una dimensi\'on latente com\'un $d = 256$:
+Al entrenar, \texttt{LazyMultimodalDataset} compacta esos vectores en disco y los lee bajo demanda mediante \texttt{np.memmap} (\texttt{batch\_size=128}, \texttt{num\_workers=0}, \texttt{pin\_memory=False}) con precisi\'on mixta (\texttt{AMP}). As\'i evitamos cargar todo en RAM y entrenamos $S = 3$ semillas completas de CLIP con un pico inferior a \textbf{$0.04\,\text{GB}$ de VRAM}.
 
-\subsubsection{Backbones desacoplados (ResNet-50 + DistilBERT)}
-Extraemos mapas espaciales $\mathbf{V}_{\text{res}} \in \mathbb{R}^{2048 \times 7 \times 7}$ de \texttt{layer4} en ResNet-50~\cite{he2016deep} y vectores $\mathbf{e}_{\text{bert}} \in \mathbb{R}^{768}$ de DistilBERT~\cite{sanh2019distilbert}. En lugar de colapsar la imagen mediante \emph{pooling} global inmediato, preservamos la rejilla $7 \times 7$ aplicando $\text{CoordConv2d}$~\cite{liu2018intriguing} con coordenadas normalizadas $(x, y) \in [-1, 1]^2$, BatchNorm y GELU para obtener $\mathbf{V}_s \in \mathbb{R}^{d \times 7 \times 7}$ (habilitando tanto atenci\'on cruzada espacial como auditor\'ia Grad-CAM) y su promedio global $\mathbf{v} \in \mathbb{R}^d$, junto con $\mathbf{t} \in \mathbb{R}^d$ (\texttt{Linear + LayerNorm + GELU}). Comparamos: (i) techos unimodales \texttt{text\_only} ($z_T$) e \texttt{image\_only} ($z_V$); (ii) fusi\'on tard\'ia \texttt{concat} ($\mathbf{h} = [\mathbf{v} \,\|\, \mathbf{t}]$); (iii) interacci\'on bilineal \texttt{hadamard} ($\mathbf{h} = [\mathbf{v} \,\|\, \mathbf{t} \,\|\, (\mathbf{v} \odot \mathbf{t})]$); y (iv) atenci\'on cruzada espacial \texttt{cross\_attn} ($8$ cabezas donde $\mathbf{t}$ atiende a los $49$ \emph{tokens} de $\mathbf{V}_s$).
+\subsection{Ocho Arquitecturas (\emph{Fusion Zoo}) y Vector Completo}
+Para saber si el colapso al texto se debe a la fusi\'on o a falta de alineamiento previo, probamos ocho arquitecturas (\texttt{MultimodalFusionZoo}) proyectando siempre imagen y texto al mismo tama\~no $d = 256$:
 
-\subsubsection{Espacio contrastivo alineado (CLIP) y extensi\'on de \emph{Hate-CLIPper}}
-Partiendo de representaciones $\mathbf{e}_V^{\text{clip}}, \mathbf{e}_T^{\text{clip}} \in \mathbb{R}^{512}$ de CLIP ViT-B/32~\cite{radford2021learning} proyectadas sim\'etricamente (\texttt{Linear + LayerNorm + GELU}) a $\mathbf{v}, \mathbf{t} \in \mathbb{R}^d$, evaluamos tres fusiones progresivas que extienden \emph{Hate-CLIPper}~\cite{kumar2022hateclipper}:
+\subsubsection{Extractores separados (ResNet-50 + DistilBERT)}
+Extraemos mapas espaciales $\mathbf{V}_{\text{res}} \in \mathbb{R}^{2048 \times 7 \times 7}$ de \texttt{layer4} en ResNet-50~\cite{he2016deep} y vectores $\mathbf{e}_{\text{bert}} \in \mathbb{R}^{768}$ de DistilBERT~\cite{sanh2019distilbert}. En vez de aplastar la imagen de golpe, mantenemos la rejilla $7 \times 7$ con $\text{CoordConv2d}$~\cite{liu2018intriguing} (a\~nade coordenadas $(x, y) \in [-1, 1]^2$ para recordar d\'onde est\'a cada zona), BatchNorm y GELU. As\'i obtenemos $\mathbf{V}_s \in \mathbb{R}^{d \times 7 \times 7}$ ---necesario para atenci\'on espacial y mapas de calor Grad-CAM--- y su promedio $\mathbf{v} \in \mathbb{R}^d$, junto al texto proyectado $\mathbf{t} \in \mathbb{R}^d$ (\texttt{Linear + LayerNorm + GELU}). Comparamos: (i) unimodales \texttt{text\_only} ($z_T$) e \texttt{image\_only} ($z_V$); (ii) \texttt{concat} ($\mathbf{h} = [\mathbf{v} \,\|\, \mathbf{t}]$); (iii) \texttt{hadamard} ($\mathbf{h} = [\mathbf{v} \,\|\, \mathbf{t} \,\|\, (\mathbf{v} \odot \mathbf{t})]$); y (iv) \texttt{cross\_attn} ($8$ cabezas donde el texto consulta los $49$ bloques espaciales de $\mathbf{V}_s$).
+
+\subsubsection{Espacio alineado (CLIP) y extensi\'on de \emph{Hate-CLIPper}}
+Tomamos los vectores $\mathbf{e}_V^{\text{clip}}, \mathbf{e}_T^{\text{clip}} \in \mathbb{R}^{512}$ de CLIP ViT-B/32~\cite{radford2021learning}, los proyectamos con la misma capa (\texttt{Linear + LayerNorm + GELU}) a $\mathbf{v}, \mathbf{t} \in \mathbb{R}^d$ para igualar escalas, y comparamos tres fusiones crecientes que extienden \emph{Hate-CLIPper}~\cite{kumar2022hateclipper}:
 \begin{align}
     \mathbf{h}_{\text{clip\_concat}} &= [\mathbf{v} \,\|\, \mathbf{t}] \in \mathbb{R}^{2d}, \\
     \mathbf{h}_{\text{clip\_hadamard}} &= [\mathbf{v} \,\|\, \mathbf{t} \,\|\, (\mathbf{v} \odot \mathbf{t})] \in \mathbb{R}^{3d}, \\
     \mathbf{h}_{\text{clip\_interaction}} &= [\mathbf{v} \,\|\, \mathbf{t} \,\|\, (\mathbf{v} \odot \mathbf{t}) \,\|\, |\mathbf{v} - \mathbf{t}|] \in \mathbb{R}^{4d}. \label{eq:clip_interaction}
 \end{align}
-La incorporaci\'on de $|\mathbf{v} - \mathbf{t}|$ en~\eqref{eq:clip_interaction} dota al clasificador de una se\~nal geom\'etrica directa de contradicci\'on visual-textual complementaria a la consonancia $\mathbf{v} \odot \mathbf{t}$. El clasificador MLP ($z = f_\theta(\mathbf{h})$, Dropout $p_d = 0.3$) se entrena con AdamW ($\text{lr} = 3\times 10^{-4}$, \emph{weight decay} $10^{-2}$, $15$ \'epocas), aplicando \emph{Modality Dropout} textual con probabilidad $p_{\text{md}}$ (m\'ascara $\text{Bernoulli}(1 - p_{\text{md}})$ para forzar el uso de $\mathbf{v}$) y p\'erdida multi-tarea con \emph{Label Smoothing} $y_\epsilon = (1 - \epsilon)y + 0.5\epsilon$:
+A\~nadir $|\mathbf{v} - \mathbf{t}|$ en~\eqref{eq:clip_interaction} da al clasificador una medida directa de contradicci\'on visual-textual que complementa la coincidencia de $\mathbf{v} \odot \mathbf{t}$.
+
+El clasificador MLP ($z = f_\theta(\mathbf{h})$, Dropout $p_d = 0.3$) se entrena con AdamW ($\text{lr} = 3\times 10^{-4}$, \emph{weight decay} $10^{-2}$, $15$ \'epocas). Durante el entrenamiento aplicamos \emph{Modality Dropout} textual con probabilidad $p_{\text{md}}$: tapamos el texto con m\'ascara $\text{Bernoulli}(1 - p_{\text{md}})$ para obligar a la red a mirar la imagen. Tambi\'en suavizamos las etiquetas (\emph{Label Smoothing}, $y_\epsilon = (1 - \epsilon)y + 0.5\epsilon$) para frenar la sobreconfianza, con p\'erdida multi-tarea:
 \begin{equation}
     \mathcal{L} = \ell_{\text{BCE}}(z, y_\epsilon) + \lambda_{\text{aux}} \big( \ell_{\text{BCE}}(z_T, y_\epsilon) + \ell_{\text{BCE}}(z_V, y_\epsilon) \big),
     \label{eq:multitask_loss}
 \end{equation}
-con $\lambda_{\text{aux}} = 0.2$ y peso positivo $w_+ = n_- / n_+$ ($1.78$ en \texttt{train} base; $2.0949$ tras el aumento sint\'etico).
+fijando $\lambda_{\text{aux}} = 0.2$ y peso positivo $w_+ = n_- / n_+$ ($1.78$ en \texttt{train} base y $2.0949$ tras a\~nadir los pares sint\'eticos).
 
 \subsection{Protocolo Sin Fuga (\emph{Leak-Free}) y Regla de Selecci\'on v2}
-El conjunto oficial contiene $8\,500$ muestras en \texttt{train} ($35.88\,\%$ positivas), $500$ en \texttt{dev} ($50.0\,\%$ positivas, incluyendo $|\mathcal{C}|=159$ pares contrafactuales y $|\mathcal{C}_0|=79$ \emph{benign confounders} humanos) y $1\,000$ en \texttt{test} sin etiquetas p\'ublicas. Para eliminar la fuga de validaci\'on:
+El conjunto oficial tiene $8\,500$ memes en \texttt{train} ($35.88\,\%$ de odio), $500$ en \texttt{dev} ($50.0\,\%$ de odio, con $|\mathcal{C}| = 159$ contrafactuales y $|\mathcal{C}_0| = 79$ \emph{benign confounders} humanos) y $1\,000$ en \texttt{test} sin etiquetas p\'ublicas. Para no hacer trampa involuntaria con \texttt{dev}:
 \begin{enumerate}
-    \item Dividimos \texttt{train} de forma estratificada (\texttt{random\_state=0}) en $85\,\%$ entrenamiento (\texttt{train\_85}, $7\,225$ muestras) y $15\,\%$ validaci\'on interna limpia (\texttt{val\_15}, $1\,275$ muestras).
-    \item La \'epoca \'optima de cada semilla $s \in \{42, 1024, 2026\}$ y el escalar $T$ de \emph{Temperature Scaling}~\cite{guo2017calibration} ($p_T = \sigma(z/T)$ con pesos de clase ajustados al $50\,\%$) se seleccionan exclusivamente en \texttt{val\_15}; \texttt{dev} se reserva de forma ciega para el reporte final.
-    \item La regla inicial v1 ($\Delta\text{F1} - \Delta\text{FPR}_{\text{conf}}(\tau=0.5)$) result\'o vulnerable a desplazamientos de umbral (seleccion\'o err\'oneamente \texttt{C2\_aux0.40}, id\'entico al baseline a igual \emph{recall}). La sustituimos por la \textbf{regla v2 invariante al umbral}: entre candidatos dentro de $0.002$ del m\'aximo $\text{AUROC}_{\text{val}}$ en \texttt{val\_15}, minimizamos:
+    \item Partimos \texttt{train} de forma estratificada (\texttt{random\_state=0}) en $85\,\%$ para entrenar (\texttt{train\_85}, $7\,225$ muestras) y $15\,\%$ para validar (\texttt{val\_15}, $1\,275$ muestras).
+    \item La mejor \'epoca de cada semilla $s \in \{42, 1024, 2026\}$ y la temperatura $T$ de \emph{Temperature Scaling}~\cite{guo2017calibration} ($p_T = \sigma(z/T)$, ponderando clases al $50\,\%$) se eligen solo en \texttt{val\_15}. As\'i \texttt{dev} queda totalmente ciego hasta la evaluaci\'on final.
+    \item Nuestra regla inicial v1 ($\Delta\text{F1} - \Delta\text{FPR}_{\text{conf}}(\tau = 0.5)$) fallaba cuando cambiaba el umbral (lleg\'o a elegir \texttt{C2\_aux0.40}, igual que el baseline a mismo \emph{recall}). La sustituimos por la \textbf{regla v2}, invariante al umbral: entre modelos a menos de $0.002$ del mejor $\text{AUROC}_{\text{val}}$ en \texttt{val\_15}, minimizamos:
     \begin{equation}
-        \mathcal{J}_{\text{v2}}(m) = \text{FPR}_{\text{conf}}\big|_{\text{TPR}=0.60}(m) + \text{AURC}_{\text{conf}}^{\text{diag}}(m),
+        \mathcal{J}_{\text{v2}}(m) = \text{FPR}_{\text{conf}}\big|_{\text{TPR}=0.60}(m) + \text{AURC}_{\text{conf}}^{\text{diag}}(m).
         \label{eq:selection_v2}
     \end{equation}
-    evaluando $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ en el cuantil $q_{0.40}$ de los logits positivos (sensibilidad exactamente igualada al $60\,\%$).
+    Para calcular $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ fijamos el corte en el cuantil $q_{0.40}$ de los logits positivos, obligando a todos los modelos a detectar exactamente el $60\,\%$ del odio.
 \end{enumerate}
 
 \subsection{Enriquecimiento Contrafactual Sint\'etico Disjunto}
-Para superar la limitada potencia estad\'istica de $n = 79$ \emph{confounders} humanos y penalizar expl\'icitamente el atajo l\'exico sin introducir fuga entre particiones, construimos dos conjuntos contrafactuales estrictamente aislados:
+Con solo $n = 79$ \emph{confounders} humanos es dif\'icil distinguir mejoras reales del ruido estad\'istico. Para ganar potencia y castigar el atajo textual sin mezclar particiones, creamos dos conjuntos totalmente separados:
 \begin{itemize}
-    \item \textbf{Aumento en entrenamiento (\texttt{train\_synth}, $800$ pares $y=0$):} Generado \emph{exclusivamente} con muestras de \texttt{train\_85}, descartando todo \'indice de \texttt{val\_15} y excluyendo cualquier cadena textual normalizada presente en \texttt{val\_15} o \texttt{dev} (eliminando los $103$ textos compartidos de f\'abrica entre \texttt{train} y \texttt{dev}). Cada texto positivo ($y=1$) se empareja con una imagen benigna ($y=0$) del mismo \texttt{train\_85} visualmente disjunta de la imagen de odio original ($\cos(\hat{\mathbf{e}}_{V,\text{neg}}, \hat{\mathbf{e}}_{V,\text{pos}}) < 0.45$). Para impedir atajos triviales basados en similitud nula, equilibramos $50\,\%$ pares ortogonales (bajo $\cos(\hat{\mathbf{e}}_V, \hat{\mathbf{e}}_T)$) y $50\,\%$ pares benignos de superficie plausible (banda de cuantiles $[0.45, 0.85]$), resultando en $800$ textos \'unicos y $800$ im\'agenes benignas \'unicas ($\cos(\hat{\mathbf{e}}_V, \hat{\mathbf{e}}_T) = 0.1793 \pm 0.0235$).
-    \item \textbf{Banco de estr\'es ampliado (\texttt{dev\_synth\_stress}, $N = 500$ \emph{benign confounders}):} Construido \emph{exclusivamente} a partir de \texttt{dev.jsonl} cruzando sus $250$ textos positivos con $2$ im\'agenes benignas distintas de \texttt{dev} ($250 \times 2 = 500$ negativos contrafactuales con uso balanceado de las $250$ im\'agenes benignas, $\cos(\hat{\mathbf{e}}_V, \hat{\mathbf{e}}_T) = 0.1799 \pm 0.0231$), combinados con los $250$ positivos reales de \texttt{dev} ($N_{\text{total}} = 750$) para calcular $\text{AUROC}$, $\text{TPR}=0.60$ y curvas \emph{Risk-Coverage}. El subconjunto humano oficial (\texttt{dev\_human\_79}, $n=79$) se mantiene intacto y se reporta siempre por separado.
+    \item \textbf{Aumento de entrenamiento (\texttt{train\_synth}, $800$ pares $y = 0$):} Sale \emph{solo} de \texttt{train\_85}. Bloqueamos cualquier \'indice de \texttt{val\_15} y cualquier frase que aparezca en \texttt{val\_15} o en \texttt{dev}, eliminando los $103$ textos repetidos de f\'abrica entre \texttt{train} y \texttt{dev}. Emparejamos cada texto de odio ($y = 1$) con una imagen inocua ($y = 0$) visualmente distinta de la original ($\cos(\hat{\mathbf{e}}_{V,\text{neg}}, \hat{\mathbf{e}}_{V,\text{pos}}) < 0.45$). Para evitar atajos triviales, mezclamos $50\,\%$ pares ortogonales y $50\,\%$ pares plausibles (cuantiles $[0.45, 0.85]$ de $\cos(\hat{\mathbf{e}}_V, \hat{\mathbf{e}}_T)$), logrando $800$ textos y $800$ fotos \'unicas ($\cos(\hat{\mathbf{e}}_V, \hat{\mathbf{e}}_T) = 0.1793 \pm 0.0235$).
+    \item \textbf{Banco de estr\'es ampliado (\texttt{dev\_synth\_stress}, $N = 500$ \emph{benign confounders}):} Sale \emph{solo} de \texttt{dev.jsonl}. Cruzamos sus $250$ textos de odio con $2$ fotos inocuas distintas de \texttt{dev} ($500$ contrafactuales con $\cos(\hat{\mathbf{e}}_V, \hat{\mathbf{e}}_T) = 0.1799 \pm 0.0231$) y a\~nadimos los $250$ memes de odio reales ($N_{\text{total}} = 750$). El subconjunto humano oficial (\texttt{dev\_human\_79}, $n = 79$) se deja intacto y siempre se reporta aparte.
 \end{itemize}
 
-\subsection{Enrutamiento Selectivo Diagn\'ostico y Modelo de Coste HITL}
-Sea $p = \sigma(z)$ la probabilidad conjunta y $\hat{y} = \mathbb{I}[p \ge 0.5]$. Frente a la incertidumbre escalar cl\'asica~\cite{geifman2017selective}:
+\subsection{Enrutamiento Selectivo Diagn\'ostico y Coste HITL}
+Sea $p = \sigma(z)$ la probabilidad de odio y $\hat{y} = \mathbb{I}[p \ge 0.5]$. El criterio cl\'asico~\cite{geifman2017selective} solo mide cu\'an cerca est\'a $p$ del $50\,\%$:
 \begin{equation}
-    u_{\text{cl\'as}}(x) = 1 - |2p - 1|,
+    u_{\text{cl\'as}}(x) = 1 - |2p - 1|.
     \label{eq:classic_score}
 \end{equation}
-que falla cuando un atajo l\'exico produce $p \approx 0.95$ sin sustento visual, nuestro \textbf{Enrutador Diagn\'ostico} (\texttt{SelectiveSafetyRouter}) combina dos sondas libres de gradientes en inferencia: (i) la sensibilidad contrafactual visual al anular la entrada de imagen ($\mathbf{v} \leftarrow \mathbf{0}$), $\Delta_{\text{vis}}(x) = |p - \sigma(f_\theta(\mathbf{0}, \mathbf{t}))|$; y (ii) la varianza epist\'emica $\sigma^2_{\text{MC}}(x)$ sobre $K=5$ pasadas MC-Dropout~\cite{gal2016dropout}:
+Este criterio falla si un atajo de texto dispara $p \approx 0.95$ sin mirar la foto. Nuestro \textbf{Enrutador Diagn\'ostico} (\texttt{SelectiveSafetyRouter}) a\~nade dos comprobaciones r\'apidas en inferencia sin usar gradientes. Primero, le tapamos la imagen al modelo (poniendo su vector visual a cero, $\mathbf{v} \leftarrow \mathbf{0}$) para comprobar si su decisi\'on depende de la foto o solo del texto: $\Delta_{\text{vis}}(x) = |p - \sigma(f_\theta(\mathbf{0}, \mathbf{t}))|$. Segundo, medimos su duda epist\'emica $\sigma^2_{\text{MC}}(x)$ con $K = 5$ pasadas de MC-Dropout~\cite{gal2016dropout}:
 \begin{equation}
 \begin{aligned}
     u_{\text{diag}}(x) &= 10\,\sigma^2_{\text{MC}}(x) + 0.3\,u_{\text{cl\'as}}(x) \\
@@ -135,53 +142,55 @@ que falla cuando un atajo l\'exico produce $p \approx 0.95$ sin sustento visual,
 \end{aligned}
 \label{eq:diagnostic_score}
 \end{equation}
-Los coeficientes reescalan $\sigma^2_{\text{MC}}$ (t\'ipicamente $\mathcal{O}(10^{-2})$) al mismo orden que la penalizaci\'on de atajo ($[0, 0.25]$), desplazando hacia revisi\'on humana toda predicci\'on positiva sin respaldo visual.
+El factor $10$ pone $\sigma^2_{\text{MC}}$ (normalmente del orden de $10^{-2}$) en la misma escala que la penalizaci\'on de atajo ($[0, 0.25]$). As\'i, cualquier bloqueo con poco respaldo visual sube en la cola y pasa a revisi\'on humana.
 
-Para cada cobertura $c \in [0.50, 1.00]$ (aceptando las $k(c) = \max(1, \lfloor c N \rfloor)$ muestras de menor riesgo $u(x)$, conjunto $\mathcal{A}(c)$), integramos el $\text{AURC} = \int_{0.50}^{1.00} R(c)\,dc$ por regla trapezoidal. Para modelar el punto operativo HITL asignamos coste unitario a cada revisi\'on humana y coste relativo $\lambda \in \{10, 20, 50\}$ a cada falso positivo aut\'onomo en \emph{benign confounders}, respetando un presupuesto m\'aximo de derivaci\'on manual del $30\,\%$ ($c \ge 0.70$):
+Para cada cobertura $c \in [0.50, 1.00]$ (aceptando los $k(c) = \max(1, \lfloor c N \rfloor)$ casos m\'as seguros, conjunto $\mathcal{A}(c)$), integramos el $\text{AURC} = \int_{0.50}^{1.00} R(c)\,dc$ por regla trapezoidal. Para elegir cu\'anto tr\'afico automatizar, asignamos coste $1$ a cada revisi\'on humana y coste $\lambda \in \{10, 20, 50\}$ a cada bloqueo injusto de un \emph{benign confounder}, con un tope m\'aximo del $30\,\%$ de revisi\'on manual ($c \ge 0.70$):
 \begin{equation}
     \text{Coste}_\lambda(c) = \frac{\lambda}{N}\sum_{i \in \mathcal{A}(c)} \mathbb{I}[i \in \mathcal{C}_0 \wedge \hat{y}_i = 1] + (1 - c).
     \label{eq:hitl_cost}
 \end{equation}
-Adicionalmente cuantificamos la eficiencia de la cola humana mediante el \emph{queue lift}, cociente entre la concentraci\'on de falsos positivos de \emph{confounders} en la fracci\'on derivada $(1 - c)$ y su prevalencia base bajo automatizaci\'on total ($c = 1$).
+Tambi\'en medimos el \emph{queue lift}: cu\'antas veces concentra m\'as falsos positivos de \emph{confounders} nuestra cola humana frente a revisar casos al azar.
 
-\subsection{Inferencia Estad\'istica: Bootstrap Conjunto y Holm-Bonferroni}
-Para propagar simult\'aneamente la variabilidad muestral de evaluaci\'on y el ruido de inicializaci\'on entre las $S = 3$ semillas ($42, 1024, 2026$), aplicamos un \textbf{Bootstrap jer\'arquico conjunto} ($B = 2000$): en cada r\'eplica $b$, remuestreamos los datos $I_b$ estratificados por $(y_i, \mathbb{I}[i \in \mathcal{C}])$ (emparejado entre modelos) y combinamos las $S=3$ semillas reescaladas de forma insesgada:
+\subsection{Validaci\'on Estad\'istica: Bootstrap Conjunto y Holm-Bonferroni}
+Si solo remuestreamos los datos, ignoramos que entrenar con otra semilla aleatoria cambia el resultado. Por eso aplicamos un \textbf{Bootstrap jer\'arquico conjunto} ($B = 2000$): en cada r\'eplica $b$, remuestreamos memes estratificados por $(y_i, \mathbb{I}[i \in \mathcal{C}])$ y combinamos las $S = 3$ semillas ($42, 1024, 2026$) reescaladas sin sesgo:
 \begin{equation}
     \tilde{R}^{(m)}_{s, b} = \bar{R}^{(m)}_{\cdot, b} + \sqrt{\frac{S}{S-1}}\big(R^{(m)}_{s,b} - \bar{R}^{(m)}_{\cdot, b}\big),
 \end{equation}
-mediante pesos multinomiales $\mathbf{w}^{(m)}_b \sim \frac{1}{S}\text{Multinomial}(S; \frac{1}{S}, \dots, \frac{1}{S})$ (independientes entre modelos distintos y compartidos al contrastar enrutamiento Diagn\'ostico vs.\ Cl\'asico sobre el mismo modelo). Los $p$-valores bilaterales con correcci\'on de continuidad finita:
+con pesos multinomiales $\mathbf{w}^{(m)}_b \sim \frac{1}{S}\text{Multinomial}(S; \frac{1}{S}, \dots, \frac{1}{S})$ (independientes entre modelos distintos y compartidos al comparar dos enrutadores sobre el mismo modelo). Los $p$-valores bilaterales:
 \begin{equation}
 \begin{aligned}
     p_{\text{joint}} = \min\!\Bigg(1,\, 2 \min\!\Bigg(&\frac{1 + \sum_{b=1}^B \mathbb{I}[\Delta_b \le 0]}{B + 1}, \\
     &\frac{1 + \sum_{b=1}^B \mathbb{I}[\Delta_b \ge 0]}{B + 1}\Bigg)\Bigg),
 \end{aligned}
 \end{equation}
-junto con el test exacto de McNemar~\cite{mcnemar1947note}, se ajustan por familia mediante Holm-Bonferroni \emph{step-down}~\cite{holm1979simple}:
+junto con el test exacto de McNemar~\cite{mcnemar1947note}, pasan despu\'es por el ajuste \emph{step-down} de Holm-Bonferroni~\cite{holm1979simple}, un filtro que endurece el list\'on prueba a prueba para no celebrar falsos positivos por puro azar:
 \begin{equation}
-    p^{\text{Holm}}_{(k)} = \min\!\Big(1,\, \max_{j \le k} (M - j + 1)\,p_{(j)}\Big),
+    p^{\text{Holm}}_{(k)} = \min\!\Big(1,\, \max_{j \le k} (M - j + 1)\,p_{(j)}\Big).
 \end{equation}
-rechazando la hip\'otesis nula bajo $\text{FWER} < 0.05$ si $p^{\text{Holm}}_{(k)} < 0.05$.
+Solo declaramos un resultado estad\'isticamente significativo bajo $\text{FWER} < 0.05$ cuando $p^{\text{Holm}}_{(k)} < 0.05$.
 
 \section{Resultados Experimentales y Validaci\'on Estad\'istica}
 
-\subsection{Barrido Exploratorio del \emph{Fusion Zoo} y Sesgo por Selecci\'on en \texttt{dev}}
-En el estudio exploratorio de ocho arquitecturas seleccionando la \'epoca directamente sobre \texttt{dev} (Fig.~\ref{fig:ablation_comparison} y Fig.~\ref{fig:rc_exploratory}), todas las fusiones basadas en ResNet-50 + DistilBERT quedan atrapadas en el techo unimodal textual (\texttt{text\_only}: $0.6373 \pm 0.0015$; \texttt{concat}: $0.6324 \pm 0.0017$; \texttt{hadamard}: $0.6379 \pm 0.0062$; \texttt{cross\_attn}: $0.6301 \pm 0.0048$; \texttt{image\_only}: $0.5482 \pm 0.0023$), confirmando que sin alineamiento contrastivo la rama visual aporta escasa discriminaci\'on ($\Delta_{\text{vis}} \in [0.1082, 0.1714]$). El bajo $\text{FPR}_{\text{conf}}$ nominal de \texttt{hadamard} ($0.1561$) obedece a un colapso conservador de sensibilidad ($\text{F1} = 0.3892$). En contraste, CLIP eleva tanto $\text{AUROC}$ como dependencia visual ($\Delta_{\text{vis}} \in [0.2361, 0.2830]$): \texttt{clip\_concat} logra $0.7108$, \texttt{clip\_hadamard} $0.7221$ y \texttt{clip\_interaction} alcanza $0.7241 \pm 0.0018$ ($\text{AURC}_{\text{conf}}: 0.0158 \rightarrow 0.0109$).
+\subsection{Barrido del \emph{Fusion Zoo} y Efecto Real de la Fuga en \texttt{dev}}
+En el barrido inicial de las ocho arquitecturas eligiendo la \'epoca sobre \texttt{dev} (Fig.~\ref{fig:ablation_comparison} y Fig.~\ref{fig:rc_exploratory}), todas las fusiones con ResNet-50 + DistilBERT se atascan en el techo del texto (\texttt{text\_only}: $0.6373 \pm 0.0015$; \texttt{concat}: $0.6324 \pm 0.0017$; \texttt{hadamard}: $0.6379 \pm 0.0062$; \texttt{cross\_attn}: $0.6301 \pm 0.0048$; \texttt{image\_only}: $0.5482 \pm 0.0023$). Sin alineamiento previo, la foto aporta poca se\~nal ($\Delta_{\text{vis}} \in [0.1082, 0.1714]$). El bajo $\text{FPR}_{\text{conf}}$ de \texttt{hadamard} ($0.1561$) es enga\~noso: apenas dispara alertas ($\text{F1} = 0.3892$).
+
+En cambio, CLIP dispara tanto la calidad como el uso real de la imagen ($\Delta_{\text{vis}} \in [0.2361, 0.2830]$): \texttt{clip\_concat} logra $0.7108$, \texttt{clip\_hadamard} $0.7221$ y \texttt{clip\_interaction} llega a $0.7241 \pm 0.0018$ ($\text{AURC}_{\text{conf}}: 0.0158 \rightarrow 0.0109$).
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\linewidth]{figures/ablation_comparison.pdf}
-    \caption{Ablaci\'on exploratoria de las 8 arquitecturas del \emph{Fusion Zoo} con selecci\'on en \texttt{dev} ($\mu \pm \sigma$, 3 semillas). Sin alineamiento CLIP las fusiones no superan el techo textual; el FPR bajo de \texttt{hadamard} ($0.1561$) es un artefacto de bajo F1 ($0.3892$).}
+    \caption{Comparativa inicial de las 8 arquitecturas eligiendo \'epoca en \texttt{dev} ($\mu \pm \sigma$, 3 semillas). Sin CLIP ninguna fusi\'on supera al texto; el FPR bajo de \texttt{hadamard} ($0.1561$) se debe a su F1 hundido ($0.3892$).}
     \label{fig:ablation_comparison}
 \end{figure}
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\linewidth]{figures/risk_coverage_clip_interaction.pdf}
-    \caption{Curvas \emph{Risk-Coverage} del mejor \emph{checkpoint} exploratorio de \texttt{clip\_interaction} ($c \in [0.50, 1.00]$). El criterio Diagn\'ostico reduce un $31\,\%$ el $\text{AURC}_{\text{conf}}$ ($0.0158 \rightarrow 0.0109$) con un ligero aumento del riesgo global ($0.1701 \rightarrow 0.1737$).}
+    \caption{Curvas \emph{Risk-Coverage} del mejor modelo exploratorio de \texttt{clip\_interaction} ($c \in [0.50, 1.00]$). El enrutador Diagn\'ostico recorta un $31\,\%$ el $\text{AURC}_{\text{conf}}$ ($0.0158 \rightarrow 0.0109$) con un leve aumento del riesgo global ($0.1701 \rightarrow 0.1737$).}
     \label{fig:rc_exploratory}
 \end{figure}
 
-Al eliminar la fuga sobre \texttt{dev} mediante el protocolo estricto \texttt{train\_85}/\texttt{val\_15} (Tabla~\ref{tab:leakfree_ablation}), el $\text{AUROC}$ de \texttt{clip\_interaction} baja de $0.7241$ a $0.6842 \pm 0.0068$ ($\Delta = -0.0399$) y empata con \texttt{clip\_concat} ($0.6846$) y \texttt{clip\_hadamard} ($0.6780$), mientras mantiene una superioridad clara frente a \texttt{text\_only} ($0.6249$, $\Delta = +0.0593$, $p_{\text{joint}} = 0.0090$).
+Cuando dejamos de mirar \texttt{dev} y aplicamos el protocolo limpio \texttt{train\_85}/\texttt{val\_15} (Tabla~\ref{tab:leakfree_ablation}), aflora la verdad: el $\text{AUROC}$ de \texttt{clip\_interaction} baja de $0.7241$ a $0.6842 \pm 0.0068$ ($\Delta = -0.0399$) y empata con \texttt{clip\_concat} ($0.6846$) y \texttt{clip\_hadamard} ($0.6780$). Pese a esa ca\'ida honesta, la ventaja de CLIP sobre el texto sigue siendo real y significativa ($0.6842$ vs.\ $0.6249$, $\Delta = +0.0593$, $p_{\text{joint}} = 0.0090$).
 
 \begin{table*}[t]
 \centering
@@ -193,16 +202,16 @@ Al eliminar la fuga sobre \texttt{dev} mediante el protocolo estricto \texttt{tr
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
-\textbf{Protocolo / Variante} & \textbf{Rol Experimental} & \begin{tabular}[c]{@{}c@{}}\textbf{Val}\\\textbf{AUROC}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Dev AUROC}\\($\uparrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{F1 ($\tau=0.5$)}\\($\uparrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{FPR Conf.}\\($\tau=0.5$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{FPR Conf.}\\@TPR=0.60 ($\downarrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{ECE}\\($\downarrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{AURC Conf.}\\Cl\'as.$\rightarrow$Diag.\ ($\downarrow$)\end{tabular} \\
+\textbf{Protocolo / Variante} & \textbf{Rol Experimental} & \begin{tabular}[c]{@{}c@{}}\textbf{Val}\\\textbf{AUROC}\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Dev AUROC}\\($\uparrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{F1 ($\tau=0.5$)}\\($\uparrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$\mathbf{\text{FPR}_{\text{conf}}}$\\($\tau=0.5$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$\mathbf{\text{FPR}_{\text{conf}}}$\\@TPR=0.60 ($\downarrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{ECE}\\($\downarrow$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$\mathbf{\text{AURC}_{\text{conf}}}$\\Cl\'as.$\rightarrow$Diag.\ ($\downarrow$)\end{tabular} \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{Referencia con fuga de selecci\'on de \'epoca sobre \texttt{dev} (\texttt{ablation\_full.json})}} \\
 \texttt{clip\_interaction} (\emph{dev-sel.}) & Ref.\ con sesgo \texttt{dev} & --- & $0.7241 \pm 0.0018$ & $0.5579 \pm 0.0327$ & $0.2321 \pm 0.0260$ & --- & --- & $0.0158 \rightarrow 0.0109$ \\
 \midrule
-\multicolumn{9}{@{}l}{\emph{Protocolo estricto sin fuga (\texttt{train}/\texttt{val} $85/15$, evaluaci\'on ciega en \texttt{dev}, $n=500$, $79$ benign confounders)}} \\
-\texttt{text\_only} & Baseline unimodal texto & $0.7587$ & $0.6249 \pm 0.0025$ & $0.4529 \pm 0.1166$ & $0.3122 \pm 0.1329$ & $0.5738 \pm 0.0119$ & $0.1165$ & $0.0192 \rightarrow 0.0095$ \\
+\multicolumn{9}{@{}l}{\emph{Protocolo estricto sin fuga (\texttt{train}/\texttt{val} $85/15$, evaluaci\'on ciega en \texttt{dev}, $N_{\text{dev}}=500$, $n=79$ benign confounders)}} \\
+\texttt{text\_only} & Baseline solo texto & $0.7587$ & $0.6249 \pm 0.0025$ & $0.4529 \pm 0.1166$ & $0.3122 \pm 0.1329$ & $0.5738 \pm 0.0119$ & $0.1165$ & $0.0192 \rightarrow 0.0095$ \\
 \texttt{clip\_concat} & Baseline CLIP tard\'io & $0.8007$ & $0.6846 \pm 0.0073$ & $0.5598 \pm 0.0334$ & $0.3122 \pm 0.0688$ & $0.4008 \pm 0.0158$ & $0.1302$ & $0.0252 \rightarrow 0.0187$ \\
 \texttt{clip\_hadamard} & Baseline CLIP bilineal & $0.8025$ & $0.6780 \pm 0.0033$ & $0.6104 \pm 0.0222$ & $0.3882 \pm 0.0310$ & $0.4093 \pm 0.0119$ & $0.1038$ & $0.0305 \rightarrow 0.0227$ \\
-\texttt{clip\_interaction} & Baseline referencia CLIP & $0.7988$ & $0.6842 \pm 0.0068$ & $0.5796 \pm 0.0573$ & $0.3460 \pm 0.0688$ & $0.4093 \pm 0.0060$ & $0.1072$ & $0.0283 \rightarrow 0.0180$ \\
+\texttt{clip\_interaction} & Baseline CLIP completo & $0.7988$ & $0.6842 \pm 0.0068$ & $0.5796 \pm 0.0573$ & $0.3460 \pm 0.0688$ & $0.4093 \pm 0.0060$ & $0.1072$ & $0.0283 \rightarrow 0.0180$ \\
 \midrule
 \texttt{B1\_ls0.05} ($\epsilon=0.05$) & Suavizado etiquetas & $0.7979$ & $0.6835 \pm 0.0062$ & $0.5822 \pm 0.0498$ & $0.3502 \pm 0.0518$ & $0.4093 \pm 0.0158$ & $0.0909$ & $0.0285 \rightarrow 0.0182$ \\
 \texttt{B2\_md0.20} ($p_{\text{md}}=0.20$) & Menor Mod.\ Dropout & $0.7994$ & $0.6859 \pm 0.0057$ & $0.5772 \pm 0.0540$ & $0.3586 \pm 0.0654$ & $0.3924 \pm 0.0207$ & $0.1048$ & $0.0278 \rightarrow 0.0176$ \\
@@ -218,44 +227,53 @@ Al eliminar la fuga sobre \texttt{dev} mediante el protocolo estricto \texttt{tr
 }
 \end{table*}
 
-\subsection{Ablaciones de Calibraci\'on, Regularizaci\'on y Candidato Confirmatorio}
-En la Tabla~\ref{tab:leakfree_ablation} y la Fig.~\ref{fig:calibration}, bajar el umbral para maximizar F1 ($\tau \approx 0.332$ en \texttt{val\_15}) sube F1 ($0.5796 \rightarrow 0.6704$) pero dispara $\text{FPR}_{\text{conf}}$ del $34.60\,\%$ al $58.23\,\%$, demostrando su incompatibilidad con la moderaci\'on segura. En cambio, combinar las dos se\~nales ortogonales de regularizaci\'on ---\texttt{modality\_dropout=0.35} (\texttt{B3\_md0.35}, ganador de la regla v2 con $\mathcal{J}_{\text{v2}}=0.3771$ frente a $0.4273$) y \texttt{label\_smoothing=0.05} (\texttt{B1\_ls0.05}, mejor $\text{ECE}$)--- en el candidato confirmatorio \texttt{F\_md0.35\_ls0.05} eleva $\text{AUROC}$ a $0.6918 \pm 0.0047$, corrige F1 hasta $0.6339 \pm 0.0164$ (reduciendo $3.5\times$ la desviaci\'on inter-semilla de $0.0702$ a $0.0201$), recorta $\text{ECE}$ a $0.0826$ ($0.0634$ tras \emph{Temperature Scaling}) y sit\'ua $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ en $0.3586$ (Fig.~\ref{fig:fpr_ci}).
+\subsection{Calibraci\'on, Regularizaci\'on y Candidato Confirmatorio}
+Como muestran la Tabla~\ref{tab:leakfree_ablation} y la Fig.~\ref{fig:calibration}, bajar el umbral para inflar F1 ($\tau \approx 0.332$ en \texttt{val\_15}) sube F1 ($0.5796 \rightarrow 0.6704$) pero dispara $\text{FPR}_{\text{conf}}$ del $34.60\,\%$ al $58.23\,\%$. Ese truco no sirve en moderaci\'on real.
+
+Mucho mejor funciona juntar las dos mejoras que aportaron se\~nal en las pruebas: \texttt{modality\_dropout=0.35} (\texttt{B3\_md0.35}, ganador de la regla v2 con $\mathcal{J}_{\text{v2}} = 0.3771$ frente a $0.4273$) y \texttt{label\_smoothing=0.05} (\texttt{B1\_ls0.05}, mejor ECE). El candidato combinado \texttt{F\_md0.35\_ls0.05} sube el $\text{AUROC}$ a $0.6918 \pm 0.0047$, lleva F1 a $0.6339 \pm 0.0164$ (recortando $3.5\times$ la dispersi\'on entre semillas, de $0.0702$ a $0.0201$), mejora el ECE hasta $0.0826$ ($0.0634$ tras \emph{Temperature Scaling}) y baja $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ a $0.3586$ (Fig.~\ref{fig:fpr_ci}).
 
 \begin{figure*}[!t]
     \centering
     \includegraphics[width=0.94\linewidth]{figures/calibration_clip_interaction.pdf}
-    \caption{Diagramas de fiabilidad en \texttt{dev} sin calibrar ($T=1$, izquierda) y tras \emph{Temperature Scaling} en \texttt{val\_15} (centro), comparando \texttt{clip\_interaction} frente a \texttt{F\_md0.35\_ls0.05}. Derecha: $\text{ECE}$ ($\mu \pm \sigma$) de las 11 variantes sin fuga.}
+    \caption{Calibraci\'on en \texttt{dev} sin ajustar ($T = 1$, izquierda) y tras \emph{Temperature Scaling} elegido en \texttt{val\_15} (centro). Cuanto m\'as pegada a la diagonal, m\'as honestas son las probabilidades. Derecha: ECE ($\mu \pm \sigma$) de las 11 variantes sin fuga.}
     \label{fig:calibration}
 \end{figure*}
 
 \begin{figure*}[!b]
     \centering
     \includegraphics[width=0.94\linewidth]{figures/fpr_confounders_ci.pdf}
-    \caption{Tasa de falsos positivos en los $79$ \emph{benign confounders} humanos de \texttt{dev} con IC $95\,\%$ conjunto (datos + 3 semillas, $B=2000$). Izquierda: umbral fijo $\tau=0.5$, sesgado por diferencias de sensibilidad. Derecha: $\text{TPR}=0.60$ igualado, donde emerge la superioridad real de CLIP y \texttt{F\_md0.35\_ls0.05} sobre el texto.}
+    \caption{Falsos positivos en los $n = 79$ \emph{benign confounders} humanos de \texttt{dev} con IC $95\,\%$ conjunto (datos + 3 semillas, $B = 2000$). Izquierda: en $\tau = 0.5$ el texto parece bajo por pasivo. Derecha: al igualar sensibilidad ($\text{TPR} = 0.60$), \texttt{text\_only} se dispara mientras CLIP y \texttt{F\_md0.35\_ls0.05} lideran.}
     \label{fig:fpr_ci}
 \end{figure*}
 
-\subsection{Validaci\'on Estad\'istica Oficial sobre Benchmark Humano (\texorpdfstring{$n = 79$}{n = 79})}
-La Tabla~\ref{tab:holm_validation} resume el Bootstrap conjunto y Holm-Bonferroni sobre los $n = 79$ \emph{confounders} humanos antes del reentrenamiento sint\'etico: (i) frente a \texttt{clip\_interaction} base (Familia A), aunque el bootstrap solo de datos marcaba $p_{\text{datos}} = 0.0010$ en F1, propagar las 3 semillas + Holm-Bonferroni descarta significaci\'on ($p_{\text{joint}} \ge 0.2059$, $p_{\text{Holm}} = 1.0000$); (ii) frente a \texttt{text\_only} (Familia B), \texttt{F\_md0.35\_ls0.05} s\'i supera Holm-Bonferroni ($\Delta = -0.2152$, $p_{\text{Holm}} = 0.0360$), mientras McNemar a $\tau=0.5$ resulta no significativo ($p = 0.5413$); y (iii) en la Familia C (HITL, Fig.~\ref{fig:rc_ci}), \textbf{los $8/8$ contrastes de Enrutamiento Diagn\'ostico vs.\ Cl\'asico son significativos} ($p_{\text{Holm}} \in [0.0080, 0.0420]$; y en familia \'omnibus $M=14$, $p_{\text{Holm}} \in [0.0140, 0.0220]$ en $\text{AURC}_{\text{conf}}$ y cobertura $70\,\%$). Una prueba de \emph{red teaming} por ablaci\'on modal ($\mathbf{v} = \mathbf{0}$ en $50$ memes de odio) confirm\'o adem\'as $0/50$ ($0.0\,\%$) bloqueos aut\'onomos sin evidencia visual.
+\subsection{Validaci\'on Estad\'istica sobre el Benchmark Humano (\texorpdfstring{$n = 79$}{n = 79})}
+La Tabla~\ref{tab:holm_validation} resume las pruebas sobre los $n = 79$ \emph{confounders} humanos antes del aumento sint\'etico. Surgen tres conclusiones muy claras:
+\begin{enumerate}
+    \item \textbf{Frente al baseline CLIP (Familia A):} El bootstrap solo sobre datos daba $p_{\text{datos}} = 0.0010$ en F1, pero al sumar el ruido de las 3 semillas y Holm-Bonferroni la diferencia desaparece ($p_{\text{joint}} \ge 0.2059$, $p_{\text{Holm}} = 1.0000$). Reportamos este empate con total transparencia.
+    \item \textbf{Frente a solo texto (Familia B):} \texttt{F\_md0.35\_ls0.05} s\'i supera Holm-Bonferroni ($\Delta = -0.2152$, $p_{\text{Holm}} = 0.0360$), mientras que McNemar a $\tau = 0.5$ no detectaba nada ($p = 0.5413$).
+    \item \textbf{Enrutamiento HITL (Familia C, Fig.~\ref{fig:rc_ci}):} \textbf{Los $8/8$ contrastes entre Enrutamiento Diagn\'ostico y Cl\'asico son significativos} ($p_{\text{Holm}} \in [0.0080, 0.0420]$, e incluso en la familia \'omnibus global de $M = 14$ pruebas, $p_{\text{Holm}} \in [0.0140, 0.0220]$ en $\text{AURC}_{\text{conf}}$ y cobertura $70\,\%$). Adem\'as, al tapar la imagen ($\mathbf{v} = \mathbf{0}$) en $50$ memes de odio (\emph{red teaming}), el router permiti\'o exactamente $0/50$ ($0.0\,\%$) bloqueos aut\'onomos.
+\end{enumerate}
 
-\begin{table*}[!t]
+\begin{table*}[t]
 \centering
-\caption{Validaci\'on Estad\'istica sobre el Benchmark Humano Oficial ($n=500$, $79$ {\normalfont\itshape Benign Confounders}) mediante Bootstrap Jer\'arquico Conjunto ($B=2000$, $S=3$) y Correcci\'on {\normalfont\itshape Step-Down} de Holm-Bonferroni ($\text{FWER} = 0.05$).}
+\caption{Validaci\'on Estad\'istica sobre el Benchmark Humano Oficial ($N_{\text{dev}}=500$, $n=79$ {\normalfont\itshape benign confounders}) mediante Bootstrap Jer\'arquico Conjunto ($B=2000$, $S=3$) y Correcci\'on de Holm-Bonferroni ($\text{FWER} = 0.05$).}
 \label{tab:holm_validation}
-\setlength{\tabcolsep}{4.4pt}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccc}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
-\textbf{Familia / Contraste (A vs.\ B)} & \textbf{M\'etrica} & $\boldsymbol{\Delta}$ \textbf{(A $-$ B)} & \textbf{IC 95\,\% Conjunto} & $\boldsymbol{p_{\text{datos}}}$ & $\boldsymbol{p_{\text{joint}}}$ & $\boldsymbol{p_{\text{Holm}}}$ & \textbf{FWER $< 0.05$} \\
+\textbf{Familia / Contraste (A vs.\ B)} & \textbf{M\'etrica} & $\Delta$ \textbf{(A $-$ B)} & \textbf{IC 95\,\% Conjunto} & $p_{\text{datos}}$ & $p_{\text{joint}}$ & $p_{\text{Holm}}$ & \textbf{FWER $< 0.05$} \\
 \midrule
-\multicolumn{8}{l}{\emph{Familia A: Evaluaci\'on confirmatoria \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} base ($M = 5$)}} \\
+\multicolumn{8}{@{}l}{\emph{Familia A: Evaluaci\'on confirmatoria \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} base ($M = 5$)}} \\
 \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & AUROC & $+0.0076$ & $[-0.0127, +0.0302]$ & $0.2709$ & $0.5087$ & $1.0000$ & No \\
 \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & F1 ($\tau=0.5$) & $+0.0543$ & $[-0.0360, +0.1400]$ & $0.0010$ & $0.2439$ & $1.0000$ & No \\
 \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & $\text{FPR}_{\text{conf}}$ @ TPR=0.60 & $-0.0506$ & $[-0.1398, +0.0320]$ & $0.0650$ & $0.2059$ & $1.0000$ & No \\
 \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & ECE & $-0.0246$ & $[-0.0693, +0.0279]$ & $0.0510$ & $0.3648$ & $1.0000$ & No \\
 \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & $\text{AURC}_{\text{conf}}^{\text{diag}}$ & $+0.0058$ & $[-0.0038, +0.0158]$ & $0.0010$ & $0.2259$ & $1.0000$ & No \\
 \midrule
-\multicolumn{8}{l}{\emph{Familia B: Comparaciones inter-modelo sobre Benign Confounders a sensibilidad igualada ($M = 6$)}} \\
+\multicolumn{8}{@{}l}{\emph{Familia B: Comparaciones entre modelos en benign confounders a sensibilidad igualada ($M = 6$)}} \\
 \textbf{\texttt{F\_md0.35\_ls0.05} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @ TPR=0.60 & $\mathbf{-0.2152}$ & $[-0.3465, -0.0619]$ & $0.0020$ & $0.0060$ & $\mathbf{0.0360}$ & \textbf{S\'i} \\
 \texttt{clip\_interaction} vs.\ \texttt{text\_only} & $\text{FPR}_{\text{conf}}$ @ TPR=0.60 & $-0.1646$ & $[-0.2940, -0.0210]$ & $0.0120$ & $0.0220$ & $0.1100$ & No \\
 \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & $\text{FPR}_{\text{conf}}$ @ TPR=0.60 & $-0.0506$ & $[-0.1398, +0.0320]$ & $0.0650$ & $0.2059$ & $0.8236$ & No \\
@@ -263,17 +281,17 @@ La Tabla~\ref{tab:holm_validation} resume el Bootstrap conjunto y Holm-Bonferron
 \texttt{clip\_interaction} vs.\ \texttt{clip\_concat} & $\text{FPR}_{\text{conf}}$ @ TPR=0.60 & $+0.0084$ & $[-0.0615, +0.0822]$ & $0.6917$ & $0.7676$ & $1.0000$ & No \\
 \texttt{clip\_interaction} vs.\ \texttt{clip\_hadamard} & $\text{FPR}_{\text{conf}}$ @ TPR=0.60 & $+0.0000$ & $[-0.0793, +0.0699]$ & $0.8746$ & $0.8996$ & $1.0000$ & No \\
 \midrule
-\multicolumn{8}{l}{\emph{Familia C: Enrutamiento HITL Diagn\'ostico vs.\ Cl\'asico ($M = 8$; 8/8 contrastes significativos)}} \\
-\textbf{\texttt{clip\_interaction}: Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ $[0.5, 1.0]$ & $\mathbf{-0.0103}$ & $[-0.0167, -0.0045]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+\multicolumn{8}{@{}l}{\emph{Familia C: Enrutamiento HITL Diagn\'ostico vs.\ Cl\'asico ($M = 8$; 8/8 contrastes significativos)}} \\
+\textbf{\texttt{clip\_interaction}: Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ $[0.5, 1.0]$ & $\mathbf{-0.0103}$ & $[-0.0167, -0.0045]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}^{\ast}$ & \textbf{S\'i} \\
 \textbf{\texttt{clip\_interaction}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $90\,\%$ & $-0.0688$ & $[-0.1408, -0.0037]$ & $0.0020$ & $0.0380$ & $\mathbf{0.0420}$ & \textbf{S\'i} \\
 \textbf{\texttt{clip\_interaction}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $80\,\%$ & $-0.0977$ & $[-0.1980, -0.0204]$ & $0.0010$ & $0.0210$ & $\mathbf{0.0420}$ & \textbf{S\'i} \\
-\textbf{\texttt{clip\_interaction}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $70\,\%$ & $\mathbf{-0.1440}$ & $[-0.2421, -0.0452]$ & $0.0010$ & $0.0020$ & $\mathbf{0.0100}$ & \textbf{S\'i}\,\textsuperscript{*} \\
-\textbf{\texttt{F\_md0.35\_ls0.05}: Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ $[0.5, 1.0]$ & $\mathbf{-0.0081}$ & $[-0.0133, -0.0034]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+\textbf{\texttt{clip\_interaction}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $70\,\%$ & $\mathbf{-0.1440}$ & $[-0.2421, -0.0452]$ & $0.0010$ & $0.0020$ & $\mathbf{0.0100}^{\ast}$ & \textbf{S\'i} \\
+\textbf{\texttt{F\_md0.35\_ls0.05}: Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ $[0.5, 1.0]$ & $\mathbf{-0.0081}$ & $[-0.0133, -0.0034]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}^{\ast}$ & \textbf{S\'i} \\
 \textbf{\texttt{F\_md0.35\_ls0.05}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $90\,\%$ & $-0.0766$ & $[-0.1274, -0.0287]$ & $0.0010$ & $0.0070$ & $\mathbf{0.0280}$ & \textbf{S\'i} \\
 \textbf{\texttt{F\_md0.35\_ls0.05}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $80\,\%$ & $-0.0969$ & $[-0.1782, -0.0263]$ & $0.0010$ & $0.0080$ & $\mathbf{0.0280}$ & \textbf{S\'i} \\
-\textbf{\texttt{F\_md0.35\_ls0.05}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $70\,\%$ & $\mathbf{-0.1002}$ & $[-0.1743, -0.0421]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+\textbf{\texttt{F\_md0.35\_ls0.05}: Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @ cob.\ $70\,\%$ & $\mathbf{-0.1002}$ & $[-0.1743, -0.0421]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}^{\ast}$ & \textbf{S\'i} \\
 \bottomrule
-\multicolumn{8}{l}{\scriptsize \textsuperscript{*}Significativo incluso en familia \'omnibus global combinada de $M=14$ contrastes ($p_{\text{Holm}} \in [0.0140, 0.0220]$).}
+\multicolumn{8}{@{}l}{\scriptsize $^{\ast}$Significativo tambi\'en en la familia \'omnibus global combinada de $M=14$ contrastes ($p_{\text{Holm}} \in [0.0140, 0.0220]$).}
 \end{tabular}%
 }
 \end{table*}
@@ -281,16 +299,16 @@ La Tabla~\ref{tab:holm_validation} resume el Bootstrap conjunto y Holm-Bonferron
 \begin{figure*}[!t]
     \centering
     \includegraphics[width=0.92\linewidth]{figures/risk_coverage_ci.pdf}
-    \caption{Curvas \emph{Risk-Coverage} en el benchmark humano oficial ($n=500$, $79$ \emph{confounders}) con bandas IC $95\,\%$ conjuntas para \texttt{clip\_interaction} (arriba) y \texttt{F\_md0.35\_ls0.05} (abajo). El criterio Diagn\'ostico (rojo) reduce de forma mon\'otona el $\text{FPR}_{\text{conf}}$ mientras el Cl\'asico (azul) permanece casi plano.}
+    \caption{Curvas \emph{Risk-Coverage} en el benchmark humano oficial ($N_{\text{dev}}=500$, $n=79$ \emph{benign confounders}) con bandas IC $95\,\%$ conjuntas para \texttt{clip\_interaction} (arriba) y \texttt{F\_md0.35\_ls0.05} (abajo). El criterio Diagn\'ostico (rojo) recorta de forma clara el $\text{FPR}_{\text{conf}}$ mientras el Cl\'asico (azul) apenas se mueve.}
     \label{fig:rc_ci}
 \end{figure*}
 
-\subsection{Enriquecimiento Contrafactual Sint\'etico y Validaci\'on Ampliada (\texorpdfstring{$n = 79$ vs.\ $N = 500$}{n = 79 vs. N = 500})}
-La Tabla~\ref{tab:synthetic_results}, la Fig.~\ref{fig:synth_narrowing} y la Fig.~\ref{fig:rc_synth} reportan por separado el impacto de reentrenar sobre \texttt{train\_85 + train\_synth} ($800$ pares contrafactuales disjuntos, selecci\'on exclusiva en \texttt{val\_15}) en el benchmark humano oficial ($n=79$) y en el banco ampliado ($N=500$):
+\subsection{Enriquecimiento Contrafactual y Validaci\'on Ampliada (\texorpdfstring{$n = 79$ vs.\ $N = 500$}{n = 79 vs. N = 500})}
+La Tabla~\ref{tab:synthetic_results}, la Fig.~\ref{fig:synth_narrowing} y la Fig.~\ref{fig:rc_synth} muestran por separado qu\'e ocurre al reentrenar sobre \texttt{train\_85 + train\_synth} ($800$ pares disjuntos, eligiendo \'epoca solo en \texttt{val\_15}):
 \begin{enumerate}
-    \item \textbf{Estrechamiento de IC $95\,\%$ y potencia estad\'istica:} Incrementar la muestra contrafactual de $n=79$ a $N=500$ estrecha la anchura del IC $95\,\%$ de datos entre $1.46\times$ y $1.83\times$ ($1.70\times$ en \texttt{F\_md0.35\_ls0.05\_synth}: de $0.2110$ a $0.1240$) y la del IC conjunto entre $1.49\times$ y $1.97\times$ ($1.50\times$ en \texttt{F\_md0.35\_ls0.05\_synth}: de $0.2152$ a $0.1438$, Fig.~\ref{fig:synth_narrowing}).
-    \item \textbf{Mejora sin degradaci\'on en el benchmark humano oficial ($n=79$):} El entrenamiento contrafactual conserva \'integro el $\text{AUROC}$ humano (\texttt{clip\_interaction}: $0.6842 \rightarrow 0.6924$, $\Delta = +0.0082$, $p_{\text{joint}} = 0.5547$; \texttt{F\_md0.35\_ls0.05}: $0.6918 \rightarrow 0.6909$, $p_{\text{joint}} = 0.9515$), eleva la dependencia visual $\Delta_{\text{vis}}$ de $0.1348$ a $0.2332$ y reduce $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ a $0.3333$ ($-7.60$ pp) y $0.3291$ ($-2.95$ pp), logrando que \textbf{tanto \texttt{F\_md0.35\_ls0.05\_synth} ($\Delta = -0.2405$, $p_{\text{Holm}} = 0.0120$) como \texttt{clip\_interaction\_synth} ($\Delta = -0.2363$, $p_{\text{Holm}} = 0.0120$) superen Holm-Bonferroni frente a \texttt{text\_only\_synth} en humanos}.
-    \item \textbf{Banco sint\'etico ampliado ($N=500$) y superioridad HITL de \texttt{F\_md0.35\_ls0.05\_synth}:} El modelo unimodal \texttt{text\_only} queda matem\'aticamente anclado en $\text{AUROC} = 0.5000$ y $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60} = 0.6000$ incluso tras reentrenar. En cambio, \texttt{clip\_interaction\_synth} ($0.4133$, $\Delta = -0.0667$ vs.\ pre-synth, $p_{\text{joint}}=0.0250$) y \texttt{F\_md0.35\_ls0.05\_synth} ($0.4113$, $\Delta = -0.0627$, $p_{\text{joint}}=0.0490$) superan con claridad a \texttt{text\_only\_synth} ($\Delta = -0.1887$, $p_{\text{Holm}} = 0.0060$, y $0.0140$ en \'omnibus $M=14$), empatando entre s\'i en clasificaci\'on puntual ($\Delta = -0.0020$, $p_{\text{Holm}} = 1.0000$) y con ventaja moderada no significativa sobre \texttt{clip\_concat\_synth} ($0.4327$, $p_{\text{Holm}} = 1.0000$). Sin embargo, \textbf{en Enrutamiento Diagn\'ostico HITL sobre $N=500$ (Fig.~\ref{fig:rc_synth}), \texttt{F\_md0.35\_ls0.05\_synth} es el \'unico modelo que sobrevive en los $4/4$ contrastes tras Holm-Bonferroni}: $\text{AURC}_{\text{conf}}$ $0.1641 \rightarrow 0.1460$ ($p_{\text{Holm}} = 0.0080$), cobertura $90\,\%$ ($\Delta = -0.0600$, $p_{\text{Holm}} = 0.0080$), $80\,\%$ ($\Delta = -0.0728$, $p_{\text{Holm}} = 0.0420$) y $70\,\%$ ($\Delta = -0.0657$, $p_{\text{Holm}} = 0.0420$), mejorando adem\'as simult\'aneamente el riesgo global ($\text{AURC}_{\text{glob}}: 0.2097 \rightarrow 0.1993$).
+    \item \textbf{Intervalos mucho m\'as estrechos:} Pasar de $n = 79$ a $N = 500$ \emph{confounders} encoge el ancho del IC $95\,\%$ de datos entre $1.46\times$ y $1.83\times$ ($1.70\times$ en \texttt{F\_md0.35\_ls0.05\_synth}: de $0.2110$ a $0.1240$) y el del IC conjunto entre $1.49\times$ y $1.97\times$ ($1.50\times$ en \texttt{F\_md0.35\_ls0.05\_synth}: de $0.2152$ a $0.1438$, Fig.~\ref{fig:synth_narrowing}).
+    \item \textbf{Mejora sin degradar el conjunto humano ($n = 79$):} El $\text{AUROC}$ humano se mantiene intacto (\texttt{clip\_interaction}: $0.6842 \rightarrow 0.6924$, $p_{\text{joint}} = 0.5547$; \texttt{F\_md0.35\_ls0.05}: $0.6918 \rightarrow 0.6909$, $p_{\text{joint}} = 0.9515$). A la vez, la dependencia visual $\Delta_{\text{vis}}$ sube de $0.1348$ a $0.2332$ y $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ cae a $0.3333$ ($-7.60$ pp) y $0.3291$ ($-2.95$ pp). As\'i, \textbf{tanto \texttt{F\_md0.35\_ls0.05\_synth} ($\Delta = -0.2405$, $p_{\text{Holm}} = 0.0120$) como \texttt{clip\_interaction\_synth} ($\Delta = -0.2363$, $p_{\text{Holm}} = 0.0120$) vencen a \texttt{text\_only\_synth} en humanos}.
+    \item \textbf{Banco sint\'etico ($N = 500$) y ventaja HITL de \texttt{F\_md0.35\_ls0.05\_synth}:} Aqu\'i \texttt{text\_only} queda clavado en el azar ($\text{AUROC} = 0.5000$, $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60} = 0.6000$). En cambio, \texttt{clip\_interaction\_synth} ($0.4133$, $p_{\text{joint}} = 0.0250$ vs.\ pre-synth) y \texttt{F\_md0.35\_ls0.05\_synth} ($0.4113$, $p_{\text{joint}} = 0.0490$) baten claramente al texto ($\Delta = -0.1887$, $p_{\text{Holm}} = 0.0060$, y $0.0140$ en \'omnibus $M = 14$). Entre modelos CLIP sigue habiendo empate puntual ($p_{\text{Holm}} = 1.0000$). Sin embargo, \textbf{en Enrutamiento Diagn\'ostico HITL sobre $N = 500$ (Fig.~\ref{fig:rc_synth}), \texttt{F\_md0.35\_ls0.05\_synth} es el \'unico modelo que supera los $4/4$ contrastes tras Holm-Bonferroni}: $\text{AURC}_{\text{conf}}$ baja de $0.1641$ a $0.1460$ ($p_{\text{Holm}} = 0.0080$), mejora en $90\,\%$ ($p_{\text{Holm}} = 0.0080$), $80\,\%$ y $70\,\%$ ($p_{\text{Holm}} = 0.0420$), y recorta tambi\'en el riesgo global ($\text{AURC}_{\text{glob}}: 0.2097 \rightarrow 0.1993$).
 \end{enumerate}
 
 \begin{table*}[t]
@@ -304,7 +322,7 @@ La Tabla~\ref{tab:synthetic_results}, la Fig.~\ref{fig:synth_narrowing} y la Fig
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 \multicolumn{8}{@{}l}{\textbf{Panel A: Comparativa Antes (Pre) vs.\ Despu\'es (+Synth) en Benchmarks Separados ($S=3$ semillas, modo \texttt{raw})}} \\
-\textbf{Modelo (Pre / +Synth)} & \begin{tabular}[c]{@{}c@{}}\textbf{Human AUROC}\\($n=500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Human $\text{FPR}_{\text{conf}}$}\\@60 ($n=79$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress AUROC}\\($N=750$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress $\text{FPR}_{\text{conf}}$}\\@60 ($N=500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Ancho IC Conj.}\\($79 \rightarrow 500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress $\text{AURC}_{\text{conf}}$}\\Cl\'as.$\rightarrow$Diag.\end{tabular} & \begin{tabular}[c]{@{}c@{}}$\boldsymbol{\Delta_{\text{vis}}}$\\(Human)\end{tabular} \\
+\textbf{Modelo (Pre / +Synth)} & \begin{tabular}[c]{@{}c@{}}\textbf{Human AUROC}\\($N_{\text{dev}}=500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Human} $\mathbf{\text{FPR}_{\text{conf}}}$\\@60 ($n=79$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress AUROC}\\($N_{\text{total}}=750$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress} $\mathbf{\text{FPR}_{\text{conf}}}$\\@60 ($N=500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Ancho IC Conj.}\\($79 \rightarrow 500$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}\textbf{Stress} $\mathbf{\text{AURC}_{\text{conf}}}$\\Cl\'as.$\rightarrow$Diag.\end{tabular} & \begin{tabular}[c]{@{}c@{}}$\Delta_{\text{vis}}$\\(Human)\end{tabular} \\
 \midrule
 \texttt{text\_only} & $0.6249$ / $0.6224$ & $0.5738$ / $0.5696$ & $0.5000$ / $0.5000$ & $0.6000$ / $0.6000$ & $0.2822 \rightarrow 0.1434$ ($1.97\times$) & $0.1144 \rightarrow 0.0661$ & $0.0000$ \\
 \texttt{clip\_concat} & $0.6846$ / $0.6863$ & $0.4008$ / $0.3797$ & $0.5988$ / $0.6285$ & $0.4707$ / $0.4327$ & $0.2351 \rightarrow 0.1578$ ($1.49\times$) & $0.0943 \rightarrow 0.0805$ & $0.1646$ \\
@@ -312,18 +330,18 @@ La Tabla~\ref{tab:synthetic_results}, la Fig.~\ref{fig:synth_narrowing} y la Fig
 \textbf{\texttt{F\_md0.35\_ls0.05}} & $0.6918$ / $0.6909$ & $0.3586$ / $\mathbf{0.3291}$ & $0.6021$ / $0.6436$ & $0.4740$ / $\mathbf{0.4113}$ & $0.2152 \rightarrow 0.1438$ ($1.50\times$) & $\mathbf{0.1641 \rightarrow 0.1460}$ & $0.2152$ \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{Panel B: Contrastes Clave sobre Modelos \texttt{+Synth} tras Bootstrap Conjunto ($B=2000, S=3$) y Correcci\'on de Holm-Bonferroni}} \\
-\textbf{Benchmark / Contraste (\texttt{+Synth})} & \textbf{M\'etrica} & $\boldsymbol{\Delta}$ & \textbf{IC 95\,\% Conjunto} & $\boldsymbol{p_{\text{datos}}}$ & $\boldsymbol{p_{\text{joint}}}$ & $\boldsymbol{p_{\text{Holm}}}$ & \textbf{FWER $< 0.05$} \\
+\textbf{Benchmark / Contraste (\texttt{+Synth})} & \textbf{M\'etrica} & $\Delta$ & \textbf{IC 95\,\% Conjunto} & $p_{\text{datos}}$ & $p_{\text{joint}}$ & $p_{\text{Holm}}$ & \textbf{FWER $< 0.05$} \\
 \midrule
 Hum.\ ($n=79, M=4$): \textbf{\texttt{F\_md0.35\_ls0.05} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.2405}$ & $[-0.3713, -0.0895]$ & $0.0020$ & $0.0030$ & $\mathbf{0.0120}$ & \textbf{S\'i} \\
 Hum.\ ($n=79, M=4$): \textbf{\texttt{clip\_interaction} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.2363}$ & $[-0.3662, -0.0754]$ & $0.0020$ & $0.0040$ & $\mathbf{0.0120}$ & \textbf{S\'i} \\
-Str.\ ($N=500, M=6$): \textbf{\texttt{F\_md0.35\_ls0.05} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.1887}$ & $[-0.2759, -0.1014]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0060}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+Str.\ ($N=500, M=6$): \textbf{\texttt{F\_md0.35\_ls0.05} vs.\ \texttt{text\_only}} & $\text{FPR}_{\text{conf}}$ @60 & $\mathbf{-0.1887}$ & $[-0.2759, -0.1014]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0060}^{\ast}$ & \textbf{S\'i} \\
 Str.\ ($N=500, M=6$): \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_concat} & $\text{FPR}_{\text{conf}}$ @60 & $-0.0213$ & $[-0.0893, +0.0444]$ & $0.3388$ & $0.5007$ & $1.0000$ & No \\
 Str.\ ($N=500, M=6$): \texttt{F\_md0.35\_ls0.05} vs.\ \texttt{clip\_interaction} & $\text{FPR}_{\text{conf}}$ @60 & $-0.0020$ & $[-0.0614, +0.0605]$ & $0.9605$ & $0.9805$ & $1.0000$ & No \\
-Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ & $\mathbf{-0.0181}$ & $[-0.0321, -0.0059]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
-Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @90\,\% & $\mathbf{-0.0600}$ & $[-0.0847, -0.0295]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}$ & \textbf{S\'i}\,\textsuperscript{*} \\
+Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{AURC}_{\text{conf}}$ & $\mathbf{-0.0181}$ & $[-0.0321, -0.0059]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}^{\ast}$ & \textbf{S\'i} \\
+Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @90\,\% & $\mathbf{-0.0600}$ & $[-0.0847, -0.0295]$ & $0.0010$ & $0.0010$ & $\mathbf{0.0080}^{\ast}$ & \textbf{S\'i} \\
 Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $\text{FPR}_{\text{conf}}$ @80/70\,\% & $-0.0728$ / $-0.0657$ & $[-0.1439, -0.0152]$ & $0.0010$ & $0.0070$ & $\mathbf{0.0420}$ & \textbf{S\'i} \\
 \bottomrule
-\multicolumn{8}{@{}l}{\scriptsize \textsuperscript{*}Permanece estad\'isticamente significativo bajo la familia \'omnibus combinada de $M=14$ contrastes sobre $N=500$ ($p_{\text{Holm}} = 0.0140$).}
+\multicolumn{8}{@{}l}{\scriptsize $^{\ast}$Significativo tambi\'en en la familia \'omnibus combinada de $M=14$ contrastes sobre $N=500$ ($p_{\text{Holm}} = 0.0140$).}
 \end{tabular}%
 }
 \end{table*}
@@ -331,40 +349,47 @@ Str.\ HITL ($M=8$): \textbf{\texttt{F\_md0.35\_ls0.05} Diagn.\ vs.\ Cl\'as.} & $
 \begin{figure*}[!t]
     \centering
     \includegraphics[width=0.92\linewidth]{figures/synthetic_ci_narrowing.pdf}
-    \caption{Impacto del enriquecimiento contrafactual sint\'etico. Izquierda: $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ antes vs.\ despu\'es de reentrenar con \texttt{train\_synth} en \texttt{dev\_human\_79} ($n=79$) y \texttt{dev\_synth\_stress} ($N=500$). Derecha: reducci\'on de la anchura del IC $95\,\%$ ($1.46\times\text{--}1.97\times$) al ampliar la muestra de evaluaci\'on.}
+    \caption{Efecto de entrenar con contrafactuales sint\'eticos. Izquierda: $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60}$ antes y despu\'es en \texttt{dev\_human\_79} ($n = 79$) y \texttt{dev\_synth\_stress} ($N = 500$). Derecha: reducci\'on del ancho del IC $95\,\%$ ($1.46\times$--$1.97\times$) al ampliar la muestra.}
     \label{fig:synth_narrowing}
 \end{figure*}
 
 \begin{figure*}[!b]
     \centering
     \includegraphics[width=0.92\linewidth]{figures/risk_coverage_synthetic_stress.pdf}
-    \caption{Curvas \emph{Risk-Coverage} sobre el banco contrafactual ampliado \texttt{dev\_synth\_stress} ($N=500$ \emph{benign confounders}) con bandas IC $95\,\%$ conjuntas. En \texttt{F\_md0.35\_ls0.05\_synth} (fila inferior), el enrutamiento Diagn\'ostico supera al Cl\'asico simult\'aneamente en error global y en \emph{confounders} ($4/4$ contrastes significativos tras Holm-Bonferroni).}
+    \caption{Curvas \emph{Risk-Coverage} sobre el banco ampliado \texttt{dev\_synth\_stress} ($N = 500$ \emph{benign confounders}) con bandas IC $95\,\%$ conjuntas. En \texttt{F\_md0.35\_ls0.05\_synth} (abajo), el router Diagn\'ostico gana al Cl\'asico tanto en error global como en \emph{confounders} ($4/4$ pruebas significativas tras Holm-Bonferroni).}
     \label{fig:rc_synth}
 \end{figure*}
 
 \begin{figure*}[!t]
     \centering
     \includegraphics[width=0.94\linewidth]{figures/hitl_operating_point.pdf}
-    \caption{Optimizaci\'on del punto operativo HITL sobre \texttt{F\_md0.35\_ls0.05} con IC $95\,\%$ conjunto (zona gris $c < 0.70$ excluida por presupuesto m\'aximo del $30\,\%$ de revisi\'on). Izquierda y centro: coste esperado para $\lambda = 20$ (\'optimo $c=0.85$) y $\lambda = 50$ ($c=0.70$). Derecha: \emph{lift} de la cola humana frente a derivaci\'on aleatoria ($2.50\times$ en $c=0.85$).}
+    \caption{Punto operativo HITL sobre \texttt{F\_md0.35\_ls0.05} con IC $95\,\%$ conjunto (la zona gris $c < 0.70$ supera el tope del $30\,\%$ de revisi\'on manual). Izquierda y centro: coste esperado con $\lambda = 20$ (\'optimo $c = 0.85$) y $\lambda = 50$ ($c = 0.70$). Derecha: \emph{lift} de la cola humana frente al azar ($2.50\times$ en $c = 0.85$).}
     \label{fig:hitl_operating_point}
 \end{figure*}
 
 \section{Discusi\'on, Limitaciones y Conclusiones}
 
-\subsection{Punto Operativo HITL y Compensaci\'on de Costes (\texorpdfstring{$\lambda = 20$}{lambda = 20})}
-La Fig.~\ref{fig:hitl_operating_point} eval\'ua la funci\'on de coste operativo $\text{Coste}_\lambda(c)$ de~\eqref{eq:hitl_cost}. Aunque en \texttt{dev\_human\_79} el enrutamiento Diagn\'ostico intercambia un leve aumento del riesgo global ($\Delta\text{AURC}_{\text{glob}} = +0.0084$ en \texttt{F\_md0.35\_ls0.05}) por una fuerte ca\'ida de falsos positivos en \emph{confounders}, en escenarios con alta densidad de atajos l\'exicos (\texttt{dev\_synth\_stress}) mejora ambos ejes simult\'aneamente. Para un coste realista $\lambda = 20$:
+\subsection{Punto Operativo HITL y Ahorro de Costes (\texorpdfstring{$\lambda = 20$}{lambda = 20})}
+La Fig.~\ref{fig:hitl_operating_point} traduce las curvas a decisiones concretas mediante el coste $\text{Coste}_\lambda(c)$ de~\eqref{eq:hitl_cost}. En \texttt{dev\_human\_79}, el router Diagn\'ostico acepta un leve repunte del riesgo global ($\Delta\text{AURC}_{\text{glob}} = +0.0084$ en \texttt{F\_md0.35\_ls0.05}) a cambio de cortar en seco los bloqueos injustos en \emph{confounders}; en \texttt{dev\_synth\_stress}, donde abundan los atajos de texto, mejora ambos a la vez. Con un coste realista $\lambda = 20$:
 \begin{itemize}
-    \item Sobre \texttt{F\_md0.35\_ls0.05}, el \'optimo \textbf{automatiza el $85\,\%$ del tr\'afico y deriva el $15\,\%$ a revisi\'on humana}, reduciendo el coste esperado de $1.2267$ a $0.9100$ (ahorro neto de $0.3167$ unidades o $25.8\,\%$ relativo, IC $95\,\%$ conjunto $[0.0646, 0.5896]$, \emph{lift} de cola $2.50\times$ y $\text{FPR}_{\text{conf}}$ residual $0.2825$).
-    \item Sobre \texttt{clip\_interaction} base, el \'optimo opera al \textbf{$75\,\%$ de automatizaci\'on y $25\,\%$ de revisi\'on humana}, bajando el coste de $1.0933$ a $0.7433$ (ahorro de $0.3500$ unidades o $32.0\,\%$ relativo, IC conjunto $[0.0443, 0.6710]$, \emph{lift} $2.23\times$ y $\text{FPR}_{\text{conf}}$ residual $0.2049$).
-    \item Con $\lambda = 10$ el ahorro no es significativo (IC incluye $0$), mientras que con $\lambda = 50$ el \'optimo alcanza la cota del $30\,\%$ de revisi\'on ($c=0.70$, ahorro de $1.1667$ unidades).
+    \item En \texttt{F\_md0.35\_ls0.05}, el punto \'optimo \textbf{automatiza el $85\,\%$ del tr\'afico y deriva solo el $15\,\%$ a revisi\'on humana}. El coste baja de $1.2267$ a $0.9100$ (ahorro neto de $0.3167$ unidades o $25.8\,\%$, IC $95\,\%$ conjunto $[0.0646, 0.5896]$), con \emph{lift} de $2.50\times$ y $\text{FPR}_{\text{conf}}$ residual de $0.2825$.
+    \item En \texttt{clip\_interaction} base, el \'optimo opera al \textbf{$75\,\%$ autom\'atico y $25\,\%$ humano}. El coste baja de $1.0933$ a $0.7433$ (ahorro de $0.3500$ unidades o $32.0\,\%$, IC $[0.0443, 0.6710]$), con \emph{lift} $2.23\times$ y $\text{FPR}_{\text{conf}}$ residual $0.2049$.
+    \item Con $\lambda = 10$ el ahorro no es significativo (el IC incluye $0$); con $\lambda = 50$ el \'optimo toca el tope del $30\,\%$ de revisi\'on ($c = 0.70$, ahorro de $1.1667$ unidades).
 \end{itemize}
 
 \subsection{Limitaciones Expl\'icitas}
-Reconocemos cuatro limitaciones que orientan trabajo futuro: (1) los contrafactuales sint\'eticos se construyen por recombinaci\'on de pares existentes en espacio de embeddings, no mediante edici\'on generativa de im\'agenes en p\'ixel, por lo que \texttt{dev\_synth\_stress} complementa ---pero nunca sustituye--- al benchmark humano \texttt{dev\_human\_79}; (2) persiste un cambio de distribuci\'on entre \texttt{val\_15} ($\text{AUROC} \approx 0.79$) y \texttt{dev} ($\approx 0.69$) debido a la construcci\'on adversaria de \texttt{dev}, limitando la calibraci\'on con un \'unico escalar $T$; (3) los coeficientes de $u_{\text{diag}}$ se fijaron a priori sin b\'usqueda supervisada sobre \texttt{dev}; y (4) el punto \'optimo de cobertura depende del par\'ametro de negocio $\lambda$.
+Dejamos claras cuatro limitaciones que marcan los pr\'oximos pasos:
+\begin{enumerate}
+    \item Los contrafactuales sint\'eticos recombinan vectores ya existentes en lugar de editar p\'ixeles con modelos generativos. Por eso \texttt{dev\_synth\_stress} complementa, pero nunca sustituye, al banco humano \texttt{dev\_human\_79}.
+    \item Hay un salto de dificultad entre \texttt{val\_15} ($\text{AUROC} \approx 0.79$) y \texttt{dev} ($\approx 0.69$) por la construcci\'on adversaria de \texttt{dev}, lo que limita calibrar con una sola temperatura $T$.
+    \item Los pesos de $u_{\text{diag}}$ se eligieron a priori por equilibrio de escalas, sin buscarlos sobre \texttt{dev}.
+    \item El porcentaje \'optimo de automatizaci\'on depende del coste de negocio $\lambda$.
+\end{enumerate}
 
 \subsection{Conclusi\'on}
-Este trabajo demuestra que mitigar los atajos unimodales en moderaci\'on multimodal requiere integrar representaciones alineadas CLIP, evaluaci\'on sin fuga e invariante al umbral, entrenamiento con pares contrafactuales disjuntos y gobernanza selectiva en inferencia. El enriquecimiento contrafactual sint\'etico reduce los falsos positivos en \emph{confounders} humanos sin degradar el $\text{AUROC}$ global ($0.6924$ en \texttt{clip\_interaction}; $\text{FPR}_{\text{conf}}|_{\text{TPR}=0.60}$ de $0.3291$ en \texttt{F\_md0.35\_ls0.05}, $p_{\text{Holm}}=0.0120$ frente al texto), y su combinaci\'on con \emph{Modality Dropout} ($0.35$) y \emph{Label Smoothing} ($0.05$) dota al \textbf{Enrutamiento Selectivo Diagn\'ostico} de la estabilidad necesaria para superar Holm-Bonferroni en todos los reg\'imenes HITL evaluados ($8/8$ en benchmark humano y $4/4$ en banco sint\'etico ampliado $N=500$, $p_{\text{Holm}} \le 0.0420$), habilitando una operaci\'on segura con solo un $15\,\%$--$25\,\%$ de revisi\'on humana.
+Frenar los atajos de texto en moderaci\'on multimodal no depende de un solo truco, sino de sumar cuatro piezas: representaciones alineadas con CLIP, evaluaci\'on sin fuga e igualada en sensibilidad, entrenamiento con contrafactuales disjuntos y un enrutador que compruebe la imagen en inferencia. Entrenar con $800$ pares sint\'eticos recorta los falsos positivos humanos sin da\~nar el $\text{AUROC}$ ($0.6924$ en \texttt{clip\_interaction}; $\text{FPR}_{\text{conf}}\,|_{\text{TPR}=0.60} = 0.3291$ en \texttt{F\_md0.35\_ls0.05}, $p_{\text{Holm}} = 0.0120$ frente al texto). Al combinarlo con \emph{Modality Dropout} ($0.35$) y \emph{Label Smoothing} ($0.05$), el \textbf{Enrutamiento Selectivo Diagn\'ostico} supera el filtro de Holm-Bonferroni en todos los escenarios HITL probados ($8/8$ en humanos y $4/4$ en $N = 500$, $p_{\text{Holm}} \le 0.0420$), permitiendo automatizar con seguridad entre el $75\,\%$ y el $85\,\%$ del tr\'afico.
 
+\FloatBarrier
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
