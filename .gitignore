@@ -47,3 +47,7 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+
+*.zip
+__pycache__/
+*.pyc
